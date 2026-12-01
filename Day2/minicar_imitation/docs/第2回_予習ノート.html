@@ -1,0 +1,223 @@
+<title>第2回 予習ノート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a study note before class
+   IDEA a printed study sheet that matches the day-2 manga: ink on paper, one red for keywords
+   PICTURE a true-scale timeline 1988→2026 linking the five papers to the parts of the demo they explain
+   COLOUR paper white, ink black, one red; dark = inverted paper
+   TYPE Dela Gothic One for titles + Zen Maru Gothic for text
+   LAYOUT title + goals across the top, timeline full width beneath; below, sections in two columns, stacking under 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--rule:light-dark(#141414,#f1efe9);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;padding-bottom:6px;border-bottom:3px solid var(--rule)}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+.date{color:var(--mut);margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.goals{border:3px solid var(--rule);padding:14px 18px;border-radius:4px}
+.goals ol{margin:0;padding-left:1.3em}
+.goals li{margin:2px 0}
+em{font-style:normal;color:var(--red);font-weight:700}
+.fig{position:relative;height:300px;margin-top:22px;border-top:3px solid var(--rule);border-bottom:3px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Zen Maru Gothic",sans-serif}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--rule);font-weight:700}
+pre{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.paper{border:2px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--bg)}
+.paper .meta{color:var(--mut);font-size:14px;margin-bottom:8px}
+.paper dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.paper dt{font-weight:700}
+.paper dd{margin:0}
+.paper a{color:var(--red);overflow-wrap:anywhere}
+.yr{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:15px;margin-right:6px}
+.demo{background:var(--soft)}
+.demo ul{margin:0;padding-left:1.2em}
+.demo li{margin:4px 0}
+.n{white-space:nowrap}
+@media(max-width:720px){.top,.cols{grid-template-columns:minmax(0,1fr)}.fig{height:430px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第2回 予習ノート<br>モデルを探索する</h1>
+      <p class="date">12/2（水）8:50–12:00　AIプログラミングラボ（2026）</p>
+      <p>今日の問いは「<em>このモデルは、何者なのか？</em>」。動かして見る（Spaces）、文書で読む（Model Card）、出自をたどる（Dataset・論文）の3つの見方で、一つのモデルを説明できるようにする。</p>
+    </div>
+    <div class="goals">
+      <h3>今日のゴール（これだけできればOK）</h3>
+      <ol>
+        <li>一つのモデルの Model Card を <em>5つの問い</em> で説明できる</li>
+        <li>同じタスクで <em>大きさの違うモデル</em> を、目的と環境から選ぶ見方を持つ</li>
+        <li>Model Card から Dataset・論文へ <em>一段だけ</em> たどる</li>
+        <li>振り返りメモを書いて共有する（<em>これで10点</em>）</li>
+      </ol>
+    </div>
+  </div>
+  <div class="fig" id="tl" role="img" aria-label="1988年のALVINNから2026年のデモまでの年表。5本の論文がデモのどの部分に効いているかを示す"></div>
+</div></header>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>モデルを読む5つの問い</h2>
+    <div class="scroll"><table>
+      <tr><th>問い</th><th>カードで見る所</th><th>whisper-large-v3</th></tr>
+      <tr><td>① 何をするためか</td><td>冒頭の説明・タスク</td><td>音声認識と、英語への音声翻訳</td></tr>
+      <tr><td>② 入力と出力</td><td>使い方・コード例</td><td>音声 → テキスト（99言語）</td></tr>
+      <tr><td>③ 学習データ</td><td>学習データの説明</td><td>弱いラベル付き 約100万時間＋疑似ラベル付き 約400万時間</td></tr>
+      <tr><td>④ 学習方法</td><td>学習方法の説明</td><td>large-v2 で作った疑似ラベルを混ぜて2エポック</td></tr>
+      <tr><td>⑤ 評価指標</td><td>評価結果</td><td>WER。large-v2 より誤り10〜20%減</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <h2>同じタスク、違う大きさ</h2>
+    <div class="scroll"><table>
+      <tr><th>Whisper</th><th>パラメータ</th><th>模倣ラボ（今日のデモ）</th><th>大きさ</th></tr>
+      <tr><td>tiny</td><td class="n">39M</td><td>MLP-tiny</td><td class="n">82 重み</td></tr>
+      <tr><td>base</td><td class="n">74M</td><td>MLP-small</td><td class="n">434 重み</td></tr>
+      <tr><td>small</td><td class="n">244M</td><td>MLP-base</td><td class="n">4,802 重み</td></tr>
+      <tr><td>medium</td><td class="n">769M</td><td>勾配ブースティング</td><td class="n">約2万ノード</td></tr>
+      <tr><td>large-v3</td><td class="n">1550M</td><td>MLP-large</td><td class="n">134,146 重み</td></tr>
+    </table></div>
+    <p style="margin-top:10px">選ぶときの問い：どの言語？ リアルタイムで必要？ GPU はある？ 誤りはどこまで許せる？　模倣ラボではこれに「<em>走らせても壊れないか？</em>」が加わる。</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Hugging Face でモデルを探す</h2>
+    <ol style="margin:0 0 12px;padding-left:1.3em">
+      <li><b>タスクで絞る</b>（Tasks・Languages・Licenses）</li>
+      <li><b>並べ替える</b>（Trending・Most downloads・Most likes）</li>
+      <li><b>Model Card を読む</b>（5つの問いで）</li>
+      <li><b>Dataset・論文へ</b>（カード内のリンクをたどる）</li>
+      <li><b>Spaces で触る</b></li>
+    </ol>
+<pre><code>from huggingface_hub import HfApi
+api = HfApi()
+for m in api.list_models(pipeline_tag="automatic-speech-recognition",
+                         sort="downloads", limit=5):
+    print(m.id)
+# 同じ論文を引用しているモデルを探す（論文から逆にたどる）
+api.list_models(filter="arxiv:1604.07316", sort="downloads", limit=5)</code></pre>
+    <p><b>系譜</b>：ベースモデル → ファインチューニング → 量子化・軽量化。カードの「Model tree」でたどれる。<br>
+    <b>論文</b>：カードに <code>arxiv.org/abs/XXXX</code> のリンクがあると、Hub が <code>arxiv:XXXX</code> タグを付け、モデルが Hugging Face Papers の論文ページにも並ぶ。</p>
+  </div>
+  <div>
+    <h2>押さえておくキーワード</h2>
+    <div class="scroll"><table>
+      <tr><th>言葉</th><th>ひとことで</th></tr>
+      <tr><td>Model Card</td><td>モデルの取扱説明書（用途・データ・評価・限界）</td></tr>
+      <tr><td>Datasheet</td><td>データセットの取扱説明書（動機・構成・集め方・前処理・用途）</td></tr>
+      <tr><td>パラメータ数</td><td>学習で決まる数の個数。モデルの「大きさ」</td></tr>
+      <tr><td>ファインチューニング</td><td>事前学習済みモデルを用途に合わせて追加で学習する</td></tr>
+      <tr><td>量子化</td><td>数の精度を落として小さく速くする</td></tr>
+      <tr><td>arXiv</td><td>査読前の論文を誰でも読めるサイト</td></tr>
+      <tr><td>行動クローニング</td><td>手本の「状況 → 操作」の組をそのまま回帰で覚える模倣学習</td></tr>
+      <tr><td>共変量シフト</td><td>自分の誤りで、学習時に見なかった状況へ入り込むこと</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band demo"><div class="wrap">
+  <h2>今日のデモ：ミニカー模倣学習ラボ（第2回版）</h2>
+  <div class="cols">
+    <div>
+      <p>第1回までのラボ（rosbag → 方策を学習 → sim で手本と比べる）に、講義に合わせて2つ足した。</p>
+      <ul>
+        <li><b>同じタスク、違う大きさ</b>：線形 → MLP tiny / small / base / large → 勾配ブースティングを、大きさ・ファイル・判断の速さ・オフラインの誤差・sim の成績で並べる。</li>
+        <li><b>Model Card と Hub 公開</b>：各モデルに5つの問いのカード＋Datasheet を付け、Hugging Face Hub に公開してコレクションで並べる。カードには下の5本の論文を引用。</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>作成時の試走（上手な運転・seed 0）で見えたこと</b></p>
+      <ul>
+        <li>オフラインで一番真似が上手なのは MLP-large（0.83°）や勾配ブースティング（0.82°）。でも拡張なしの MLP は <em>大きさに関係なく周回できない</em>。</li>
+        <li>拡張ありで走らせて一番は <b>MLP-small</b>（434 重み・13.90 s・接触 0）。large は 14.10 s・接触 3、ファイルは約1MB。</li>
+        <li>「大きいほど正確」はオフラインの数字では成り立つが、走らせると成り立たない。</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>論文ノート（デモのカードに引用している5本）</h2>
+  <div class="papers" id="papers"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>振り返りメモの型（コピペ用）</h2>
+<pre><code>■ 印象に残ったこと：
+■ 関心を持ったモデル・考え方：
+■ 実際に試したこと（開いたモデル・動かしたデモ）：
+■ 予想と違ったこと：
+■ 次に試したいこと：
+■ 今日の問い「今日見たモデルを一つ選び、5つの問いで説明できますか？」：</code></pre>
+</div></section>
+
+<script>
+{
+const P=[
+ {y:1988,k:"ALVINN",t:"ALVINN: An Autonomous Land Vehicle in a Neural Network",a:"Dean A. Pomerleau（カーネギーメロン大学）",v:"NIPS 1988",u:"https://proceedings.neurips.cc/paper/1988/hash/812b4ba287f5ee0bc9d43bbf5bbe87fb-Abstract.html",ux:"NeurIPS 論文集（arXiv は無い）",
+  what:"30×32 の道路画像（＋距離センサ）からハンドルの向きを出す3層のニューラルネットで、実際の車（NavLab）を走らせた。",
+  key:"人の運転を見せて「状況 → 操作」を覚えさせる行動クローニングの出発点。続報（1991）では画像を横にずらして「道の端に寄った場面」を人工的に作る工夫もした。",
+  demo:"観測 7 個 → 舵・速度 を回帰で覚える、ラボの学習方法そのもの。",part:"学習方法"},
+ {y:2011,k:"DAgger",t:"A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",a:"Stéphane Ross・Geoffrey J. Gordon・J. Andrew Bagnell（カーネギーメロン大学）",v:"AISTATS 2011",u:"https://arxiv.org/abs/1011.0686",ux:"arXiv:1011.0686",
+  what:"行動クローニングでは小さな誤りでずれた先が「手本が通らなかった状況」になり、誤りが積み重なる（長さ T の走行で T² に比例しうる）ことを示した。対策として、学習したモデルで走らせ、行った先に手本がラベルを付け、データに足して学習し直すことをくり返す DAgger を提案（T に比例まで抑える）。ゲーム（Super Tux Kart・Super Mario Bros.）で検証。",
+  key:"「オフラインの誤差が小さい」と「走らせて上手」は別物。これが共変量シフト。",
+  demo:"拡張なし MLP の「誤差は小さいのに周回できない」の説明。カードの「限界」と今後の改善。",part:"評価・限界"},
+ {y:2016,k:"PilotNet",t:"End to End Learning for Self-Driving Cars",a:"Mariusz Bojarski ほか（NVIDIA）",v:"arXiv 2016",u:"https://arxiv.org/abs/1604.07316",ux:"arXiv:1604.07316",
+  what:"前方カメラ画像（66×200）から直接ハンドル（旋回半径の逆数）を出す CNN（畳み込み5層＋全結合3層、約25万パラメータ）を、約72時間の人の運転で学習。",
+  key:"中央カメラだけでは「ずれたときの戻り方」が学べないので、左右のカメラの画像と、画像をずらす・回す拡張で「ずれた視点」を作り、戻る向きのハンドルをラベルに付けた。評価は sim と実車での「介入なしで走れた割合」。",
+  demo:"横ずらし拡張（横 ±6/±12 cm・向き ±8° の観測に、戻る舵 Δδ ≈ −1.43·Δy − 0.86·Δψ を足す）はこの考え方を観測の数字でやっている。",part:"横ずらし拡張"},
+ {y:2018,k:"Datasheets",t:"Datasheets for Datasets",a:"Timnit Gebru・Jamie Morgenstern・Briana Vecchione・Jennifer Wortman Vaughan・Hanna Wallach・Hal Daumé III・Kate Crawford",v:"arXiv 2018（のち CACM 2021）",u:"https://arxiv.org/abs/1803.09010",ux:"arXiv:1803.09010",
+  what:"電子部品のデータシートにならい、データセットに「動機・構成・収集方法・前処理・用途・配布・保守」の問いに答える文書を付けることを提案。",
+  key:"モデルの振る舞いはデータで決まるので、データの出どころと偏りを記録しておく。",
+  demo:"手本の bag に付ける DATASHEET.md（sim か実記録か、舵は実測か逆算か、どこを検証に回したか）。bag 自体は公開しない。",part:"DATASHEET.md"},
+ {y:2019,k:"Model Cards",t:"Model Cards for Model Reporting",a:"Margaret Mitchell・Simone Wu・Andrew Zaldivar・Parker Barnes・Lucy Vasserman・Ben Hutchinson・Elena Spitzer・Inioluwa Deborah Raji・Timnit Gebru（Google）",v:"FAT* 2019",u:"https://arxiv.org/abs/1810.03993",ux:"arXiv:1810.03993",
+  what:"公開するモデルに短い文書を添えることを提案。項目はモデルの詳細・想定する用途・考慮すべき要因・指標・評価データ・学習データ・定量的な分析・倫理的な考慮・注意と推奨。笑顔検出と有害コメント判定のカード例を付けた。",
+  key:"一つの数字ではなく、条件ごとの評価と想定外の使い方まで書く。Hugging Face の README（モデルカード）はこの型が元。",
+  demo:"自動で書くカードの形。評価欄にオフラインと閉ループを並べるのは「条件ごとの評価」の考え方。",part:"Model Card"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("papers").innerHTML=P.map(p=>`<article class="paper"><h3><span class="yr">${p.y}</span>${esc(p.k)}</h3>
+<div class="meta">${esc(p.t)}<br>${esc(p.a)}　${esc(p.v)}</div>
+<dl><dt>リンク</dt><dd><a href="${p.u}">${esc(p.ux)}</a>${p.u.includes("arxiv")?`　<a href="https://huggingface.co/papers/${p.u.split("/").pop()}">HF Papers</a>`:""}</dd>
+<dt>何をした</dt><dd>${esc(p.what)}</dd><dt>要点</dt><dd>${esc(p.key)}</dd><dt>デモでは</dt><dd>${esc(p.demo)}</dd></dl></article>`).join("");
+const s=document.getElementById("tl");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,v=W<560;const y0=1985,y1=2027;
+ const items=[...P,{y:2026,k:"今日のデモ",part:"模倣学習ラボ＋カード",now:true}];
+ let g="";
+ if(!v){const L=40,R=W-40,ax=H*0.52,x=y=>L+(y-y0)/(y1-y0)*(R-L);
+  g+=`<line x1="${L}" x2="${R}" y1="${ax}" y2="${ax}" style="stroke:var(--ink)" stroke-width="4"/>`;
+  [1990,2000,2010,2020].forEach(y=>{g+=`<line x1="${x(y)}" x2="${x(y)}" y1="${ax-6}" y2="${ax+6}" style="stroke:var(--ink)" stroke-width="2"/><text x="${x(y)}" y="${ax+24}" text-anchor="middle" font-size="13" style="fill:var(--mut)">${y}</text>`});
+  const off=[-1,1,-1,1,-1,-1];
+  items.forEach((p,i)=>{const X=x(p.y),up=off[i]<0,ty=up?ax-62-(i===4?40:0):ax+62+(i===3?0:0),col=p.now?"var(--red)":"var(--ink)";
+   g+=`<line x1="${X}" x2="${X}" y1="${ax}" y2="${up?ty+14:ty-30}" style="stroke:${col}" stroke-width="2"/><circle cx="${X}" cy="${ax}" r="${p.now?9:7}" style="fill:${p.now?"var(--red)":"var(--bg)"};stroke:${col}" stroke-width="3"/>`;
+   const anc=X>W-120?"end":X<120?"start":"middle";
+   g+=`<text x="${X}" y="${up?ty-8:ty-8}" text-anchor="${anc}" font-size="16" font-weight="700" style="fill:${col}">${p.y}　${esc(p.k)}</text><text x="${X}" y="${up?ty+10:ty+12}" text-anchor="${anc}" font-size="14" style="fill:var(--red)">→ ${esc(p.part)}</text>`;});
+  g+=`<text x="${L}" y="22" font-size="14" style="fill:var(--mut)">論文の年表（実際の年の間隔）と、デモのどこに効いているか</text>`;
+ }else{const T=40,B=H-24,X=56;
+  g+=`<line x1="${X}" x2="${X}" y1="${T}" y2="${B}" style="stroke:var(--ink)" stroke-width="4"/><text x="0" y="22" font-size="14" style="fill:var(--mut)">論文と、デモのどこに効いているか</text>`;
+  items.forEach((p,i)=>{const Y=T+12+i*(B-T-30)/(items.length-1);const col=p.now?"var(--red)":"var(--ink)";
+   g+=`<circle cx="${X}" cy="${Y}" r="7" style="fill:${p.now?"var(--red)":"var(--bg)"};stroke:${col}" stroke-width="3"/><line x1="${X+8}" x2="${X+20}" y1="${Y}" y2="${Y}" style="stroke:${col}" stroke-width="1.5"/>
+   <text x="${X+24}" y="${Y}" font-size="16" font-weight="700" style="fill:${col}">${p.y}　${esc(p.k)}</text><text x="${X+24}" y="${Y+19}" font-size="14" style="fill:var(--red)">→ ${esc(p.part)}</text>`});}
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
