@@ -1,0 +1,133 @@
+<title>ミニカー AI コーチの使い方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly guide for people opening a shared demo link
+   IDEA a pit-crew briefing sheet: what the car did, what the coach says, try the fix
+   PICTURE the real demo screen (course map with callouts) large, then before/after
+   COLOUR white / near-black ink, racing orange #f26b1d leads, track red #e0384b and green #22b573 for before/after
+   TYPE M PLUS 1p 800 for headings, M PLUS 1p 400 for text
+   LAYOUT laptop: title + 3 steps left, screenshot right; phone: title, screenshot, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eef0f3);--sub:light-dark(#555b66,#a9b0bb);--line:light-dark(#e4e6ea,#2a2e35);--panel:light-dark(#f6f7f9,#1b1e23);--or:#f26b1d;--orsoft:light-dark(#fff1e8,#2a1c12);--red:#e0384b;--green:#22b573}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS 1p",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:0 0 16px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--sub);max-width:36em}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f1115}
+.shot img{display:block;width:100%}
+.cap{font-size:13px;color:var(--sub);margin-top:8px}
+.notice{background:var(--orsoft);border-left:4px solid var(--or);padding:12px 16px;border-radius:6px;margin:20px 0}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.num{width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.btn{display:inline-block;background:var(--or);color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;white-space:nowrap}
+.btn.g{background:#5a6270}
+.alt{background:var(--panel)}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.car{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.car .tag{font-size:13px;color:var(--sub)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.read{display:grid;gap:14px}
+.read div{border-top:1px solid var(--line);padding-top:12px}
+.k{font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+footer{font-size:13px;color:var(--sub)}
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero .shotcol{order:2}.hero .txt{order:1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band">
+ <div class="wrap hero">
+  <div class="txt">
+   <h1>🏁 ミニカー AI コーチの使い方</h1>
+   <p class="lead">自動運転ミニカーの走行記録を入れると、どのコーナーで何が起きたかを図で示し、AI コーチが制御パラメータの直し方を提案します。提案はその場のシミュレータで走らせ直して、本当に速く・安全になるかまで確かめられます。</p>
+   <div class="notice">リンク（<code>https://…gradio.live</code>）は別のメッセージで届きます。作者の Google Colab が動いている間だけ開けます。「No interface is running right now」と出たら止まっているので、作者に声をかけてください。</div>
+   <h2>3 ステップで試す（ファイルは要りません）</h2>
+   <ol class="steps">
+    <li><span class="num">1</span><div><h3>サンプルを選ぶ</h3><p>左の「またはサンプル」から <span class="btn g">突っ込みすぎる車（sim）</span> を押します。走行記録が読み込まれ、すぐ解析が始まります（数秒〜十数秒）。</p></div></li>
+    <li><span class="num">2</span><div><h3>コーチの図解を読む</h3><p>コース図に赤い吹き出しで「どこで・何が・どう直す」が出ます。下の文章が提案の本文です。</p></div></li>
+    <li><span class="num">3</span><div><h3>提案を試す</h3><p>下のタブ「🧪 提案を sim で試す」→ <span class="btn">▶ この設定で走らせる</span>。提案前（赤）と提案後（緑）の走りとタイムが並びます。</p></div></li>
+   </ol>
+  </div>
+  <div class="shotcol">
+   <div class="shot"><img src="coach.jpg" alt="ミニカー AI コーチの画面。コース図の上に問題のコーナーの吹き出し、下に速度と壁余裕のグラフ" width="900" height="1256"></div>
+   <p class="cap">「突っ込みすぎる車」を解析したところ。上の 4 つの数字、コース図の吹き出し、提案文、速度と壁余裕のグラフ。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>サンプルは 3 台。どれも同じコース（M-05）</h2>
+  <div class="cars">
+   <div class="car"><h3>舵が効かない車</h3><p class="tag">シミュレータの走行</p><p>舵が 6 割しか効かない設定。ヘアピンで外へ膨らんで壁に当たります。コーチが「舵の効き」を上げる提案をするか見てください。</p></div>
+   <div class="car"><h3>突っ込みすぎる車</h3><p class="tag">シミュレータの走行</p><p>コーナーを速く回ろうとしすぎて、タイヤが滑って外へ。速さと安全の両立をどう提案するかが見どころです。</p></div>
+   <div class="car"><h3>M-05 MPPI ゴースト</h3><p class="tag">実際の記録</p><p>MPPI という制御で走った記録。壁接触は 0 回なので、「あとどこを詰めるか」の提案になります。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>画面の見方</h2>
+   <div class="read">
+    <div><p class="k">上の 4 つの数字</p><p>ベストラップ、壁接触の回数、参照線からの横ずれ、速度。壁接触が赤いときは、まずこれを 0 にするのが先です。</p></div>
+    <div><p class="k">コーチの図解（コース図）</p><p>点の色が速度（赤ほど速い）、✖ が壁に当たった場所、C1〜C5 がコーナーの名前。吹き出しが問題のコーナーと直し方です。</p></div>
+    <div><p class="k">📈 速度と壁余裕</p><p>横軸はスタートからの距離。上は実際の速度（橙）と限界速度の目安（点線）、下は壁までの余裕。余裕が 0 に落ちたところが接触です。</p></div>
+    <div><p class="k">🔁 自動改善ループ</p><p>「提案 → sim で採点 → またコーチへ」を何回か自動で回して、タイムと接触回数の推移を見ます。一番よかった設定が残ります。</p></div>
+    <div><p class="k">画面の「コーチ：…」の行</p><p>LLM（Gemini）が答えたか、ルールベースの代わりのコーチが答えたかが出ます。どちらでも図解と sim での検証は同じように動きます。</p></div>
+   </div>
+  </div>
+  <div>
+   <div class="shot"><img src="before_after.jpg" alt="提案前（赤）と提案後（緑）の走行軌跡と、ベストラップ・壁接触・横ずれの比較の棒グラフ" width="1000" height="474"></div>
+   <p class="cap">「🧪 提案を sim で試す」の結果。<span class="dot" style="background:var(--red)"></span>提案前 12.95 秒・接触 9 回 → <span class="dot" style="background:var(--green)"></span>提案後 12.10 秒・接触 0 回（作者が試したときの例）。</p>
+   <h2 style="margin-top:28px">自分の走行記録を入れるとき</h2>
+   <p>左上の欄に、rosbag（<code>.mcap</code> / <code>.db3</code> / ROS 1 の <code>.bag</code>）か bag フォルダを丸ごと <code>.zip</code> にしたもの、または CSV（<code>t,x,y[,v]</code>）を入れて <span class="btn">🔍 解析してコーチに聞く</span>。</p>
+   <div class="scroll"><table>
+    <thead><tr><th>読むトピック</th><th>使う値</th></tr></thead>
+    <tbody>
+     <tr><td><code>/sim/ground_truth</code></td><td>位置・向き・速度・舵</td></tr>
+     <tr><td><code>nav_msgs/Odometry</code>（<code>/odom</code> など）</td><td>位置・向き・速度</td></tr>
+     <tr><td><code>geometry_msgs/PoseStamped</code></td><td>位置・向き（速度は差分から）</td></tr>
+     <tr><td><code>/actuator_cmd</code></td><td>舵（あれば）</td></tr>
+    </tbody>
+   </table></div>
+   <p class="cap">コースは M-05 を前提にしています。違うコースの記録だと、コーナーの判定がずれます。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>しくみ</h2>
+   <p>走行記録から、コーナーごとの速度・膨らみ・壁までの余裕を計算し、その要約を AI コーチに渡します。コーチは「問題・根拠の数値・対策・変えるパラメータ」を返し、アプリがそれを図に描きます。</p>
+   <p>提案の良し悪しは、作者が作った簡易シミュレータ（運動学モデル＋Pure Pursuit＋タイヤの限界）で 3 周走らせて採点します。実機でそのまま同じだけ速くなるとは限りません。</p>
+  </div>
+  <div>
+   <h2>よくあること</h2>
+   <details><summary>「No interface is running right now」と出る</summary><p>作者の Colab が止まっています。リンクは起動のたびに変わるので、作者から新しいリンクをもらってください。</p></details>
+   <details><summary>押しても反応がない・遅い</summary><p>無料の Colab で動いているので、LLM に聞くときは 10〜30 秒かかることがあります。同時に何人も使うと遅くなります。</p></details>
+   <details><summary>アップロードしたファイルはどうなる？</summary><p>作者の Colab に一時的に置かれて解析に使われ、Colab を止めると消えます。社外に出せないデータは入れないでください。</p></details>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">講座「AIプログラミングラボ」（2026）のデモ。コースと記録は作者の自作シミュレータ jetracer_sim から取っています。</div></footer>
