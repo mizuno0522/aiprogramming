@@ -1,0 +1,7 @@
+gradio>=6.0
+plotly>=5.20
+numpy
+pandas
+rosbags>=0.10
+huggingface_hub>=0.30
+requests
