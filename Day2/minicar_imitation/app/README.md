@@ -48,9 +48,26 @@ short_description: rosbag から方策をその場で学習し、sim で手本�
 |---|---|
 | `app.py` | Gradio の画面 |
 | `policy.py` | 観測の作り方・学習・横ずらし拡張・方策で sim を走らせる |
-| `viz_il.py` | 並べた軌跡・舵の比較・オフライン vs 走行 の図 |
+| `viz_il.py` | 並べた軌跡・舵の比較・オフライン vs 走行・大きさ比べの図 |
+| `explore.py` | 第 2 回：同じタスクを大きさの違うモデル（線形・MLP tiny〜large・勾配ブースティング）で解いて並べる |
+| `modelcard.py` | 第 2 回：Model Card（5 つの問い）・Datasheet を書き、Hugging Face Hub に公開する |
 | `track.py` / `bagio.py` / `viz.py` | AI コーチと共通（コース・解析・sim、bag 読み込み、図の部品） |
 | `make_samples.py` | `samples/*.zip` を作り直す |
+
+
+## 第 2 回「モデルを探索する」で足したもの
+
+| 講義 | このデモでは |
+|---|---|
+| 同じタスク、違う大きさ（Whisper tiny〜large-v3） | 「📏 大きさ比べ」タブ：線形（16）→ MLP tiny（82）/ small（434）/ base（4,802）/ large（134,146）→ 勾配ブースティング（約 2 万ノード）を、大きさ・ファイル・1 回の判断の速さ・オフラインの誤差・sim の成績で並べる |
+| モデルを読む 5 つの問い・Model Card | 「📇 Model Card」タブ：各モデルに 5 つの問い＋限界のカードを自動で書く。評価欄はオフラインと閉ループの両方 |
+| Datasheets for Datasets | 手本の bag に DATASHEET.md を付ける（bag そのものは公開しない） |
+| 系譜と論文 | カードに PilotNet・DAgger・Model Cards・Datasheets・ALVINN との「つながり」の表。arXiv リンクで Hub の論文ページにも並ぶ |
+| Hub で公開・huggingface_hub | Colab の ⑩ で 1 モデル = 1 リポジトリとして公開し、コレクションにまとめる（トークンは Colab シークレット `HF_TOKEN`） |
+
+作成時の試走（上手な運転・seed 0・拡張あり）: 走らせて一番は **MLP-small（434 重み・13.90 s・接触 0）**。
+MLP-large（134,146 重み）はオフラインの誤差 1.02° と小さいが 14.10 s・接触 3、ファイルは約 1 MB。拡張なしでは MLP は大きさに関係なく周回できなかった。
+**大きいほど真似は上手になるが、走りが上手になるとは限らない。**
 
 ---
 
@@ -59,6 +76,7 @@ short_description: rosbag から方策をその場で学習し、sim で手本�
 > 4・5 は作成時の試走メモ（各 1 回、seed 0）の下書きです。ご自分で回した結果に書き換えてください。
 
 ### 1. 使ったモデル
+（第 2 回の「大きさ比べ」では、MLP を tiny / small / base / large の 4 つの大きさに分けて計 6 種類。）
 scikit-learn の 3 つ。どれも入力 7 次元 → 出力 2 次元の回帰で、CPU で 0.1〜3 秒で学習できる大きさ。
 - 線形回帰（Ridge）
 - 小さな NN（MLP、隠れ層 64-64、early stopping）

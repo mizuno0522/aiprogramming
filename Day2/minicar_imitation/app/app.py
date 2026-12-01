@@ -4,6 +4,8 @@
   pip install -r requirements.txt
   python app.py
 """
+import shutil
+import tempfile
 import time
 from pathlib import Path
 
@@ -11,6 +13,8 @@ import gradio as gr
 import pandas as pd
 
 import bagio
+import explore as E
+import modelcard as MC
 import policy as P
 import track as T
 import viz
@@ -157,6 +161,38 @@ def _verdict(expert, rows, best):
     return (f"#### 🏆 {best['label']}：ベスト {best['best_lap_s']:.2f} s{diff}・壁接触 {best['wall_contacts']} 回{note}")
 
 
+# ---- 第 2 回「モデルを探索する」：同じタスク、違う大きさ ＋ Model Card ----
+def run_sizes(path, aug_mode, progress=gr.Progress()):
+    path = path or str(SAMPLES["上手な運転（sim）"])
+    progress(0.01, desc="bag を読む")
+    try:
+        raw, desc = bagio.read_any(path)
+    except Exception as e:
+        raise gr.Error(f"読み込めませんでした: {e}")
+    expert, edf = T.analyze(raw, Path(path).name)
+    edf["steer_src"], src = P.expert_steer(edf)
+    rows, infos, _ = E.compare_sizes(edf, aug_modes=AUG[aug_mode], progress=progress)
+    meta = MC.dataset_meta(edf, expert, desc, src, path)
+    state = dict(rows=rows, infos=infos, meta=meta, expert=expert)
+    head = f"**手本**　{meta['title']}（ベスト {_lap(expert['best_lap_s'])}・接触 {expert['wall_contacts']} 回）\n\n"
+    labels = [r["label"] for r in rows]
+    best, _ = E.pick(rows)
+    return (head + E.summary_md(rows, expert), E.table(rows, expert), viz_il.size_chart(rows, expert["best_lap_s"]), state,
+            gr.update(choices=labels, value=(best or rows[0])["label"]))
+
+
+def show_card(label, state):
+    if not state or not label:
+        return "左の「📏 大きさ比べ」を先に実行してください。", "", None
+    row = next(r for r in state["rows"] if r["label"] == label)
+    tmp = Path(tempfile.mkdtemp())
+    d = MC.save_bundle(row, state["infos"][row["aug"]], state["meta"], state["expert"], state["rows"], tmp)
+    card = (d / "README.md").read_text(encoding="utf-8")
+    _, front, body = card.split("---", 2)
+    z = shutil.make_archive(str(tmp / d.name), "zip", d)
+    return body, f"```yaml\n---{front}---\n```", z
+
+
 def load_sample(name, models, aug, progress=gr.Progress()):
     p = str(SAMPLES[name])
     return (p, *run(p, name, models, aug, progress))
@@ -212,11 +248,32 @@ with gr.Blocks(title="ミニカー模倣学習ラボ") as demo:
         with gr.Tab("📋 数字と学習データ"):
             info = gr.Markdown()
             table = gr.Dataframe(interactive=False)
+        with gr.Tab("📏 大きさ比べ（第 2 回）"):
+            gr.Markdown("Whisper の tiny〜large と同じく、**同じタスクを大きさの違うモデルで** 解いて並べます。"
+                        "線形 → MLP tiny / small / base / large → 勾配ブースティング。"
+                        "大きさ・ファイル・1 回の判断の速さ・オフラインの誤差・sim で走らせた成績を 1 つの表に。"
+                        "上の ① の bag（空ならサンプル「上手な運転」）と ② の拡張の設定を使います（1 分ほど）。")
+            size_btn = gr.Button("📏 大きさを比べる", variant="primary")
+            size_md = gr.Markdown()
+            size_plot = gr.Plot()
+            size_table = gr.Dataframe(interactive=False)
+        with gr.Tab("📇 Model Card（第 2 回）"):
+            gr.Markdown("「📏 大きさ比べ」で学習したモデルに、講義の **5 つの問い**（何のため・入出力・学習データ・学習方法・評価）"
+                        "で Model Card を自動で書きます。zip には README.md（カード）・DATASHEET.md・model.skops・config.json が入り、"
+                        "そのまま Hugging Face Hub のモデルリポジトリにできます（Colab の ⑩ で公開）。bag そのものは入りません。")
+            card_pick = gr.Dropdown(label="モデル", choices=[])
+            card_zip = gr.File(label="カード＋モデル（zip）")
+            with gr.Accordion("Hub が読むメタデータ（YAML）", open=False):
+                card_yaml = gr.Markdown()
+            card_md = gr.Markdown()
+    size_state = gr.State()
 
     outs = [board, verdict, grid, steer, scatter, cmap, adv, info, table]
     go_btn.click(lambda f, m, a, progress=gr.Progress(): run(f, None, m, a, progress), [file, models, aug], outs)
     for b in sample_btns:
         b.click(load_sample, [b, models, aug], [file, *outs])
+    size_btn.click(run_sizes, [file, aug], [size_md, size_table, size_plot, size_state, card_pick])
+    card_pick.change(show_card, [card_pick, size_state], [card_md, card_yaml, card_zip])
 
 if __name__ == "__main__":
     demo.launch(theme=gr.themes.Soft(primary_hue="emerald", neutral_hue="slate"), css=CSS, js=FORCE_DARK,
