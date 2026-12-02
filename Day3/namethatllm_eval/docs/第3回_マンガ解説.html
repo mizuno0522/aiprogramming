@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3回 マンガ解説</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study manga, playful but accurate
+   IDEA a printed Japanese manga chapter: white sheets, ink panels, screentone, speech bubbles
+   PICTURE the panels themselves, two original characters drawn in ink (ユウ the learner, ソラ先生 the mentor)
+   COLOUR paper white, ink black, one red for keywords; night = inverted paper
+   TYPE Dela Gothic One for chapter titles and SFX + Zen Maru Gothic for dialogue
+   LAYOUT webtoon column of manga pages, 2-col panel grid on wide screens, single column under 560px */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#0c0c0e);--paper:light-dark(#ffffff,#18181b);--ink:light-dark(#111111,#efefea);--red:light-dark(#d7261b,#ff6a5a);--soft:light-dark(#f1f0ec,#232327);--mute:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:14px;margin-bottom:22px}
+.ch{background:var(--ink);color:var(--paper);padding:10px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch b{font:400 15px "Dela Gothic One",sans-serif;color:var(--red);background:var(--paper);padding:2px 8px}
+.ch h2{margin:0;font:400 clamp(20px,4.6vw,28px)/1.2 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.p{border:3px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:9px;padding:12px 12px 0;position:relative;overflow:hidden}
+.p.w{grid-column:1/-1}
+.p.tone{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:6px 6px}
+.b{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:8px 14px;max-width:88%;font-weight:700;font-size:15.5px;line-height:1.55;position:relative}
+.b.y{align-self:flex-start}
+.b.s{align-self:flex-end}
+.b.y::after,.b.s::after{content:"";position:absolute;bottom:-11px;width:14px;height:14px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.b.y::after{left:26px;transform:skewX(25deg) rotate(45deg)}
+.b.s::after{right:26px;transform:skewX(-25deg) rotate(45deg)}
+.b.shout{border-radius:6px;border-width:3px;font-size:17px}
+.n{background:var(--ink);color:var(--paper);padding:7px 12px;font-size:14px;line-height:1.55;align-self:flex-start;max-width:100%}
+.n.l{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.src{font-size:13px;color:var(--mute);line-height:1.5}
+em{font-style:normal;color:var(--red)}
+.stage{display:block;width:100%;height:auto;margin-top:auto}
+.f{border:2px solid var(--ink);background:var(--paper);padding:10px}
+.big{font:400 clamp(22px,5vw,30px)/1.15 "Dela Gothic One",sans-serif}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.era{border:2.5px solid var(--ink);padding:10px;text-align:center;background:var(--paper)}
+.era .v{font:400 15px "Dela Gothic One",sans-serif}
+.era .k{font:400 clamp(18px,4vw,24px)/1.2 "Dela Gothic One",sans-serif;color:var(--red);margin:4px 0}
+.era .d{font-size:13px;line-height:1.45}
+.eq{display:grid;gap:8px}
+.eq div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.eq span{border:2px solid var(--ink);padding:3px 9px;background:var(--paper)}
+.eq .r{background:var(--red);color:#fff;border-color:var(--red)}
+.eq i{font-style:normal;font:400 14px "Dela Gothic One",sans-serif;width:3.4em}
+code,pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0;background:var(--ink);color:var(--paper);padding:12px 14px;overflow-x:auto}
+pre .c{color:color-mix(in srgb,var(--paper) 60%,var(--red))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:700}
+td code{font-size:12.5px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow div{border:2.5px solid var(--ink);padding:8px;background:var(--paper);font-size:13px;line-height:1.45}
+.flow div b{display:block;font:400 15px/1.25 "Dela Gothic One",sans-serif;margin-bottom:3px}
+.flow div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--red);color:var(--red);font-weight:900;padding:2px 10px;border-radius:99px}
+.hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hf div{border:2.5px solid var(--ink);padding:10px;background:var(--paper);font-size:13.5px;line-height:1.5}
+.hf h3{margin:0;font:400 19px "Dela Gothic One",sans-serif}
+.hf .q{color:var(--red);font-weight:900}
+.hf code{display:block;font-size:12px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hf ul{margin:0;padding-left:1.1em}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sched div{border:2px solid var(--ink);padding:7px;font-size:12.5px;line-height:1.4;background:var(--paper)}
+.sched div b{display:block;font:400 14px "Dela Gothic One",sans-serif}
+.sched div.now{background:var(--ink);color:var(--paper)}
+.sched div.now b{color:var(--red)}
+.cover{grid-column:1/-1;border:4px solid var(--ink);position:relative;overflow:hidden;background:var(--paper)}
+.cover svg{display:block;width:100%;height:auto}
+.cover .t{position:absolute;left:0;right:0;top:0;padding:16px 18px}
+.cover .lab{font:900 14px "Zen Maru Gothic",sans-serif;background:var(--ink);color:var(--paper);display:inline-block;padding:3px 10px}
+.cover h1{margin:8px 0 0;font:400 clamp(26px,6.4vw,46px)/1.12 "Dela Gothic One",sans-serif;letter-spacing:-.02em;text-shadow:3px 3px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper)}
+.cover h1 span{color:var(--red)}
+.fin{text-align:right;font:400 22px "Dela Gothic One",sans-serif;padding:4px 6px 0}
+@media(max-width:560px){.cover .t{position:static;padding:14px 14px 0}.grid{grid-template-columns:minmax(0,1fr)}.three,.hf{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet{padding:8px}.b{font-size:15px}.stack thead{display:none}.stack tr{display:grid;border:1.5px solid var(--ink);margin-bottom:6px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}.stack td::before{content:attr(data-l);font-weight:700;flex:none}.stack td:first-child{background:var(--ink);color:var(--paper)}}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:4px 8px;align-items:center;font-size:13.5px;font-weight:700}
+.bar .bn{font:400 14px "Dela Gothic One",sans-serif}
+.bar .bt{border:2px solid var(--ink);height:18px;background:var(--paper)}
+.bar .bf{display:block;height:100%;min-width:3px;background:var(--ink)}
+.bar .bf.r{background:var(--red)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.bar .bd{grid-column:2/-1;font-size:12px;font-weight:500;color:var(--mute);margin-top:-4px}
+.flow5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tree{display:grid;gap:4px;justify-items:center}
+.tree div{border:2.5px solid var(--ink);padding:8px 12px;background:var(--paper);text-align:center;width:min(100%,360px);font-size:13.5px}
+.tree div b{display:block;font:400 16px "Dela Gothic One",sans-serif}
+.tree div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tree i{font-style:normal;font:400 18px "Dela Gothic One",sans-serif}
+@media(max-width:560px){.flow5,.flow[style],.hf[style]{grid-template-columns:minmax(0,1fr) !important}.eq div{display:block}.eq i{display:inline-block}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--paper)"/><circle cx="2.5" cy="2.5" r="1.3" fill="var(--ink)"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="2"/></pattern>
+</defs></svg>
+
+<div class="wrap" id="book"></div>
+
+<script>
+{
+/* ---- characters (original): ユウ = learner, ソラ先生 = mentor ---- */
+const I='var(--ink)',P='var(--paper)';
+function eyes(e){
+  const at=[43,67];
+  if(e==='happy')return at.map(x=>`<path d="M${x-6} 62 Q${x} 54 ${x+6} 62" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  if(e==='surprised')return at.map(x=>`<circle cx="${x}" cy="59" r="6.5" fill="${P}" stroke="${I}" stroke-width="2.2"/><circle cx="${x}" cy="59" r="2.2" fill="${I}"/>`).join('');
+  if(e==='think')return at.map((x,i)=>`<path d="M${x-6} 61 L${x+6} 61" stroke="${I}" stroke-width="3" stroke-linecap="round"/><path d="M${x-7} ${i?48:51} L${x+7} ${i?51:48}" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+  return at.map(x=>`<ellipse cx="${x}" cy="60" rx="3.8" ry="5.8" fill="${I}"/><circle cx="${x-1.2}" cy="57.6" r="1.4" fill="${P}"/>`).join('');
+}
+function mouth(e){
+  if(e==='happy')return `<path d="M46 75 Q55 90 64 75 Z" fill="${I}"/>`;
+  if(e==='surprised')return `<ellipse cx="55" cy="80" rx="4.5" ry="6" fill="${I}"/>`;
+  if(e==='think')return `<path d="M48 80 q3.5 -3 7 0 q3.5 3 7 0" fill="none" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<path d="M49 77 Q55 82 61 77" fill="none" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+function extra(e){
+  if(e==='surprised')return `<path d="M97 14 L93 38 M101 40 L100 44" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M8 22 L18 30 M4 40 L15 42" stroke="${I}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(e==='think')return `<path d="M92 34 q6 10 0 14 q-6 -4 0 -14Z" fill="${P}" stroke="${I}" stroke-width="2"/>`;
+  if(e==='happy')return `<path d="M98 26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="var(--red)"/><path d="M36 70 l-4 5 M42 70 l-4 5 M70 70 l-4 5 M76 70 l-4 5" stroke="var(--red)" stroke-width="1.6"/>`;
+  return '';
+}
+function yu(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${I}"/>
+  <path d="M44 94 L55 110 L66 94Z" fill="${P}"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M22 56 C18 24 40 14 58 16 C80 14 94 30 88 56 L82 42 L76 52 L68 36 L60 50 L52 34 L44 50 L36 38 L30 52Z" fill="${I}"/>
+  ${eyes(e)}${mouth(e)}${extra(e)}</g>`;
+}
+function sora(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M18 52 C14 18 96 18 92 52 L96 104 L80 104 L80 62 L30 62 L30 104 L14 104Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M55 96 L47 130 M55 96 L63 130" stroke="${I}" stroke-width="2.4"/><path d="M51 100 L55 118 L59 100Z" fill="var(--red)"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M23 52 C22 22 88 22 87 52 C78 40 62 34 50 41 C40 46 31 49 23 52Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  ${eyes(e)}
+  <circle cx="43" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><circle cx="67" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><path d="M53 59 L57 59" stroke="${I}" stroke-width="2"/>
+  ${mouth(e)}${extra(e)}</g>`;
+}
+function stage(c){
+  if(!c)return '';
+  const lines=(c.y==='surprised'||c.s==='surprised')?Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<line x1="${160+Math.cos(a)*70}" y1="${70+Math.sin(a)*40}" x2="${160+Math.cos(a)*240}" y2="${70+Math.sin(a)*160}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".35"/>`}).join(''):'';
+  return `<svg class="stage" viewBox="0 0 320 130" aria-hidden="true">${lines}${c.y?yu(c.y,c.s?6:40):''}${c.s?sora(c.s,c.y?204:170):''}</svg>`;
+}
+/* ---- panels: [type, text]  y=ユウ, s=ソラ先生, n=narration, f=figure html ---- */
+function item([t,h]){
+  if(t==='y'||t==='s')return `<div class="b ${t}">${h}</div>`;
+  if(t==='Y'||t==='S')return `<div class="b shout ${t.toLowerCase()}">${h}</div>`;
+  if(t==='n')return `<div class="n">${h}</div>`;
+  if(t==='l')return `<div class="n l">${h}</div>`;
+  if(t==='src')return `<div class="src">${h}</div>`;
+  return `<div class="f">${h}</div>`;
+}
+const panel=p=>`<div class="p${p.w?' w':''}${p.tone?' tone':''}">${p.i.map(item).join('')}${stage(p.c)}</div>`;
+
+
+const COVER=`<div class="cover">
+<svg viewBox="0 0 640 380" aria-hidden="true">
+${Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<line x1="${320+Math.cos(a)*120}" y1="${250+Math.sin(a)*60}" x2="${320+Math.cos(a)*700}" y2="${250+Math.sin(a)*500}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".22"/>`}).join('')}
+<g transform="translate(90,125) scale(1.9)">${yu('surprised',0)}</g>
+<g transform="translate(340,125) scale(1.9)">${sora('normal',0)}</g>
+</svg>
+<div class="t"><span class="lab">AIプログラミングラボ 2026 ・ 第3回 12/3（木）</span>
+<h1>モデルを<span>どう評価</span>するか<br>良いAIとは、何が良い？</h1></div></div>`;
+
+const MET=[['Accuracy','970／1,000',97,'高く見えるが、不良を10個流している'],['Precision','40／60',67,'低いと：良品を捨てる・再検査が増える'],['Recall','40／50',80,'低いと：不良品が後工程や客先に流れる']];
+
+const PAGES=[
+{h:['その1','良いAIとは、何が良いのか？'],p:[
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','前回はModel Cardを「5つの問い」で読んだ。5つ目は「どの指標で評価されているか」（例：WhisperはWER）。'],['y','WERで評価されてる…って書いてあっても、それが何を測ってて、何が「良い」のかはよく分からなかったな。'],['s','今日はそこを掘るよ。テーマは<em>「良いAIとは、何が良いのか？」</em>']]},
+ {w:1,i:[['f',`<div class="three">
+   <div class="era"><div class="v">回帰</div><div class="k">どれだけ近いか</div><div class="d">MAE・RMSE</div></div>
+   <div class="era"><div class="v">分類・音声認識</div><div class="k">どれだけ当たるか</div><div class="d">Accuracy・Precision・Recall・F1・WER</div></div>
+   <div class="era"><div class="v">Embedding・生成AI</div><div class="k">どれだけ役に立つか</div><div class="d">検索性能・類似度・人間評価・LLM-as-a-Judge</div></div></div>`]]},
+ {c:{y:'surprised'},i:[['y','「良い」の意味が、タスクごとに全然ちがう！']]},
+ {c:{s:'happy'},i:[['s','そう。評価指標は<em>「このモデルに何をできるようにしたいのか」</em>を知る手掛かりなの。']]},
+ {w:1,i:[['f',`<div class="sched">${[['第2回','Model','モデルを探索する'],['第3回','Evaluation','モデルをどう評価するか',1],['第4回','Failure','AI/MLはなぜ失敗するのか'],['第5回','Experiment','試して、比べる'],['第6回','Optimization','AIにAIを改善させる'],['第7回','MLOps','MLOpsと継続的な機械学習'],['第8回','AI Engineering','AI Engineeringと継続的改善']].map(r=>`<div${r[3]?' class="now"':''}><b>${r[0]}</b>${r[1]}<br><span style="opacity:.75">${r[2]}</span></div>`).join('')}</div>`],['n','今日の位置：「Evaluation」。指標は何を測り、何を「良い」とするのか。従来のMLと生成AIで評価はどう違うのか。']]}
+]},
+{h:['その2','タスクで変わる「良さ」'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','指標ってたくさんあるけど、どれが何を測ってるの？'],['s','一覧にするとこう。右の列「何をできるようにしたいか」に注目してね。']]},
+ {w:1,i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th>タスク</th><th>指標</th><th>何を測るか</th><th>何をできるようにしたいか</th></tr></thead><tbody>
+   ${[['回帰','MAE・RMSE','予測と実測のずれ。RMSEは大きな外れを重く数える','大きく外さない'],['分類','Accuracy','全体のうち正しく判定した割合','全体として当てる'],['分類','Precision・Recall・F1','誤報の少なさ・見逃しの少なさ・その両立','何を避けたいかを選ぶ'],['音声認識','WER','単語の置き換え・抜け・余計な挿入の割合（低いほど良い）','言葉を正しく書き起こす'],['Embedding','検索性能・類似度','意味の近いものが近くに並ぶか','意味で探せる'],['生成AI','人間評価・LLM-as-a-Judge','人やLLMが、回答の質を判定する','役に立つ答えを返す']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="指標"><b>${r[1]}</b></td><td data-l="測るもの">${r[2]}</td><td data-l="目的"><em>${r[3]}</em></td></tr>`).join('')}</tbody></table></div>`]]},
+ {c:{y:'surprised'},i:[['y','WERは<em>低いほど良い</em>んだ！ 誤りの率だから、そりゃそうか。']]},
+ {c:{s:'normal'},i:[['s','もう一つ気づいた？ 上の行ほど<em>「正解」がはっきり</em>していて、下の行ほど正解が一つに決まらないの。']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['y','たしかに…数値の予測なら答えは一つだけど、生成AIの「良い答え」って一つじゃないもんね。'],['s','だから下に行くほど評価が難しくなる。生成AIの評価は<em>その4</em>でじっくりやるよ。']]}
+]},
+{h:['その3','見逃しを減らすか、誤報を減らすか'],p:[
+ {w:1,c:{s:'normal'},i:[['n','例：外観検査AI。部品1,000個のうち本当の不良は50個。AIが「不良」と判定したのは60個。'],['s','結果を4つのマスに分けてみよう。'],['f',`<div class="scroll"><table><thead><tr><th></th><th>判定：不良</th><th>判定：良品</th></tr></thead><tbody>
+   <tr><th>実際：不良</th><td><b class="big">40</b><br>見つけた</td><td><b class="big" style="color:var(--red)">10</b><br><em>見逃し</em></td></tr>
+   <tr><th>実際：良品</th><td><b class="big" style="color:var(--red)">20</b><br><em>誤報</em></td><td><b class="big">930</b><br>正しく良品</td></tr></tbody></table></div>`],['src','数値は説明用の例です（講義資料より）']]},
+ {c:{y:'happy'},i:[['y','正解率は970／1,000で<em>97%</em>！ めちゃくちゃ優秀じゃん！']]},
+ {c:{s:'surprised'},i:[['S','待って！ 不良を10個、流してるのよ！']]},
+ {w:1,i:[['f',`<div class="bars">${MET.map(([n,f,v,d])=>`<div class="bar"><span class="bn">${n}</span><span class="bt"><span class="bf${v<90?' r':''}" style="width:${v}%"></span></span><span class="bv">${v}%</span><span class="bd">${f}　${d}</span></div>`).join('')}</div>`]]},
+ {c:{y:'think'},i:[['y','Precisionは「不良と言ったうち本当に不良だった割合」、Recallは「本当の不良のうち見つけた割合」か。'],['n','不良がもともと少ないので、全部「良品」と答えてもAccuracyは95%になる。']]},
+ {c:{s:'normal'},i:[['s','誤報が多いと良品を捨てて再検査が増える。見逃しが多いと不良品が客先へ。<em>どっちが痛い？</em>']]},
+ {w:1,tone:1,c:{y:'surprised',s:'happy'},i:[['y','車のブレーキ部品なら見逃しの方が怖いし、安いネジなら誤報で捨てる方がもったいない…？'],['Y','どちらを重く見るかは、モデルではなく、使う現場が決める！']]}
+]},
+{h:['その4','生成AIの評価：LLM-as-a-Judge'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','生成AIの回答って正解が一つじゃないよね。人が全部読んで採点するの？'],['s','それは高くつく。そこで出てきたのが<em>「LLMに採点させる」</em>という方法。']]},
+ {w:1,i:[['f',`<div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div><b>質問</b>評価用の問い</div>
+   <div><b>回答A・回答B</b>比べたいモデルの出力</div>
+   <div class="hl"><b>審査役のLLM</b>採点基準を与えて判定</div>
+   <div><b>判定と理由</b>Aが良い／引き分け</div></div>`]]},
+ {c:{y:'surprised'},i:[['y','AIがAIを採点!? それ、信用していいの？']]},
+ {c:{s:'normal'},i:[['f',`<div class="big" style="color:var(--red)">80%超</div>`],['s','GPT-4のような強いLLMの判定は、人間の好みと<em>80%以上一致</em>。人間同士の一致度と同じくらいだったの。']]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['S','ただし、審査役にも偏りがある！'],['f',`<div class="hf">
+   <div><h3>位置の偏り</h3><span class="q">順番で変わる</span><ul><li>並べた順番で判定が変わる</li></ul></div>
+   <div><h3>長さの偏り</h3><span class="q">長いと高評価</span><ul><li>長い回答を良いと判定しがち</li></ul></div>
+   <div><h3>自分びいき</h3><span class="q">身内に甘い</span><ul><li>自分が生成した回答を高く評価しがち</li></ul></div></div>`],['y','人間の審査員みたいなクセがあるんだね…。AとBを入れ替えて2回聞くとか、工夫が要りそう。'],['src','出典：Zheng ほか “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”（arXiv:2306.05685, NeurIPS 2023）']]}
+]},
+{h:['その5','公開されている評価を見る'],p:[
+ {w:1,c:{y:'think',s:'happy'},i:[['y','自分で評価する前に、他の人が比べた結果ってないの？'],['s','あるよ。<em>リーダーボード</em>っていう公開の順位表。タスクごとに見てみよう。']]},
+ {w:1,i:[['f',`<div class="hf">
+   <div><h3>Open ASR Leaderboard</h3><span class="q">音声認識</span><ul><li>WERと処理速度（RTFx）で比較</li><li>例：whisper-large-v3はModel Cardに平均WER 7.44と記載</li></ul><code>hf-audio/open_asr_leaderboard</code></div>
+   <div><h3>MTEB</h3><span class="q">Embedding</span><ul><li>8種類のタスク・58データセット・112言語で比較（2022年の論文時点）</li><li>「すべてで最良の手法はない」</li></ul><code>mteb/leaderboard</code></div>
+   <div><h3>Chatbot Arena（現 Arena）</h3><span class="q">生成AI</span><ul><li>人が2つの回答を見比べて投票</li><li>その結果で順位をつける</li></ul><code>arena.ai/leaderboard</code></div></div>`]]},
+ {c:{y:'happy'},i:[['y','じゃあ1位のモデルを使えば間違いなし！']]},
+ {c:{s:'think'},i:[['s','そこが落とし穴。順位は<em>「その評価データで」</em>の順位なの。自分の用途でも良いとは限らない。']]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['y','MTEBの「すべてで最良の手法はない」って、まさにそれか。自分のタスクに近い列を見なきゃ。'],['l','この後、ブラウザで実際にリーダーボードを開く。']]}
+]},
+{h:['その6','生成AIの評価を支えるOSS'],p:[
+ {c:{y:'think'},i:[['n','困りごと①'],['y','「RAGの回答が悪い。どこが悪い？」検索した文書が悪いのか、生成が悪いのか…。評価用の正解を毎回用意するのも大変。'],['S','→ Ragas']]},
+ {c:{y:'surprised'},i:[['n','困りごと②'],['y','「プロンプトを変えたら、前の質問で壊れてない？」出力は毎回少し違うし、全部目で確かめられない！'],['S','→ DeepEval']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>Ragas</h3><span class="q">正解文がなくても測る</span><ul><li>検索した文脈が質問に合っているか</li><li>回答が文脈に忠実か</li><li>Shahul Es ほか（2023）。開発者らによる論文で提案</li></ul></div>
+   <div><h3>DeepEval</h3><span class="q">「Pytestのように」</span><ul><li>LLMアプリの単体テストを書く</li><li>指標で合否を判定する</li><li>Confident AI が開発（Apache-2.0）</li></ul></div></div>`]]},
+ {w:1,c:{s:'happy'},i:[['s','2つに共通する流れはこれ。'],['f',`<div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+   <div><b>① 質問セット</b>評価用の質問を用意</div>
+   <div><b>② 実行</b>モデル・アプリに答えさせる</div>
+   <div><b>③ 採点</b>指標でスコアをつける</div>
+   <div class="hl"><b>④ 前回と比べる</b>良くなった？壊れた？</div></div>`]]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['y','普通のプログラムのテストと同じ考え方だ！ 変更するたびに回せば、壊れたらすぐ気づける。'],['src','出典：Ragas arXiv:2309.15217／github.com/confident-ai/deepeval']]}
+]},
+{h:['その7','その先：評価そのものを疑う'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['s','最後に、ちょっとだけ視点を変えるよ。<em>評価そのものを疑う</em>話。']]},
+ {c:{s:'normal'},i:[['n','グッドハートの法則'],['S','指標が目標になると、良い指標ではなくなる'],['s','点数を上げること自体が目的になると、本来測りたかった力から離れていく。'],['src','経済学者 Charles Goodhart（1975）に由来']]},
+ {c:{y:'surprised'},i:[['n','データの混入'],['Y','テスト問題を、もう見ていたら!?'],['y','評価に使う問題が学習データに混ざってたら、点数は実力を表さない。大きいモデルほど学習データの全容は見えにくい…。']]},
+ {w:1,c:{y:'think'},i:[['y','テスト勉強で過去問を丸暗記したら点は取れるけど、本当に分かってるとは限らない…ってことだ。']]},
+ {w:1,tone:1,c:{y:'surprised',s:'happy'},i:[['s','<em>理解する必要はない</em>よ。リーダーボードを見るときに、少しだけ思い出して。'],['n','次回へ：点数の裏で、何が起きている？ 平均の指標だけでは、どんなケースで失敗するのかまでは分からない → 第4回「AI/MLはなぜ失敗するのか」'],['Y','平均の裏に隠れた失敗…気になる！']]}
+]},
+{h:['その8','振り返りと、今日の問い'],p:[
+ {w:1,c:{y:'happy',s:'normal'},i:[['s','今日のまとめ。'],['f',`<div class="eq">
+   <div><i>測る</i><span>タスク別の指標</span>MAE・RMSE／Accuracy・Precision・Recall・F1／WER</div>
+   <div><i>選ぶ</i><span class="r">見逃しか誤報か</span>どちらを重く見るかは現場が決める</div>
+   <div><i>任せる</i><span>LLM-as-a-Judge</span>人間と80%超一致。ただし位置・長さ・自分びいき</div>
+   <div><i>比べる</i><span>リーダーボード・OSS</span>Open ASR・MTEB・Arena／Ragas・DeepEval</div>
+   <div><i>疑う</i><span>評価そのもの</span>グッドハートの法則・データの混入</div></div>`]]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','振り返り：資料を閉じて、覚えていることを書き出そう。<br>・今日知った評価方法（指標・リーダーボード・LLM-as-a-Judge）<br>・自分のモデルについて分かったこと（どう評価されていたか）<br>・予想と違ったこと（実装中に気になったこと）<br>・次に試したいこと（別のモデル・別の評価）'],['S','今日の問い：あなたのデモの「良さ」は、何で測れますか？'],['y','ぼくの音声メモのデモなら…WER？ でも本当に欲しいのは「あとで読んで意味が分かること」かも。それって何で測ろう…。'],['s','正解・不正解はないよ。自分の記憶と言葉で書いて、共有してね。気になったものは自分の探索にも持ち込んでみて。']]}
+]}
+];
+
+document.getElementById('book').innerHTML=
+ `<section class="sheet"><div class="grid">${COVER}</div></section>`+
+ PAGES.map((pg,k)=>`<section class="sheet"><div class="ch"><b>${pg.h[0]}</b><h2>${pg.h[1]}</h2></div><div class="grid">${pg.p.map(panel).join('')}</div>${k===PAGES.length-1?'<div class="fin">第4回につづく！</div>':''}</section>`).join('')+
+ `<p class="src" style="text-align:center">講義資料「第3回 モデルをどう評価するか」をもとにしたマンガ解説。登場人物はオリジナルです。</p>`;
+}
+</script>
