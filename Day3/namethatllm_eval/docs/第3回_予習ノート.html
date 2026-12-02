@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3回 予習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a study note before class
+   IDEA a printed study sheet that matches the day-3 manga: ink on paper, one red for keywords
+   PICTURE the inspection example at true scale: 1,000 parts as 1,000 dots, found / missed / false alarm marked
+   COLOUR paper white, ink black, one red; dark = inverted paper
+   TYPE Dela Gothic One for titles + Zen Maru Gothic for text
+   LAYOUT title + goals across the top, the 1,000-dot sheet full width beneath with its metric bars; sections in two columns below, stacking under 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--rule:light-dark(#141414,#f1efe9);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833);--dot:light-dark(#d8d5cc,#3d3b37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;padding-bottom:6px;border-bottom:3px solid var(--rule)}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+.date{color:var(--mut);margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.goals{border:3px solid var(--rule);padding:14px 18px;border-radius:4px}
+.goals ol{margin:0;padding-left:1.3em}
+.goals li{margin:2px 0}
+em{font-style:normal;color:var(--red);font-weight:700}
+.sheet{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:22px;padding-block:16px;border-top:3px solid var(--rule);border-bottom:3px solid var(--rule);align-items:center}
+.cap{color:var(--mut);font-size:14px;margin-bottom:6px}
+.fig{position:relative;height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:8px 0 14px}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bars{display:grid;gap:10px}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.bar .t b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px}
+.bar .tr{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:2px;margin:3px 0}
+.bar .tr div{height:100%;background:var(--ink)}
+.bar.r .tr div{background:var(--red)}
+.bar small{color:var(--mut);font-size:13px;display:block;line-height:1.45}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--rule);font-weight:700}
+td.num{text-align:right;white-space:nowrap}
+.cm td,.cm th{text-align:center}
+.cm td b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;display:block}
+.cm td.hit{color:var(--red)}
+pre{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.flow div{border:2px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:14px;line-height:1.45;position:relative}
+.flow div b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:16px}
+.flow div.hl{border-color:var(--red);color:var(--red)}
+.flow div.hl span{color:var(--ink)}
+.big{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:clamp(30px,4vw,40px);line-height:1;margin-right:8px}
+.callout{display:flex;align-items:center;gap:6px;margin:4px 0 12px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.paper{border:2px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--bg)}
+.paper .meta{color:var(--mut);font-size:14px;margin-bottom:8px}
+.paper dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.paper dt{font-weight:700}
+.paper dd{margin:0}
+.paper a,.lk{color:var(--red);overflow-wrap:anywhere}
+.yr{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:15px;margin-right:6px}
+.demo{background:var(--soft)}
+.demo td,.demo th{border-color:var(--line)}
+ul.tight{margin:0;padding-left:1.2em}ul.tight li{margin:4px 0}
+.n{white-space:nowrap}
+.copy{font:700 15px "Zen Maru Gothic",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;margin-bottom:8px}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav.toc{display:flex;gap:6px 18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-top:14px}
+nav.toc a{color:var(--ink);flex:none}
+html{scroll-padding-top:20px}
+@media(max-width:720px){.top,.cols,.sheet{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第3回 予習ノート<br>モデルをどう評価するか</h1>
+      <p class="date">12/3（木）8:50–12:00　AIプログラミングラボ（2026）</p>
+      <p>今日の問いは「<em>良いAIとは、何が良いのか？</em>」。前回の Model Card の5つ目の問い「どの指標で評価されているか」（例：Whisper は WER）の中身を見る。指標は何を測り、何を「良い」とするのか。従来のMLと生成AIで評価はどう違うのか。</p>
+    </div>
+    <div class="goals">
+      <h3>今日のゴール（これだけできればOK）</h3>
+      <ol>
+        <li>タスクごとの指標が <em>何を測り、何を「良い」とするか</em> を言える</li>
+        <li>外観検査の例で <em>Accuracy・Precision・Recall</em> を計算し、見逃しと誤報のどちらを重く見るか考える</li>
+        <li><em>LLM-as-a-Judge</em> の仕組みと、審査役の3つの偏りを知る</li>
+        <li>リーダーボードを一つ開き、「<em>その評価データでの</em>順位」として読む</li>
+        <li>振り返りメモを書いて共有する（<em>これで10点</em>）</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div>
+      <p class="cap">外観検査AIの例（講義スライド5）：部品 1,000 個を 1,000 個の点で。本当の不良は 50 個、AI が「不良」と判定したのは 60 個</p>
+      <div class="fig" id="dots" role="img" aria-label="1000個の点。40個が見つけた不良、10個が見逃した不良、20個が誤報、930個が正しく良品"></div>
+      <div class="key">
+        <span><i style="background:var(--red)"></i>見つけた 40</span>
+        <span><i style="border:2.5px solid var(--red)"></i>見逃し 10</span>
+        <span><i style="background:var(--ink)"></i>誤報 20</span>
+        <span><i style="background:var(--dot)"></i>正しく良品 930</span>
+      </div>
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#tasks">タスクと指標</a><a href="#cm">見逃しと誤報</a><a href="#judge">LLM-as-a-Judge</a><a href="#boards">リーダーボード</a><a href="#oss">OSS</a><a href="#doubt">評価を疑う</a><a href="#words">キーワード</a><a href="#mydemo">自分のデモ</a><a href="#papers-sec">論文ノート</a><a href="#memo">振り返り</a>
+  </nav>
+</div></header>
+
+<section class="band" id="tasks"><div class="wrap">
+  <h2>タスクで変わる「良さ」</h2>
+  <table class="stack">
+    <thead><tr><th>タスク</th><th>指標</th><th>何を測るか</th><th>何をできるようにしたいか</th></tr></thead>
+    <tbody>
+    <tr><td>回帰</td><td>MAE・RMSE</td><td>予測と実測のずれ。RMSE は大きな外れを重く数える</td><td>大きく外さない</td></tr>
+    <tr><td>分類</td><td>Accuracy</td><td>全体のうち正しく判定した割合</td><td>全体として当てる</td></tr>
+    <tr><td>分類</td><td>Precision・Recall・F1</td><td>誤報の少なさ・見逃しの少なさ・その両立</td><td>何を避けたいかを選ぶ</td></tr>
+    <tr><td>音声認識</td><td>WER</td><td>単語の置き換え・抜け・余計な挿入の割合（<em>低いほど良い</em>）</td><td>言葉を正しく書き起こす</td></tr>
+    <tr><td>Embedding</td><td>検索性能・類似度</td><td>意味の近いものが近くに並ぶか</td><td>意味で探せる</td></tr>
+    <tr><td>生成AI</td><td>人間評価・LLM-as-a-Judge</td><td>人や LLM が、回答の質を判定する</td><td>役に立つ答えを返す</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">上の行ほど「正解」がはっきりしていて、下の行ほど正解が一つに決まらない。評価指標は「<em>このモデルに何をできるようにしたいのか</em>」を知る手掛かり。</p>
+</div></section>
+
+<section class="band" id="cm"><div class="wrap cols">
+  <div>
+    <h2>見逃しを減らすか、誤報を減らすか</h2>
+    <div class="scroll"><table class="cm">
+      <tr><th></th><th>判定：不良</th><th>判定：良品</th></tr>
+      <tr><th>実際：不良</th><td class="hit"><b>40</b>見つけた</td><td class="hit"><b>10</b>見逃し</td></tr>
+      <tr><th>実際：良品</th><td><b>20</b>誤報</td><td><b>930</b>正しく良品</td></tr>
+    </table></div>
+    <ul class="tight" style="margin-top:12px">
+      <li>不良はもともと 5% しかないので、<em>全部「良品」と答えても Accuracy は 95%</em>。数が偏ったデータでは Accuracy だけ見ると騙される。</li>
+      <li>F1 は Precision と Recall の調和平均で、この例では <b>73%</b>。片方だけ高くても上がらない。</li>
+      <li>どちらを重く見るかは、<em>モデルではなく、使う現場が決める</em>。ブレーキ部品なら見逃しが怖く、安いネジなら誤報で捨てるほうがもったいない。</li>
+    </ul>
+    <p class="cap" style="margin-top:8px">数値は説明用の例（講義資料より）</p>
+  </div>
+  <div>
+    <h2>Python で確かめる</h2>
+    <button class="copy" data-copy="code1">コードをコピー</button>
+<pre id="code1"><code># pip install scikit-learn jiwer
+from sklearn.metrics import (accuracy_score, precision_score,
+                             recall_score, f1_score, confusion_matrix)
+y_true = [1]*50 + [0]*950                    # 1 = 不良
+y_pred = [1]*40 + [0]*10 + [1]*20 + [0]*930  # AI の判定
+print(confusion_matrix(y_true, y_pred, labels=[1, 0]))
+# [[ 40  10]
+#  [ 20 930]]
+print(accuracy_score(y_true, y_pred),   # 0.97
+      precision_score(y_true, y_pred),  # 0.667
+      recall_score(y_true, y_pred),     # 0.8
+      f1_score(y_true, y_pred))         # 0.727
+
+import jiwer  # WER = (置き換え S + 抜け D + 挿入 I) / 正解の単語数 N
+print(jiwer.wer("the cat sat on the mat",
+                "the cat sat on a mat today"))  # (1+0+1)/6 = 0.333</code></pre>
+    <p>WER は挿入があると 100% を超えることもある。</p>
+  </div>
+</div></section>
+
+<section class="band" id="judge"><div class="wrap cols">
+  <div>
+    <h2>生成AIの評価：LLM-as-a-Judge</h2>
+    <p>正解が一つに決まらない。人が全部読むのは高くつく。では、LLM に採点させたら？</p>
+    <div class="flow">
+      <div><b>質問</b>評価用の問い</div>
+      <div><b>回答A・B</b>比べたいモデルの出力</div>
+      <div class="hl"><b>審査役のLLM</b><span>採点基準を与えて判定</span></div>
+      <div><b>判定と理由</b>Aが良い／引き分け</div>
+    </div>
+    <div class="callout"><span class="big">80%超</span><span>GPT-4 のような強い LLM の判定は人間の好みと一致し、人間同士の一致度と同程度だった（Zheng ほか, 2023）</span></div>
+  </div>
+  <div>
+    <h2>ただし、審査役にも偏りがある</h2>
+    <table class="stack">
+      <thead><tr><th>偏り</th><th>中身</th><th>よくある対策</th></tr></thead>
+      <tbody>
+      <tr><td><b>位置の偏り</b></td><td>並べた順番で判定が変わる</td><td>A と B を入れ替えて2回聞き、両方で勝ったときだけ勝ちにする</td></tr>
+      <tr><td><b>長さの偏り</b></td><td>長い回答を良いと判定しがち</td><td>採点基準に「簡潔さ」を入れる・長さをそろえて比べる</td></tr>
+      <tr><td><b>自分びいき</b></td><td>自分が生成した回答を高く評価しがち</td><td>審査役に、比べるモデルとは別の LLM を使う</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="boards"><div class="wrap cols">
+  <div>
+    <h2>公開されている評価を見る</h2>
+    <table class="stack">
+      <thead><tr><th>タスク</th><th>リーダーボード</th><th>何で比べるか</th></tr></thead>
+      <tbody>
+      <tr><td>音声認識</td><td><a class="lk" href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a></td><td>WER と処理速度（RTFx。大きいほど速い）。whisper-large-v3 は Model Card に平均 WER 7.44 と記載</td></tr>
+      <tr><td>Embedding</td><td><a class="lk" href="https://huggingface.co/spaces/mteb/leaderboard">MTEB</a></td><td>8種類のタスク・58データセット・112言語（2022年の論文時点）。「すべてで最良の手法はない」</td></tr>
+      <tr><td>生成AI</td><td><a class="lk" href="https://arena.ai/leaderboard">Chatbot Arena（現 Arena）</a></td><td>人が2つの回答を見比べて投票し、その結果で順位をつける</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">順位は「<em>その評価データで</em>」の順位。自分の用途でも良いとは限らない。MTEB なら総合順位より、自分のタスク（検索・分類・日本語など）に近い列を見る。授業ではこの後ブラウザで実際に開く。</p>
+  </div>
+  <div id="oss">
+    <h2>生成AIの評価を支えるOSS</h2>
+    <p><b>①「RAG の回答が悪い。どこが悪い？」</b>検索した文書が悪いのか、生成が悪いのか切り分けにくい。正解を毎回用意するのも大変。<br>→ <em>Ragas</em>：正解文がなくても、検索した文脈が質問に合っているか、回答が文脈に忠実かを測る。</p>
+    <p><b>②「プロンプトを変えたら、前の質問で壊れていない？」</b>出力は毎回少し違い、全部を目で確かめられない。<br>→ <em>DeepEval</em>：「Pytest のように」LLM アプリの単体テストを書き、指標で合否を判定する（Confident AI、Apache-2.0）。</p>
+    <div class="flow">
+      <div><b>①質問セット</b>評価用の質問</div>
+      <div><b>②実行</b>モデルに答えさせる</div>
+      <div><b>③採点</b>指標でスコア</div>
+      <div class="hl"><b>④前回と比べる</b><span>良くなった？壊れた？</span></div>
+    </div>
+    <p>普通のプログラムのテストと同じ考え方。変更するたびに回せば、壊れたらすぐ気づける。</p>
+  </div>
+</div></section>
+
+<section class="band" id="doubt"><div class="wrap cols">
+  <div>
+    <h2>その先：評価そのものを疑う</h2>
+    <p><b>グッドハートの法則</b>：<em>指標が目標になると、良い指標ではなくなる</em>。点数を上げること自体が目的になると、本来測りたかった力から離れていく（経済学者 Charles Goodhart, 1975 に由来）。</p>
+    <p><b>データの混入</b>：テスト問題を、もう見ていたら？ 評価に使う問題が学習データに混ざっていると、点数が実力を表さない。大規模モデルほど学習データの全容が見えにくい（過去問の丸暗記と同じ）。</p>
+    <p><b>次回へ</b>：平均の指標だけでは、どんなケースで失敗するのかまでは分からない → 第4回「AI/ML はなぜ失敗するのか」。</p>
+    <p class="cap">理解する必要はない。リーダーボードを見るときに、少しだけ思い出す。</p>
+  </div>
+  <div id="words">
+    <h2>押さえておくキーワード</h2>
+    <div class="scroll"><table>
+      <tr><th>言葉</th><th>ひとことで</th></tr>
+      <tr><td>MAE</td><td>予測と実測のずれの絶対値の平均</td></tr>
+      <tr><td>RMSE</td><td>ずれを2乗して平均し、ルートを取る。大きな外れを重く数える</td></tr>
+      <tr><td>混同行列</td><td>「実際」と「判定」の組み合わせで4つのマスに数えた表</td></tr>
+      <tr><td>Precision</td><td>「当たり」と言ったうち本当に当たりだった割合。誤報の少なさ</td></tr>
+      <tr><td>Recall</td><td>本当の当たりのうち見つけた割合。見逃しの少なさ</td></tr>
+      <tr><td>F1</td><td>Precision と Recall の調和平均</td></tr>
+      <tr><td>WER</td><td>(置き換え＋抜け＋挿入) ÷ 正解の単語数。低いほど良い</td></tr>
+      <tr><td>RTFx</td><td>音声の長さ ÷ 処理時間。大きいほど速い</td></tr>
+      <tr><td>Embedding</td><td>意味が近いほど近くなる数の並び（ベクトル）</td></tr>
+      <tr><td>RAG</td><td>文書を検索し、その内容をもとに LLM が答える仕組み</td></tr>
+      <tr><td>LLM-as-a-Judge</td><td>LLM に採点基準を与えて回答を判定させる評価</td></tr>
+      <tr><td>データの混入</td><td>評価用の問題が学習データに入り込んでいること</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band demo" id="mydemo"><div class="wrap">
+  <h2>自分のデモに当てはめる</h2>
+  <p>今日の問い「<em>あなたのデモの『良さ』は、何で測れますか？</em>」の下準備。これまでのデモを、今日の表のどの行に当たるかで見直す。</p>
+  <table class="stack">
+    <thead><tr><th>デモ</th><th>今の評価</th><th>今日の表だと</th><th>考えたいこと</th></tr></thead>
+    <tbody>
+    <tr><td><b>音声認識（Whisper small・第1回）</b></td><td>まだ測っていない</td><td>音声認識 → WER</td><td>自分で読み上げた数文で WER を出してみる。でも本当に欲しいのは「あとで読んで意味が分かること」かも</td></tr>
+    <tr><td><b>どの LLM が書いた？</b></td><td>balanced accuracy（3択の当てずっぽうは 0.333）。同じ質問の回答は同じ側に入れる交差検証</td><td>分類 → Accuracy の仲間</td><td>モデルごとの Recall（どれを見逃しやすいか）と、取り違えの組（混同行列）も見る</td></tr>
+    <tr><td><b>ミニカー模倣学習ラボ</b></td><td>オフライン：舵の MAE（度）／閉ループ：sim で3周のラップ・接触</td><td>回帰 → MAE ＋ 走らせた成績</td><td>拡張なしの NN は MAE 1.15° と小さいのに1周もできなかった。<em>測っているものと、できるようにしたいことがずれた例</em></td></tr>
+    <tr><td><b>ミニカー AI コーチ</b></td><td>LLM の提案を sim で3周走らせ、「接触が少ない → 速い」の順で採点</td><td>生成AI → 審査役は LLM ではなく sim</td><td>「質問セット → 実行 → 採点 → 前回と比べる」の流れそのもの。ループで直しすぎて悪化した（12.10 → 12.30 s）ので、一番よかった設定を残す仕組みが要った</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">コーチの「直しすぎ」や模倣ラボの「誤差は小さいのに走れない」は、グッドハートの法則の小さな実例として振り返りに書ける。</p>
+</div></section>
+
+<section class="band" id="papers-sec"><div class="wrap">
+  <h2>論文ノート（講義の情報源）</h2>
+  <div class="papers" id="papers"></div>
+</div></section>
+
+<section class="band" id="memo"><div class="wrap">
+  <h2>振り返りメモの型（コピペ用）</h2>
+  <button class="copy" data-copy="code2">メモの型をコピー</button>
+<pre id="code2"><code>■ 今日知った評価方法（指標・リーダーボード・LLM-as-a-Judge）：
+■ 自分のモデルについて分かったこと（どう評価されていたか）：
+■ 予想と違ったこと（実装中に気になったこと）：
+■ 次に試したいこと（別のモデル・別の評価）：
+■ 今日の問い「あなたのデモの『良さ』は、何で測れますか？」：</code></pre>
+  <p class="cap">正解・不正解はない。資料を閉じて、自分の記憶と言葉で書いて共有する。</p>
+</div></section>
+
+<script>
+{
+const P=[
+ {y:1975,k:"グッドハートの法則",t:"Problems of Monetary Management: The U.K. Experience",a:"Charles Goodhart（英国の経済学者）",v:"1975",u:"",ux:"",
+  what:"金融政策で、政府が目標として管理し始めた指標は、それまでの関係を失って当てにならなくなると指摘した。",
+  key:"よく引かれる「指標が目標になると、良い指標ではなくなる」という言い方は、のちに人類学者 Marilyn Strathern（1997）が一般化した形。今では評価全般の教訓。",
+  demo:"リーダーボードの点数を上げること自体が目的になると、本来測りたかった力から離れていく。"},
+ {y:2022,k:"Whisper",t:"Robust Speech Recognition via Large-Scale Weak Supervision",a:"Alec Radford・Jong Wook Kim・Tao Xu・Greg Brockman・Christine McLeavey・Ilya Sutskever（OpenAI）",v:"arXiv 2022（ICML 2023）",u:"https://arxiv.org/abs/2212.04356",ux:"arXiv:2212.04356",
+  what:"インターネットから集めた約68万時間の音声と書き起こし（弱いラベル）で学習し、多くの公開データセットで WER を測った。",
+  key:"特定のデータセットで調整せずに（zero-shot）、いろいろなデータで WER を比べた。一つのデータセットの点数が良くても、別のデータでは崩れるモデルがあることを示した。",
+  demo:"第2回の Model Card の5つ目の問い。Open ASR Leaderboard では WER と速さで並ぶ。"},
+ {y:2022,k:"MTEB",t:"MTEB: Massive Text Embedding Benchmark",a:"Niklas Muennighoff・Nouamane Tazi・Loïc Magne・Nils Reimers（Hugging Face ほか）",v:"arXiv 2022（EACL 2023）",u:"https://arxiv.org/abs/2210.07316",ux:"arXiv:2210.07316",
+  what:"Embedding を 8種類のタスク（検索・分類・クラスタリング・意味の近さ〔STS〕・並べ替え・要約など）・58データセット・112言語で比較するベンチマークを作った。",
+  key:"すべてのタスクで最良の手法はない。総合順位が上でも、自分のタスクでは下のモデルが良いことがある。",
+  demo:"リーダーボードは「その評価データで」の順位、の代表例。"},
+ {y:2023,k:"LLM-as-a-Judge",t:"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",a:"Lianmin Zheng ほか（UC Berkeley などの Chatbot Arena 研究チーム）",v:"NeurIPS 2023 Datasets and Benchmarks",u:"https://arxiv.org/abs/2306.05685",ux:"arXiv:2306.05685",
+  what:"複数ターンの質問セット MT-Bench（80問）と、人が投票する Chatbot Arena を使い、強い LLM の判定が人間とどれだけ一致するかを調べた。",
+  key:"GPT-4 の判定は人間の好みと80%以上一致し、人間同士と同程度。一方で位置・長さ・自分びいきの偏りと、数学や推論の採点が苦手なことも報告。A・B の入れ替えや参考解答を渡す採点などの対策も試した。",
+  demo:"生成AIの評価の中心。Arena の順位もこのチームの仕組みから始まった。"},
+ {y:2023,k:"Ragas",t:"RAGAS: Automated Evaluation of Retrieval Augmented Generation",a:"Shahul Es・Jithin James・Luis Espinosa-Anke・Steven Schockaert",v:"arXiv 2023（EACL 2024 デモ）",u:"https://arxiv.org/abs/2309.15217",ux:"arXiv:2309.15217",
+  what:"人が書いた正解文がなくても測れる3つの指標を提案。忠実さ（回答が文脈だけで言えるか）、回答の関連度（質問に答えているか）、文脈の関連度（検索した文書が質問に合っているか）。",
+  key:"「検索が悪いのか、生成が悪いのか」を分けて測れる。開発者らによる論文で、OSS の Ragas の元。",
+  demo:"講義スライド8の困りごと①。"},
+ {y:"OSS",k:"DeepEval",t:"DeepEval（Apache-2.0）",a:"Confident AI",v:"",u:"https://github.com/confident-ai/deepeval",ux:"github.com/confident-ai/deepeval",
+  what:"Pytest と同じ書き方で LLM アプリのテストケースを書き、指標（回答の関連度・忠実さ・LLM に基準を与えて採点するものなど）のしきい値で合否を判定する。",
+  key:"プロンプトやモデルを変えるたびに同じテストを回し、前回と比べて壊れていないかを確かめる。中で LLM-as-a-Judge を使う指標が多いので、偏りの話がそのまま当てはまる。",
+  demo:"講義スライド8の困りごと②。"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("papers").innerHTML=P.map(p=>`<article class="paper"><h3><span class="yr">${esc(p.y)}</span>${esc(p.k)}</h3>
+<div class="meta">${esc(p.t)}<br>${esc(p.a)}${p.v?"　"+esc(p.v):""}</div>
+<dl>${p.u?`<dt>リンク</dt><dd><a href="${p.u}">${esc(p.ux)}</a>${p.u.includes("arxiv")?`　<a href="https://huggingface.co/papers/${p.u.split("/").pop()}">HF Papers</a>`:""}</dd>`:""}
+<dt>何をした</dt><dd>${esc(p.what)}</dd><dt>要点</dt><dd>${esc(p.key)}</dd><dt>今日では</dt><dd>${esc(p.demo)}</dd></dl></article>`).join("");
+
+const M=[["Accuracy","970／1,000",97,"高く見えるが、不良を10個流している",0],["Precision","40／60",67,"不良と言ったうち本当に不良。低いと良品を捨てる・再検査が増える",1],["Recall","40／50",80,"本当の不良のうち見つけた割合。低いと不良品が客先へ流れる",1],["F1","PとRの調和平均",73,"片方だけ高くても上がらない",0]];
+document.getElementById("bars").innerHTML=M.map(([n,f,v,d,r])=>`<div class="bar${r?" r":""}"><div class="t"><span>${n}　<span style="font-weight:400;color:var(--mut);font-size:14px">${f}</span></span><b>${v}%</b></div><div class="tr"><div style="width:${v}%"></div></div><small>${d}</small></div>`).join("");
+
+const s=document.getElementById("dots");
+const draw=()=>{const W=s.clientWidth;const cols=W<480?25:50,rows=1000/cols;
+ const gap=W/cols,r=Math.max(1.6,Math.min(gap*0.36,5));const H=Math.ceil(rows*gap);s.style.height=H+"px";
+ let g="";
+ for(let i=0;i<1000;i++){const c=i%cols,rw=Math.floor(i/cols);const x=c*gap+gap/2,y=rw*gap+gap/2;
+  if(i<40)g+=`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--red)"/>`;
+  else if(i<50)g+=`<circle cx="${x}" cy="${y}" r="${r-0.9}" style="fill:none;stroke:var(--red)" stroke-width="1.8"/>`;
+  else if(i<70)g+=`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--ink)"/>`;
+  else g+=`<circle cx="${x}" cy="${y}" r="${r*0.8}" style="fill:var(--dot)"/>`;}
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+ const t=document.getElementById(b.dataset.copy).textContent,old=b.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}
+ setTimeout(()=>{b.textContent=old},1600);}));
+}
+</script>
+</body>
+</html>
