@@ -18,7 +18,7 @@ import policy as P
 import track as T
 
 REPO_PREFIX = "minicar-il-"
-COLLECTION_TITLE = "ミニカー模倣学習：同じタスク、違う大きさ"
+COLLECTION_TITLE = "Mini-car imitation: same task, different sizes"  # 日本語のタイトルは Hub に「Invalid title」で断られる
 
 # サンプル bag の出どころ (Datasheet の「収集方法」)。キーは bag のファイル名。
 ORIGIN = {
@@ -525,7 +525,7 @@ def push_all(folders, token, private=False, collection=True):
     if collection:
         try:
             c = api.create_collection(COLLECTION_TITLE, namespace=user, private=private, exists_ok=True,
-                                      description="同じ手本・同じタスクを、大きさの違うモデルで真似した比較（AI プログラミングラボ 2026 第 2 回）")
+                                      description="Behavior-cloning policies of different sizes trained on the same demonstration (AI Programming Lab 2026, lecture 2)")
             have = {i.item_id for i in c.items}
             for f in folders:
                 rid = f"{user}/{Path(f).name}"
@@ -561,7 +561,7 @@ def make_collection(user, repo_ids, token, private=False):
     api = HfApi(token=token)
     try:
         c = api.create_collection(COLLECTION_TITLE, namespace=user, private=private, exists_ok=True,
-                                  description="Same demonstration, same task, models of different sizes (AI Programming Lab 2026, lecture 2)")
+                                  description="Behavior-cloning policies of different sizes trained on the same demonstration (AI Programming Lab 2026, lecture 2)")
         have = {i.item_id for i in c.items}
         for rid in repo_ids:
             if rid not in have:
