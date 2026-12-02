@@ -1,0 +1,161 @@
+<title>第2回 デモ説明シート</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a one-page lab handout
+   IDEA a printed lab sheet in the same ink-and-red look as the day-2 manga and study note
+   PICTURE the "same task, different size" table drawn as rows: size bar (log), offline error, lap and contacts
+   COLOUR paper white, ink black, one red for what matters; dark = inverted paper
+   TYPE Dela Gothic One titles + Zen Maru Gothic text
+   LAYOUT title and purpose across the top, the size picture full width; then steps beside how-to-read, takeaways last */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833);--bar:light-dark(#141414,#f1efe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-size:18px;margin-bottom:4px}
+p{margin:0 0 10px}
+em{font-style:normal;color:var(--red);font-weight:700}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
+.sub{color:var(--mut);margin-top:6px}
+.box{border:3px solid var(--ink);border-radius:4px;padding:14px 18px}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin:3px 0}
+.size{margin-top:22px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:14px}
+.size .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-bottom:8px}
+.size .cap b{font-size:17px}
+.size .cap span{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em 8.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row.head{border-bottom:2px solid var(--ink);font-weight:700;font-size:14px;padding-top:0}
+.row.win{background:color-mix(in srgb,var(--red) 9%,transparent)}
+.name{font-weight:700;line-height:1.3}
+.track{position:relative;height:18px}
+.track i{position:absolute;left:0;top:3px;height:12px;background:var(--bar);border-radius:2px}
+.track b{position:absolute;top:-1px;font-size:13px;white-space:nowrap;font-weight:400}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.lap{white-space:nowrap}
+.lap .bad{color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.steps li>span{font-family:"Dela Gothic One",sans-serif;font-size:20px;color:var(--red);line-height:1.4}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.take{background:var(--soft)}
+.take .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.take .card{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--bg)}
+.take .card p{margin:0}
+.foot{font-size:14px;color:var(--mut)}
+.foot a{color:var(--red);overflow-wrap:anywhere}
+@media(max-width:720px){.top,.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.2em minmax(0,1fr) 4.2em;}.row .lap{grid-column:2/4;font-size:14px}.row.head .lap{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第2回 デモ説明シート<br>ミニカー模倣学習ラボ</h1>
+      <p class="sub">AIプログラミングラボ（2026）第2回「モデルを探索する」</p>
+      <p>手本の運転を真似る小さなモデルを、<em>大きさを変えて</em> 6 つ作り、講義の <em>5つの問い</em> で Model Card を書いて Hugging Face Hub に公開します。最後に、カードに書いた論文から逆に Hub をたどります。</p>
+    </div>
+    <div class="box">
+      <h3>講義とのつながり</h3>
+      <ul>
+        <li><b>同じタスク、違う大きさ</b>（Whisper tiny〜large-v3）→ ⑧ 大きさ比べ</li>
+        <li><b>モデルを読む5つの問い・Model Card</b> → ⑨ カードを書く</li>
+        <li><b>Datasheets for Datasets</b> → 手本の bag に DATASHEET.md</li>
+        <li><b>Hub で探す・huggingface_hub</b> → ⑩ 公開してコレクションに並べる</li>
+        <li><b>系譜と論文の世界</b> → ⑪ 論文から他のモデルをたどる</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="size" aria-label="モデルの大きさと成績の表">
+    <div class="cap"><b>同じタスク、違う大きさ：一番大きいモデルが一番ではない</b><span>上手な運転・横ずらし拡張あり・seed 0 の 1 回（作成時の試走）。手本は 13.60 s・接触 0</span></div>
+    <div id="rows"></div>
+    <p class="note">棒は大きさ（学習した数の個数、対数）。勾配ブースティングだけは木のノード数。拡張なしでは MLP は 4 つとも 1 周もできなかった。数字は実行ごとに少し変わります。</p>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Colab での手順</h2>
+    <ol class="steps">
+      <li><span>0</span><div><b>準備（初回だけ）</b>：Colab 左の 🔑（シークレット）に、Write 権限の Hugging Face トークンが <code>huggingface_hub</code> の名前で入っていて、「ノートブックからのアクセス」がオンになっていることを確かめる。トークンはノートブックに書かない。</div></li>
+      <li><span>1</span><div>ドライブの <b>マイドライブ/AIラボ/minicar_imitation_colab.ipynb</b> を開き、「ランタイム → すべてのセルを実行」。ドライブへのアクセスを聞かれたら許可。</div></li>
+      <li><span>2</span><div><b>①〜⑦</b>（第1回の内容）：bag を読む → 学習 → sim で走らせる → オフラインと走りを比べる → 横ずらし拡張。</div></li>
+      <li><span>⑧</span><div><b>大きさ比べ</b>（1 分ほど）：6 モデル × 拡張あり・なしの表と図が出る。</div></li>
+      <li><span>⑨</span><div><b>Model Card</b>：6 つのカードを書き、走らせて一番だったモデルのカードを表示。Hugging Face のユーザー名が出れば準備 OK。</div></li>
+      <li><span>⑩</span><div><b>Hub に公開</b>：<code>ユーザー名/minicar-il-mlp-small-aug</code> などの 6 リポジトリと、コレクション「ミニカー模倣学習：同じタスク、違う大きさ」の URL が出る。上がるのはカード・DATASHEET・モデル・config だけ（bag は上がらない）。</div></li>
+      <li><span>⑪</span><div><b>論文からたどる</b>：PilotNet などを引用している他の人のモデルが一覧で出る。</div></li>
+      <li><span>⑫</span><div><b>アプリ</b>：「📏 大きさ比べ」「📇 Model Card」タブでも同じことができる（カードは zip でダウンロード）。</div></li>
+    </ol>
+  </div>
+  <div>
+    <h2>結果の読み方</h2>
+    <div class="scroll"><table>
+      <tr><th>見る所</th><th>意味</th></tr>
+      <tr><td>大きさ・ファイル</td><td>学習した数の個数と、Hub に置くファイルの大きさ。Whisper の 39M〜1550M に当たる</td></tr>
+      <tr><td>1 回の判断 [ms]</td><td>観測 1 行から行動を出す時間。方策は約 17 Hz なので 60 ms 以内なら間に合う（実機はもっと遅い）</td></tr>
+      <tr><td>舵の誤差（オフライン）</td><td>検証用の周で、手本の舵と平均何度ずれたか。<em>真似の上手さ</em></td></tr>
+      <tr><td>ベストラップ・壁接触（sim）</td><td>モデルに自分で走らせた結果。<em>走りの上手さ</em>。「周回できず」はずれて戻れなかった</td></tr>
+      <tr><td>カードの ⑤ 評価</td><td>上の 2 つを両方書いてある。片方だけでは選べないことをカードに残す</td></tr>
+      <tr><td>カードの「限界」</td><td>共変量シフト・手本の癖も真似る・sim だけの評価、など</td></tr>
+      <tr><td>Hub のタグ <code>arxiv:…</code></td><td>カードの arXiv リンクから自動で付く。論文ページにも自分のモデルが並ぶ</td></tr>
+    </table></div>
+    <h3 style="margin-top:16px">カードに引用している論文</h3>
+    <div class="scroll"><table>
+      <tr><th>論文</th><th>このデモのどこ</th></tr>
+      <tr><td>ALVINN（Pomerleau, 1988）</td><td>行動クローニング＝学習方法そのもの</td></tr>
+      <tr><td>PilotNet（NVIDIA, 2016, arXiv:1604.07316）</td><td>横ずらし拡張（左右カメラのずれた視点）</td></tr>
+      <tr><td>DAgger（Ross ほか, 2011, arXiv:1011.0686）</td><td>共変量シフトの説明と、今後の改善</td></tr>
+      <tr><td>Model Cards（Mitchell ほか, 2019, arXiv:1810.03993）</td><td>カードの書き方</td></tr>
+      <tr><td>Datasheets（Gebru ほか, 2018, arXiv:1803.09010）</td><td>DATASHEET.md の書き方</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band take"><div class="wrap">
+  <h2>持ち帰ること</h2>
+  <div class="grid">
+    <div class="card"><h3>大きい＝上手、とは限らない</h3><p>大きいほど真似（オフラインの誤差）は上手になるが、走らせると一番は 434 重みの MLP-small。13 万重みの large は接触 3 回でファイルも約 20 倍。</p></div>
+    <div class="card"><h3>評価は 2 つ並べて書く</h3><p>「誤差 1.15° なのに 1 周もできない」モデルがある。Model Card の評価欄に、オフラインと閉ループを並べて書く理由。</p></div>
+    <div class="card"><h3>カードは出自まで書く</h3><p>どのデータで、どう学習し、どの論文の考えか。自分で書くと、他人のカードの読み方（5つの問い）が分かる。</p></div>
+    <div class="card"><h3>振り返りの問い</h3><p>自分の公開したモデルを一つ選び、5つの問いで説明できるか？ Whisper のどの版を選ぶかと何が同じで、何が違ったか？</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <p>コード一式：<code>course/demo_imitation</code>（<code>explore.py</code>＝大きさ比べ、<code>modelcard.py</code>＝カード・公開・論文たどり）。論文の詳しいまとめは「第2回 予習ノート」。</p>
+</div></footer>
+
+<script>
+{
+const R=[
+ {n:"線形回帰",p:16,u:"重み",e:3.00,lap:15.45,c:6},
+ {n:"MLP-tiny",p:82,u:"重み",e:2.46,lap:14.00,c:6},
+ {n:"MLP-small",p:434,u:"重み",e:1.64,lap:13.90,c:0,win:1},
+ {n:"MLP-base",p:4802,u:"重み",e:1.16,lap:14.05,c:2},
+ {n:"MLP-large",p:134146,u:"重み",e:1.02,lap:14.10,c:3},
+ {n:"勾配ブースティング",p:24400,u:"ノード",e:1.01,lap:13.90,c:0}
+];
+const lo=Math.log10(10),hi=Math.log10(200000);
+const w=p=>((Math.log10(p)-lo)/(hi-lo)*100).toFixed(1);
+const h=`<div class="row head"><span>モデル</span><span>大きさ</span><span class="num">舵の誤差</span><span class="lap">ラップ・接触</span></div>`;
+document.getElementById("rows").innerHTML=h+R.map(r=>{const W=+w(r.p),lbl=r.p.toLocaleString()+" "+r.u;
+ const pos=W>62?`right:${(100-W+1).toFixed(1)}%;color:var(--bg)`:`left:calc(${W}% + 6px)`;
+ return `<div class="row${r.win?" win":""}"><span class="name">${r.n}</span>
+ <span class="track"><i style="width:${W}%"></i><b style="${pos}">${lbl}</b></span>
+ <span class="num">${r.e.toFixed(2)}°</span>
+ <span class="lap">${r.lap.toFixed(2)} s・<span class="${r.c?"bad":""}">接触 ${r.c}</span></span></div>`}).join("");
+}
+</script>
