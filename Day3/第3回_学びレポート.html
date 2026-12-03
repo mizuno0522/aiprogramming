@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3回 学びレポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a learning report to share, calm and scannable
+   IDEA a weekly leader page: red tab, headline, panels divided by rules
+   PICTURE bar chart: trained small classifier vs untrained LLMs vs chance
+   COLOUR white, ink #121212, red #e3120b, slate #2e6f8e, pale panels #e3ecf0; night #10191e
+   TYPE Noto Serif JP 700 display + Noto Sans JP
+   LAYOUT laptop: title + conclusion left, chart panel right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5359,#a9b6bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#17252c);--rule:light-dark(#c9d3d8,#2b3b43);--quiet:light-dark(#9fb1ba,#4f6570)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px}
+h1,h2{font-family:"Noto Serif JP",serif;letter-spacing:-.01em;line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);margin:14px 0 10px}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:17px;margin:22px 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.lead{font-size:17px;max-width:38em}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--panel);padding:22px 22px 18px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel p.sub{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;gap:10px 12px;align-items:center;position:relative}
+.bars .nm{font-size:14px;line-height:1.35}
+.bars .nm small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px}
+.fill{height:100%;background:var(--quiet)}
+.fill.hi{background:var(--red)}
+.fill.mid{background:var(--slate)}
+.chance{position:absolute;top:-6px;bottom:-6px;left:33.3%;border-left:2px dashed var(--ink);opacity:.55}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.toc{display:flex;gap:6px 18px;overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);font-size:14px;white-space:nowrap;background:var(--bg)}
+.toc a{color:var(--ink);text-decoration:none;flex:none}
+.toc a:hover,.toc a:focus-visible{color:var(--red);text-decoration:underline}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}
+section.band{border-bottom:1px solid var(--rule)}
+section .wrap{max-width:860px}
+section a{color:var(--slate)}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.rank span{background:var(--panel);padding:4px 10px;font-size:14px}
+.rank i{font-style:normal;color:var(--mute)}
+.ans{border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:16px 0}
+ol{padding-left:1.4em}
+code{font-size:14px;background:var(--panel);padding:1px 5px;overflow-wrap:anywhere}
+.src li{font-size:15px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bars{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <span class="tab">AIプログラミングラボ2026</span>
+      <h1>第3回 学びレポート<br>モデルをどう評価するか</h1>
+      <p class="meta">2026年12月3日（木）・HILO</p>
+      <p class="lead">指標・リーダーボード・LLM-as-a-Judge を学び、自分のデモ「どの LLM が書いた？」（Kaggle「Name That LLM」由来の TF-IDF＋LinearSVC）に当てはめました。いちばんの学びは、<b>パラメータが多くても、この課題を学習していなければ外す</b>ことと、<b>リーダーボードの1位の小さな差より、順位の安定性を信じる</b>ことです。</p>
+    </div>
+    <figure class="panel" style="margin:0">
+      <h2>学習した小さなモデルが、大きな LLM に勝った</h2>
+      <p class="sub">3択の作者当て・同じ15件・LLM はゼロショット</p>
+      <div class="bars" id="bars"></div>
+      <p class="note">点線は偶然の正解率（3択で 33%）。Claude は自社の Claude Opus 5 の文を 40% しか当てられず、Gemini はほぼ全部「Claude」と答えました。</p>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#m1">① 今日知った評価方法</a><a href="#m2">② 自分のモデルについて</a><a href="#m3">③ 予想と違ったこと</a><a href="#m4">④ 次に試したいこと</a><a href="#m5">⑤ 今日の問い</a><a href="#gh">GitHub</a><a href="#src">出典</a>
+</nav>
+
+<section class="band" id="m1"><div class="wrap">
+  <h2>① 今日知った評価方法：指標は「何をできるようにしたいか」を表す</h2>
+  <ul>
+    <li><b>指標はタスクで変わる</b>：回帰は MAE・RMSE、分類は Accuracy と Precision・Recall・F1、音声認識は WER、Embedding は検索性能、生成AIは人間評価や LLM-as-a-Judge。正解がはっきりしないタスクほど評価が難しくなります。</li>
+    <li><b>Accuracy だけでは騙される</b>：外観検査の例では、全部「良品」と答えても Accuracy は 95% になります。見逃し（Recall）と誤報（Precision）のどちらを重く見るかは、モデルではなく使う現場が決めます。</li>
+    <li><b>LLM-as-a-Judge</b>：LLM に採点基準を与えて、2つの回答を比べさせる方法です。人間の好みとよく一致する一方で、並べた順番・長さ・自分の会社の回答に引っ張られる偏りがあります。</li>
+    <li><b>リーダーボード</b>：Open ASR・MTEB・Arena などは「その評価データでの」順位です。自分の用途で一番良いとは限りません。</li>
+    <li><b>評価をテストにする</b>：DeepEval のように、評価を pytest の形にして変更のたびに回すと、平均点では見えない弱さが見つかります。</li>
+    <li><b>評価そのものを疑う</b>：グッドハートの法則（指標が目標になると良い指標ではなくなる）と、データの混入です。</li>
+  </ul>
+</div></section>
+
+<section class="band" id="m2"><div class="wrap">
+  <h2>② 自分のモデルについて分かったこと：大きさは学習の代わりにならない</h2>
+  <h3>3択（会社の違う3モデル）</h3>
+  <p>15件で正解率 100% でした。会社が違えば、書きぐせだけでほぼ見分けられます。</p>
+  <h3>学習していない LLM との比較（同じ15件・ゼロショット）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>回答者</th><th>パラメータ</th><th>このデータで学習</th><th>正解率</th></tr></thead>
+    <tbody>
+      <tr><td>TF-IDF＋LinearSVC</td><td>数十万</td><td>した</td><td class="n">100%</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>非公開（大規模）</td><td>していない</td><td class="n">80%</td></tr>
+      <tr><td>Gemini（ほぼ flash-lite）</td><td>非公開（軽量版）</td><td>していない</td><td class="n">33%</td></tr>
+    </tbody>
+  </table></div>
+  <p>ここでの LLM は採点する側ではなく、分類器と同じ問題に答える<b>回答者</b>です。パラメータが多くても、この課題を学習していなければ外します。大きさは助けになります（80% と 33%）が、専用の学習の代わりにはなりません。</p>
+  <h3>18択（Kaggle のレギュレーションと同じ18モデル）</h3>
+  <ul>
+    <li>模擬の公開リーダーボード（252件）と非公開リーダーボード（1014件）を作り、特徴の見方と C の組み合わせ16設定を比べました。18択の偶然は 5.6% です。</li>
+    <li>公開で1位だった「全部の特徴／C=0.05」（0.345）は、非公開では3位でした。非公開の1位は C=0.5（0.346）です。</li>
+    <li>ただし上位の差は誤差の範囲（±0.03）に収まっていました。一方で、特徴の見方の順位は公開と非公開でほとんど変わりませんでした。</li>
+  </ul>
+  <div class="rank" aria-label="特徴の見方の順位"><span>全部</span><i>＞</i><span>単語</span><i>＞</i><span>形＋機能語</span><i>＞</i><span>機能語・文字</span><i>＞</i><span>形</span></div>
+  <p>1位の数字の小さな差を追うより、順位が安定している比較を信じるほうがよい、ということが分かりました。参考までに、Kaggle 上位の約 0.68 は Qwen3-8B／14B の LoRA 分類器のアンサンブルです（GPU が必要）。CPU で動く軽い分類器との差は約2倍です。</p>
+</div></section>
+
+<section class="band" id="m3"><div class="wrap">
+  <h2>③ 予想と違ったこと：弱点に見えたものが、手がかりを教えてくれた</h2>
+  <ul>
+    <li><b>記号を書き換えるだけで答えが変わった</b>：<code>—</code> を <code>-</code> に、曲がった引用符を直線の引用符に変えただけで、142件中 23% の答えが変わりました（評価テストは不合格）。ただ、このデモは書きぐせを見るものなので、くせを消せば外すのは仕方ないと考えています。弱点というより、モデルが何を手がかりにしているかが分かった結果だと受け止めました。</li>
+    <li><b>大きな LLM でも自社の文を当てられなかった</b>：Claude が一番当てやすそうな Claude Opus 5 の文で、逆に一番外していました。</li>
+    <li><b>ペア比較（LLM-as-a-Judge）は外した</b>：試したところ、長い方が 89% 勝ち、判定させる LLM を変えると順位が入れ替わりました。質問文が無いので「良い」の基準が決まらず、評価として妥当か分からないため、デモから外しました。</li>
+    <li><b>公開リーダーボードの1位が非公開では3位</b>：グッドハートの法則を自分のデモで見ることになりました。ただし差は誤差の範囲で、「入れ替わった」こと自体に大きな意味は無い、というのも予想外の学びでした。</li>
+    <li><b>表の設定が足りなかった</b>：比較表は18設定のはずが16設定しか出ておらず、2つ欠けていました。結果の表は、数の確認もしてから読む必要があると感じました。</li>
+  </ul>
+</div></section>
+
+<section class="band" id="m4"><div class="wrap">
+  <h2>④ 次に試したいこと</h2>
+  <ul>
+    <li>欠けていた2設定を足して、18設定そろった表で順位を見直す。</li>
+    <li>記号をそろえてから学習した場合に、精度と書き換えへの強さがどう変わるかを比べる。</li>
+    <li>18択で、会社 → モデルの2段階で分類する。兄弟モデル（GPT-5.6 Luna・Sol・Terra など）の取り違えが減るかを見る。</li>
+    <li>18択でも学習していない LLM と比べ、パラメータの大きさと学習の有無の関係を確かめる。</li>
+    <li>小さなエンコーダ（ModernBERT など）を fine-tuning し、CPU で動く大きさのまま Kaggle 上位にどこまで近づけるかを試す。</li>
+    <li>「どの18モデルでもない」文章を判定する仕組み（確率のしきい値など）。</li>
+  </ul>
+</div></section>
+
+<section class="band" id="m5"><div class="wrap">
+  <h2>⑤ 今日の問い「あなたのデモの良さは何で測れますか？」</h2>
+  <p class="ans">このデモの良さは「書きぐせから、どのモデルが書いたかをどれだけ当てられるか」です。次の3つで測れると考えます。</p>
+  <ol>
+    <li><b>偶然と比べた balanced accuracy</b>：モデルごとの正解率の平均です。3択なら 33%、18択なら 5.6% が偶然の基準になります。同じ質問への回答は同じ側に入れて、話題で当てていないことも確かめます。</li>
+    <li><b>混同行列とモデルごとの Recall</b>：平均では見えない、どのモデルを見逃し、どれと取り違えるかを見ます。18択では「会社まで合っていた割合」も見ます。</li>
+    <li><b>見ていないデータでの安定性</b>：公開と非公開のリーダーボードで、比較の順位が変わらないかを見ます。1位の数字の小さな差より、順位の安定性のほうが信用できます。</li>
+  </ol>
+  <p>逆に、記号の書き換えへの強さはこのデモの良さの指標にはしません。くせを見るデモなので、くせを変えたら外すのは自然だからです。ただ、何を手がかりにしているかを知るためのテストとしては残します。学習していない LLM との比較も、デモの良さを測るというより、「小さくても学習したモデル」と「大きいが学習していないモデル」の違いを示す参考として使います。</p>
+</div></section>
+
+<section class="band" id="gh"><div class="wrap">
+  <h2>成果物を GitHub に登録</h2>
+  <p>第3回の成果物（評価ノートブック、コード一式、予習ノート・デモ説明シート・マンガ解説、このレポート）を GitHub の Day3 フォルダに、作った順にコミットして登録しました。ノートブックは最終版（v8・18択）で、実行結果は消してあります。v1〜v8 の変更点と理由は改訂履歴にまとめ、README には動かし方・講義との対応・分かったことを書いて、ほかの人が見ても分かるようにしました。</p>
+  <ul>
+    <li>フォルダ：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day3/namethatllm_eval">Day3/namethatllm_eval</a></li>
+    <li>改訂履歴：<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day3/namethatllm_eval/改訂履歴.md">改訂履歴.md</a></li>
+  </ul>
+</div></section>
+
+<section class="band" id="src"><div class="wrap">
+  <h2>出典</h2>
+  <ul class="src">
+    <li>講座資料：第3回 予習ノート、第3回 デモ説明シート、第3回 マンガ解説</li>
+    <li>演習：デモ「どの LLM が書いた？」（README）、評価ノートブック namethatllm_eval_colab.ipynb</li>
+    <li>GitHub：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day3/namethatllm_eval">Day3/namethatllm_eval</a>・<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day3/namethatllm_eval/改訂履歴.md">改訂履歴</a></li>
+    <li>Kaggle コンペ「Name That LLM」</li>
+    <li>Zheng ほか（2023）"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"</li>
+    <li>Goodhart（1975）"Problems of Monetary Management: The U.K. Experience"</li>
+  </ul>
+</div></section>
+<footer>AIプログラミングラボ2026・第3回 振り返りメモ</footer>
+
+<script>
+{
+  const rows=[
+    {n:"TF-IDF＋LinearSVC",s:"数十万パラメータ・学習あり",v:100,c:"hi"},
+    {n:"Claude Opus 5.5",s:"非公開（大規模）・学習なし",v:80,c:"mid"},
+    {n:"Gemini flash-lite",s:"非公開（軽量版）・学習なし",v:33,c:""}
+  ];
+  document.getElementById("bars").innerHTML=rows.map(r=>`<div class="nm">${r.n}<small>${r.s}</small></div><div class="track"><div class="fill ${r.c}" style="width:${r.v}%"></div><div class="chance" aria-hidden="true"></div></div><div class="val">${r.v}%</div>`).join("");
+}
+</script>
+</body>
+</html>
