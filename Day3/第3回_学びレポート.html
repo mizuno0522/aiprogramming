@@ -49,6 +49,11 @@ h3{font-size:17px;margin:22px 0 6px}
 section.band{border-bottom:1px solid var(--rule)}
 section .wrap{max-width:860px}
 section a{color:var(--slate)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--panel);padding:16px 18px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;font-size:15px}
+#mat .wrap{max-width:1180px}
 ul{padding-left:1.3em;margin:8px 0}
 li{margin:6px 0}
 b{font-weight:700}
@@ -88,8 +93,17 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
 </header>
 
 <nav class="toc" aria-label="目次">
-  <a href="#m1">① 今日知った評価方法</a><a href="#m2">② 自分のモデルについて</a><a href="#m3">③ 予想と違ったこと</a><a href="#m4">④ 次に試したいこと</a><a href="#m5">⑤ 今日の問い</a><a href="#gh">GitHub</a><a href="#src">出典</a>
+  <a href="#mat">資料</a><a href="#m1">① 今日知った評価方法</a><a href="#m2">② 自分のモデルについて</a><a href="#m3">③ 予想と違ったこと</a><a href="#m4">④ 次に試したいこと</a><a href="#m5">⑤ 今日の問い</a><a href="#gh">GitHub</a><a href="#src">出典</a>
 </nav>
+
+<section class="band" id="mat"><div class="wrap">
+  <h2>予習と講座の資料：3つの資料で講義とデモをつないだ</h2>
+  <div class="cards">
+    <div class="card"><h3><a href="https://claude.ai/artifact/Ko7QBYSDeTcZmc8oGnM2Cd">第3回 マンガ解説</a></h3><p>ユウとソラ先生の会話で全8話。良さの意味がタスクで変わること、指標の一覧、外観検査の Accuracy 97% の落とし穴、LLM-as-a-Judge と3つの偏り、リーダーボード、Ragas・DeepEval、グッドハートの法則とデータの混入、振り返りの順です。予習で全体の流れをつかむのに役立ちました。</p></div>
+    <div class="card"><h3><a href="https://claude.ai/artifact/WRmyPW2x6DLchJXzGoB1Au">第3回 予習ノート</a></h3><p>タスクごとの指標の表、外観検査の混同行列の計算（Python のコード付き）、LLM-as-a-Judge の偏りと対策、リーダーボードの読み方、論文ノート（グッドハートの法則・Whisper・MTEB など）。最後の「自分のデモに当てはめる」表で今日の問いの下準備をし、模倣学習ラボの「誤差は小さいのに走れない」を、指標と目的がずれた例として整理できました。</p></div>
+    <div class="card"><h3><a href="https://claude.ai/artifact/Ap3X5oZWDHBuzpQmkGAJSK">第3回 デモ説明シート</a></h3><p>評価ノートブックを一人で進めるための1枚。Colab で開くボタン、スライドとノートブックの節の対応表、「Claude が書いた？」の2×2、判定の仕組み（入力 → 処理 → 出力、4つの見方）、手順・結果の読み方・持ち帰ること。実際の実行結果（分類器 100%・Claude 80%・Gemini 33%、記号の書き換えで 23% が変わる）も載せ、18択版に更新しました。</p></div>
+  </div>
+</div></section>
 
 <section class="band" id="m1"><div class="wrap">
   <h2>① 今日知った評価方法：指標は「何をできるようにしたいか」を表す</h2>
@@ -132,10 +146,28 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
   <ul>
     <li><b>記号を書き換えるだけで答えが変わった</b>：<code>—</code> を <code>-</code> に、曲がった引用符を直線の引用符に変えただけで、142件中 23% の答えが変わりました（評価テストは不合格）。ただ、このデモは書きぐせを見るものなので、くせを消せば外すのは仕方ないと考えています。弱点というより、モデルが何を手がかりにしているかが分かった結果だと受け止めました。</li>
     <li><b>大きな LLM でも自社の文を当てられなかった</b>：Claude が一番当てやすそうな Claude Opus 5 の文で、逆に一番外していました。</li>
-    <li><b>ペア比較（LLM-as-a-Judge）は外した</b>：試したところ、長い方が 89% 勝ち、判定させる LLM を変えると順位が入れ替わりました。質問文が無いので「良い」の基準が決まらず、評価として妥当か分からないため、デモから外しました。</li>
     <li><b>公開リーダーボードの1位が非公開では3位</b>：グッドハートの法則を自分のデモで見ることになりました。ただし差は誤差の範囲で、「入れ替わった」こと自体に大きな意味は無い、というのも予想外の学びでした。</li>
     <li><b>表の設定が足りなかった</b>：比較表は18設定のはずが16設定しか出ておらず、2つ欠けていました。結果の表は、数の確認もしてから読む必要があると感じました。</li>
   </ul>
+  <h3 id="removed">妥当性が明確にできず、削除した評価</h3>
+  <p>実装の途中で試したものの、「その数字が何を測っているのか」をはっきりさせられなかったため、デモから外した評価です。外した記録として残します（講義の LLM-as-a-Judge の説明としては残しています）。</p>
+  <p><b>1. ペア比較（LLM-as-a-Judge）</b>：同じ質問への2社の回答（質問文そのものはデータに無い）を LLM に見せ、どちらが良いかを判定させて、3つの偏りを測るものでした。12/2 に Gemini で実行した結果です。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>測ったもの</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td>長さの偏り</td><td>長い方が 88.9%（約 89%）勝った</td></tr>
+      <tr><td>位置の偏り</td><td>A と B を入れ替えると、25% の組で判定が変わった</td></tr>
+      <tr><td>自分びいき</td><td>Gemini 3.1 Pro の勝率は3社で最下位（40.6%）で、見えなかった</td></tr>
+      <tr><td>判定させる LLM を変えたとき</td><td>順位が入れ替わった</td></tr>
+    </tbody>
+  </table></div>
+  <p>外した理由：</p>
+  <ul>
+    <li>データに質問文が無く、回答だけを比べていたので、「良い回答」の基準が決まりませんでした。基準が無いまま判定させているため、長さや位置で決まってしまうのは当然とも言えます。</li>
+    <li>判定させる LLM によって偏り方がまったく違い、どれを信じればよいか決められませんでした。</li>
+    <li>1回分・少ない件数で、数字のぶれも大きいと考えました。</li>
+  </ul>
+  <p><b>2. 作者当てでの「自分びいき」の見方</b>：作者当てで、書いたモデルごとの正解率を「自分びいきの手がかり」として見ていました。しかし Claude は自社の Claude Opus 5 の文を 40% しか当てられず（他の2社は 100%）、自分びいきとは逆向きでした。そもそも作者当ての LLM は採点する側ではなく回答者なので、自分びいきという見方自体が合わないと考え、この説明を外しました。代わりに「学習した小さな分類器と、学習していない大きな LLM の比較」として見直しています。</p>
 </div></section>
 
 <section class="band" id="m4"><div class="wrap">
@@ -173,7 +205,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
 <section class="band" id="src"><div class="wrap">
   <h2>出典</h2>
   <ul class="src">
-    <li>講座資料：第3回 予習ノート、第3回 デモ説明シート、第3回 マンガ解説</li>
+    <li>講座資料：<a href="https://claude.ai/artifact/Ko7QBYSDeTcZmc8oGnM2Cd">第3回 マンガ解説</a>、<a href="https://claude.ai/artifact/WRmyPW2x6DLchJXzGoB1Au">第3回 予習ノート</a>、<a href="https://claude.ai/artifact/Ap3X5oZWDHBuzpQmkGAJSK">第3回 デモ説明シート</a></li>
     <li>演習：デモ「どの LLM が書いた？」（README）、評価ノートブック namethatllm_eval_colab.ipynb</li>
     <li>GitHub：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day3/namethatllm_eval">Day3/namethatllm_eval</a>・<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day3/namethatllm_eval/改訂履歴.md">改訂履歴</a></li>
     <li>Kaggle コンペ「Name That LLM」</li>
