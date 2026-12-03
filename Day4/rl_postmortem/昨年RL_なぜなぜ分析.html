@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昨年のRL失敗 なぜなぜ分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday lab handout, a post-mortem written for oneself: calm, concrete, numbers first
+   IDEA an accident report pinned on the lab wall, in the ink-and-red look of the day-4 sheets
+   PICTURE the real course map with the re-simulated runs drawn on it, then reward shape, returns, reset flow, timing, skew, layers
+   COLOUR paper white, ink black, one red for what failed; dark = inverted paper
+   TYPE Dela Gothic One titles + Zen Maru Gothic text
+   LAYOUT finding + key figures over the course map; figures one by one with their point as heading; why-why table, lecture terms, layers, lessons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--soft)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4.4vw,44px);text-wrap:balance}
+h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--ink);text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+em{font-style:normal;color:var(--red);font-weight:700}
+code{font-size:.9em;background:var(--soft);padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.band.alt code{background:var(--bg)}
+.sub{color:var(--mut);margin-top:8px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,4vw,44px);align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{border-top:3px solid var(--ink);padding-top:6px}
+.kpi b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(20px,2.5vw,28px);line-height:1.15}
+.kpi.r b{color:var(--red)}
+.kpi span{font-size:13px;color:var(--mut);display:block;line-height:1.45}
+.scroll{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:14px}
+.scroll a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+.map svg{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:4px;background:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--soft);border-radius:2px;position:relative}
+.band.alt .bar .t{background:var(--bg)}
+.bar .t i{position:absolute;top:0;bottom:0;right:0;background:var(--ink);border-radius:2px}
+.bar.r .t i{background:var(--red)}
+.bar .t i.pos{left:0;right:auto;background:var(--mut)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.diag svg{width:100%;height:auto;display:block}
+.skew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid var(--ink);border-radius:4px}
+.skew>div{padding:12px 16px}.skew>div+div{border-left:3px solid var(--ink)}
+.skew dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.skew dt{color:var(--mut)}.skew dd{margin:0}
+.skew dd.x{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:3px solid var(--ink);white-space:nowrap}
+td:first-child{font-weight:700;white-space:nowrap}
+td.root{color:var(--red);font-weight:700}
+.why{font-size:13.5px}
+.layers{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:9em minmax(0,1fr);border:3px solid var(--ink);border-radius:4px}
+.layer h3{margin:0;padding:10px 12px;border-right:3px solid var(--ink);font-size:16px}
+.layer p{margin:0;padding:10px 14px;font-size:14px}
+.layer.root{background:var(--red);border-color:var(--red);color:#fff}
+.layer.root h3{border-color:#fff}
+.layer.root code{background:rgba(255,255,255,.2);color:#fff}
+ol.lessons{margin:0;padding-left:1.4em}ol.lessons li{margin:6px 0}
+.note{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}.skew{grid-template-columns:minmax(0,1fr)}.skew>div+div{border-left:0;border-top:3px solid var(--ink)}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .t{grid-column:1/-1;grid-row:2}.layer{grid-template-columns:minmax(0,1fr)}.layer h3{border-right:0;border-bottom:3px solid var(--ink)}.layer.root h3{border-color:#fff}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--ink)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="wrap top">
+<div>
+<h1>走り続けるほど損をする報酬と、壁を向いたままのリセット</h1>
+<p class="sub">昨年の強化学習ミニカー（<code>42_Tokyo/ros_ws/src</code>）が「すぐコースアウトした」理由の、なぜなぜ分析シート。数値は、コース地図の上でシミュレータの式を再現して計算したもの。</p>
+<div class="kpis">
+<div class="kpi r"><b>−0.12</b><span>スタート地点の1ステップ報酬。最初からマイナス</span></div>
+<div class="kpi r"><b>−24 対 −348</b><span>累積報酬。すぐ衝突すると −24、走り続けると −348</span></div>
+<div class="kpi"><b>10〜20回</b><span>同じセンサー値のまま進むステップ数（5Hz 対 約50Hz）</span></div>
+</div>
+<nav class="scroll" aria-label="目次"><a href="#reward">報酬の形</a><a href="#returns">累積報酬</a><a href="#reset">リセット</a><a href="#timing">タイミング</a><a href="#skew">学習と実機</a><a href="#why">なぜなぜ表</a><a href="#terms">講義の用語</a><a href="#layers">層</a><a href="#lessons">教訓</a></nav>
+</div>
+<figure class="map">
+<svg id="mapsvg" viewBox="0 0 1500 800" role="img" aria-label="コース地図の上に、再現シミュレーションの走行軌跡を重ねた図。どの走り方もスタートから数メートル以内で壁に当たる"></svg>
+<div class="legend"><span style="color:var(--red)"><i></i>中央を走り続ける（513ステップで接触）</span><span><i></i>全開で左に切る（73）</span><span style="color:var(--mut)"><i style="border-top-style:dashed"></i>元のお手本PD（124）</span><span style="color:var(--mut)"><i style="border-top-style:dotted"></i>符号を直したPD（144）</span></div>
+<figcaption>●がスタート地点 (−2.5, 2.2)。向きは +x（図では左向き）。<code>map_srv/map/course_map.png</code> を地図として使っている。</figcaption>
+</figure>
+</div></header>
+
+<section class="band alt" id="reward"><div class="wrap two">
+<div>
+<h2>① 報酬がプラスになるのは、左壁から 0.15〜0.40 m の細い帯だけ</h2>
+<p><code>rein_learn/scripts/rl_env.py:182-229</code> の報酬は、左壁との距離 <code>sl</code> がほぼすべてを決めます。目標は 0.25 m で、ずれ 0.3 m ごとに −1 されます。そこに一律の「前進ボーナス」+0.5 を足し、全体を ×0.2 しています。</p>
+<p>スタート地点の <code>sl</code> は 0.58 m なので、<em>最初の1歩から −0.12</em> です。さらに、衝突してエピソードが終わっても罰はありません（<code>_check_done</code> 234-263行）。マイナスが続くなら、早く終わるほど合計が良くなります。</p>
+<p>「前進ボーナス」は、止まっていてもバックしていても毎回もらえます。前に進んだ距離は、報酬のどこにも入っていません。</p>
+</div>
+<figure><div class="fig" id="rewfig"><svg aria-label="左壁との距離と1ステップの報酬の関係"></svg></div>
+<figcaption>横軸は左壁との距離、縦軸は1ステップの報酬（前方と右側は安全なときの値）。網掛けが報酬プラスの帯。</figcaption></figure>
+</div></section>
+
+<section class="band" id="returns"><div class="wrap two">
+<div>
+<h2>累積報酬：長く走るほど成績が悪い</h2>
+<p>同じコースで、いろいろな走り方の1エピソード（最大1000ステップ）の報酬を合計しました。<em>いちばん長く走れた「中央を走る」がいちばん悪く</em>、すぐ壁に突っ込む走り方が上位に来ます。PPOは「早く衝突する」方向に押されます。</p>
+<p>プラスになるのは「左壁0.25 mを1000ステップずっと保つ」という理論上の走りだけ（+100）です。これは、5Hzで遅れて届くソナー1本では、まず達成できません。</p>
+<p>γ=0.99 で割り引いた値で比べても、即衝突（−17〜−19）は、止まり続ける（−12）とほぼ同じ水準です。「走り続ける」（−27）よりは良い値になります。</p>
+</div>
+<div class="bars" id="bars" role="img" aria-label="走り方ごとの累積報酬の棒グラフ"></div>
+</div></section>
+
+<section class="band alt" id="reset"><div class="wrap">
+<h2>② リセットで位置は戻るが、向きは前回ぶつかった時のまま</h2>
+<div class="two">
+<figure class="diag"><svg viewBox="0 0 640 300" role="img" aria-label="/reset を受け取るノードと受け取らないノードの流れ図。IMUシミュレータが受け取らないため、向きがリセットされない">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2.5">
+<rect x="10" y="120" width="130" height="56" rx="4"/>
+<rect x="250" y="30" width="190" height="64" rx="4"/>
+<rect x="250" y="200" width="190" height="64" rx="4" style="stroke:var(--red)"/>
+<rect x="510" y="110" width="120" height="76" rx="4"/>
+<path d="M140 140 C190 140 200 62 248 62" marker-end="url(#ar)"/>
+<path d="M140 158 C190 158 200 232 248 232" stroke-dasharray="6 5" style="stroke:var(--red)"/>
+<path d="M440 62 C480 62 480 130 508 130" marker-end="url(#ar)"/>
+<path d="M440 232 C480 232 480 168 508 168" marker-end="url(#ar)" style="stroke:var(--red)"/>
+</g>
+<g fill="currentColor" font-size="14" text-anchor="middle">
+<text x="75" y="145" font-weight="700">rl_env.reset()</text><text x="75" y="164" font-size="12">/reset を送る</text>
+<text x="345" y="56" font-weight="700">odom_sim.py</text><text x="345" y="76" font-size="12">x, y, yaw を初期値へ ✓</text>
+<text x="345" y="226" font-weight="700" style="fill:var(--red)">imu_node/imu_sim.py</text><text x="345" y="246" font-size="12" style="fill:var(--red)">/reset を購読していない ✕</text>
+<text x="570" y="140" font-weight="700">車の姿勢</text><text x="570" y="160" font-size="12">位置＝スタート</text><text x="570" y="177" font-size="12" style="fill:var(--red)">向き＝前回のまま</text>
+<text x="195" y="108" font-size="12">届く</text>
+<text x="160" y="222" font-size="12" style="fill:var(--red)">届かない</text>
+<text x="490" y="106" font-size="12">位置</text>
+<text x="570" y="212" font-size="12" style="fill:var(--red)">yaw（20msごとに上書き）</text>
+</g></svg>
+<figcaption><code>rein_learn/launch/sim.launch.py:44-49</code> は <code>imu_node</code> 版の imu_sim を起動しています。<code>/reset</code> に対応している <code>rein_learn/scripts/imu_sim.py</code>（62-67行）は、どこからも使われていません。odom_sim は yaw を IMU の値で上書きします（202行）。</figcaption></figure>
+<figure><div class="fig" id="yawfig" style="min-height:260px"><svg aria-label="スタート時の向きと壁に当たるまでの秒数"></svg></div>
+<figcaption>スタート時の向きを変えて、0.4 m/s で直進したときに壁に当たるまでの秒数。正面（0°）なら18秒走れますが、<em>±40°ずれると2〜3秒、横向きなら約1.7秒</em>で当たります。前回ぶつかったときの向きは、たいてい壁を向いています。</figcaption></figure>
+</div>
+<p class="note" style="margin-top:14px">現在の <code>odometry/scripts/odom_sim.py</code> には、97行目（<code>msg</code>）と123行目（<code>current_time</code>）に未定義の変数があり、NameError でノードが止まります。止まると観測が届かず、2秒後に0ベクトルが返ります（<code>rl_env.py:147-150</code>）。0は「衝突」と判定されるので、即終了になります。学習した当時のファイルとは違う版かもしれません。</p>
+</div></section>
+
+<section class="band" id="timing"><div class="wrap two">
+<figure class="diag"><svg id="timesvg" viewBox="0 0 640 230" role="img" aria-label="ソナーが0.2秒ごとに測り、約0.05秒遅れて届く。そのあいだ学習ループは約20ステップ、同じ値を見続ける"></svg>
+<figcaption>上の段：ソナーの計測（5Hz）と、届くまでの遅れ（50±20 ms）。下の段：学習の1ステップ（約20 ms）。同じ色のステップは、同じ観測を見ています。</figcaption></figure>
+<div>
+<h2>③ 1つのセンサー値で10〜20歩進む</h2>
+<p><code>step()</code> は行動を送ったあと、<code>spin_once(0.01)</code> を1回まわすだけで、そのとき手元にある値を返します（<code>rl_env.py:135-145</code>）。新しいデータが届くのを待ちません。</p>
+<p>ソナーは5Hz（<code>sonar_sim.py:216</code>）で、50±20 ms 遅れて届き、さらに EMA（α=0.5）で平滑化されます。その結果、<em>行動を変えても次の観測がほとんど変わらず</em>、行動と結果の対応を学べません。</p>
+<p>観測には絶対座標 <code>x, y, yaw</code> が入っていて（172-174行）、先の曲率や速度は入っていません。スタート位置が毎回同じなので、「この座標ではこう切る」という暗記に流れやすい構成です。</p>
+</div>
+</div></section>
+
+<section class="band alt" id="skew"><div class="wrap">
+<h2>④⑤⑥ 学習時・お手本・実機で、入出力の意味がそろっていない</h2>
+<div class="skew">
+<div><h3>学習（rl_env.py / train_ppo.py）</h3><dl>
+<dt>観測</dt><dd>8次元。距離は /2、x, y は /5、yaw は /π で正規化</dd>
+<dt>angular.z</dt><dd>舵角 [rad]。±1.0（物理モデルは tan にそのまま入れ、表示だけ ±0.6 でクリップ）</dd>
+<dt>linear.x</dt><dd>速度 [m/s]。−1〜1、バックも可</dd>
+<dt>探索</dt><dd class="x">初期の標準偏差 1.0（行動の幅と同じ）、ent_coef=0</dd>
+<dt>BC初期化</dt><dd class="x">正規化した観測に、生の値で学習した重みを流し込む</dd>
+</dl></div>
+<div><h3>お手本・実機（pd_controller.py / collect_data.py / rein_learn.py）</h3><dl>
+<dt>お手本</dt><dd class="x">PDの符号が逆（66行）。左壁から遠いと右へ切る → 124ステップで接触</dd>
+<dt>BCデータ</dt><dd class="x">観測を正規化せず m・rad のまま保存（collect_data.py:82）</dd>
+<dt>実機の観測</dt><dd class="x">5次元（ソナーだけ）。8次元のモデルには入らない</dd>
+<dt>angular.z</dt><dd class="x">「×1.0 rad/s」の角速度として送る。速度は ×0.5</dd>
+<dt>その他</dt><dd class="x"><code>get_package_share_directory</code> の import 漏れ、<code>model.zip</code> は1バイト</dd>
+</dl></div>
+</div>
+<p class="sub">符号を直したPDでも、左の横向きソナー1本だけでは壁との角度が分からないため、壁に寄っていきます（144ステップで接触）。お手本は、ソナー2本以上で角度を見るか、コースの中心線を使う必要があります。</p>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+<h2>なぜなぜ分析：6つの要因を5回ずつ掘る</h2>
+<p>現象は「学習した方策が、スタート直後にコースアウトする」。全体の連鎖は1行目で、要因ごとの枝が2行目以降です。</p>
+<div class="scroll"><table class="stack why">
+<thead><tr><th>要因</th><th>なぜ1</th><th>なぜ2</th><th>なぜ3</th><th>なぜ4</th><th>なぜ5（本質）</th><th>対策</th></tr></thead>
+<tbody>
+<tr><td>全体</td><td>すぐ衝突する行動を学んだ</td><td>報酬上それが最適。しかも壁向きでスタートする</td><td>報酬やリセットが正しいか確かめる手段がない</td><td>環境を単体でテストする工程がない</td><td class="root">RLでは環境と報酬が仕様でありデータでもあるのに、モデルの外側を検証していなかった</td><td>学習の前に、環境・報酬・リセットを単体で検証する</td></tr>
+<tr><td>① 報酬</td><td>早く終わるほど累積報酬が高い</td><td>すぐ衝突 −24、走り続ける −348</td><td>プラスは左壁0.15〜0.40 mだけ。スタートで −0.12/歩。衝突の罰なし（rl_env.py:182-263）</td><td>「速く安全に周回する」ではなく「壁との距離」で報酬を書いた。前進量を測る中心線がない</td><td class="root">ランダム・停止・お手本で累積報酬を比べていない</td><td>中心線に沿った前進量 Δs を報酬に。衝突に大きな罰。学習前に走り方ごとの累積報酬を計算する</td></tr>
+<tr><td>② リセット</td><td>毎回、壁を向いてスタートする</td><td>位置は戻るが yaw は前回の衝突時のまま</td><td>起動している imu_node/imu_sim.py は /reset を購読しない。odom_sim は yaw を IMU で上書き</td><td>同名の imu_sim.py が2つあり、どちらが動くか確かめていない</td><td class="root">リセット直後の (x, y, yaw) を記録・目視していない</td><td>launch を直す。reset 後の姿勢を assert とログで確認する</td></tr>
+<tr><td>③ 観測</td><td>行動と結果の関係を学べない／場所を暗記する</td><td>同じ観測で10〜20歩進む。絶対座標 x, y, yaw を見ている</td><td>step() がセンサーの到着を待たない。ソナーは5Hz＋遅延＋EMA</td><td>ROSのリアルタイムシミュレータと学習ループの時間を同期させる設計がない</td><td class="root">環境を単体で動かして、step の周期と観測の更新を測っていない</td><td>固定周期（例：100 ms）で新しいデータを待つ。観測は、ずれ・向きの誤差・先の曲率・速度・前回の行動</td></tr>
+<tr><td>④ 行動・探索</td><td>ほぼランダムな操舵から抜け出せない</td><td>初期の標準偏差 1.0 は行動の幅と同じ。ent_coef=0。バックも可</td><td>SB3 の既定値のまま使った</td><td>舵角の上限が、表示（±0.6）と物理（tan にそのまま）で違う</td><td class="root">行動の単位と範囲の仕様を1か所で決めていない</td><td>log_std_init=−1 程度。スロットルは0以上。舵角の上限を統一する</td></tr>
+<tr><td>⑤ BC（お手本）</td><td>BCで初期化しても助けにならない</td><td>お手本自体が壁に向かう（符号が逆）。尺度も、BCは生の値、PPOは正規化値</td><td>お手本を走らせて確認する前にデータを集めた。正規化を2か所で別々に書いた</td><td>データ（ラベル）の品質を確認する工程がない</td><td class="root">お手本もデータであり仕様なのに、検証しなかった</td><td>お手本を先に完走させる。正規化は共通の関数にする</td></tr>
+<tr><td>⑥ 実機</td><td>実機ノードが動かない／違う動きになる</td><td>観測5次元 対 8次元。angular.z が舵角から rad/s に変わる。速度×0.5。model.zip が空</td><td>学習と推論の入出力を別々に実装した</td><td>実機ノードを一度もシミュレータで通していない</td><td class="root">学習時と実機の食い違いを検出する仕組みがない</td><td>観測・行動の仕様を1つのモジュールにする。同じノードでシミュレータと実機を動かす</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="terms"><div class="wrap">
+<h2>第4回の用語で分類すると</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>講義の用語</th><th>該当</th><th>このコードでの中身</th><th>場所</th></tr></thead>
+<tbody>
+<tr><td>報酬ハッキング</td><td>①</td><td>「早く衝突する」が累積報酬で最適。止まっていても前進ボーナスがもらえる</td><td><code>rl_env.py:182-229</code></td></tr>
+<tr><td>データの問題（ラベル誤り・尺度の不一致）</td><td>⑤</td><td>お手本PDの符号が逆。BCは生の値、PPOは正規化値</td><td><code>pd_controller.py:66</code>、<code>collect_data.py:82</code></td></tr>
+<tr><td>近道学習</td><td>③</td><td>絶対座標 x, y, yaw を見て、場所を暗記する方向に学ぶ</td><td><code>rl_env.py:172-176</code></td></tr>
+<tr><td>OOD（分布の外）</td><td>②③</td><td>毎回ばらばらな向きからスタートする。実機では遅延やセンサー周期が変わる</td><td><code>sim.launch.py:44-49</code></td></tr>
+<tr><td>学習時と実機の食い違い（Training-Serving Skew）</td><td>⑥、④の舵角上限</td><td>観測の次元、angular.z の意味、速度のスケールが違う</td><td><code>rein_learn.py:80-131</code></td></tr>
+<tr><td>パイプラインのバグ</td><td>②③、未定義変数</td><td>IMU がリセットされない。step がデータを待たない。odom_sim が NameError</td><td><code>odom_sim.py:97,123</code></td></tr>
+<tr><td>最適化の不安定さ</td><td>④</td><td>探索ノイズが行動の幅と同じ。エントロピー係数0。バックも可</td><td><code>train_ppo.py:81-94</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="layers"><div class="wrap two">
+<div class="layers">
+<div class="layer"><h3>仕様</h3><p>報酬が「前に進む」を表していない（①）。行動の単位と範囲が決まっていない（④）。</p></div>
+<div class="layer"><h3>データと環境</h3><p>お手本が逆向き、尺度の不一致（⑤）。観測が古い、絶対座標（③）。</p></div>
+<div class="layer"><h3>システム</h3><p>IMU がリセットされない（②）。odom_sim が NameError。実機の入出力が違う（⑥）。</p></div>
+<div class="layer root"><h3>検証（根本）</h3><p>上の3層を、学習の前に確かめる工程がなかった。だから全部が同時に残り、「すぐコースアウト」という1つの症状にまとまって見えた。</p></div>
+</div>
+<div>
+<h2>層で見ると、根っこは1つ</h2>
+<p>個々のバグは上の3層に散らばっています。ただ、どれも「モデルの外側（環境・報酬・入出力）を学習の前に動かして確かめる」工程があれば、数分で見つかる種類のものです。</p>
+<p>第4回のデモでうまくいったのは、前進量の報酬・先読みの観測・遅延なしという<em>外側の設計</em>が先に正しかったからです。昨年のコードは、その3つが逆になっていました。</p>
+</div>
+</div></section>
+
+<section class="band alt" id="lessons"><div class="wrap">
+<h2>教訓：次に学習させる前にやること</h2>
+<ol class="lessons">
+<li><b>ルールベースで環境を事前に確認する。</b>PDなどで1周走らせ、リセット後の (x, y, yaw)・観測の更新間隔・done の判定をログで見る。</li>
+<li><b>ランダム・何もしない・お手本の3つで報酬を比べる。</b>お手本がいちばん高く、すぐ衝突がいちばん低くなることを、学習の前に数字で確かめる（このページの累積報酬の表がその例）。</li>
+<li><b>Tracing（記録）を残す。</b>1エピソードごとに、軌跡・報酬の内訳・終了理由を保存して、学習曲線と一緒に見る。</li>
+<li><b>入出力の仕様を1か所で定義する。</b>観測の並び・正規化・行動の単位を1つのモジュールにまとめ、学習・BC・実機ノードがすべてそれを読み込む。</li>
+</ol>
+<p class="note">再現シミュレーションの前提：<code>course_map.png</code>（1 cm/px、15×8 m）を地図とし、odom_sim・imu_sim・sonar_sim の式（速度の一次遅れ τ=0.15 s、自転車モデル L=0.6 m、ソナー5Hz・遅延50±20 ms・EMA α=0.5・ノイズ）を Python で再実装した。1ステップは 20 ms（odom の50Hz）と仮定し、1エピソードは最大1000ステップ（20秒）。報酬と終了条件は rl_env.py の式そのまま。実際の ROS 上での値とは多少ずれるので、目安として見てください。コード参照は <code>mizuno0522/minicarbattle2025</code> main（42bbf1e）。</p>
+</div></section>
+
+<script>
+const D={"curve":[[0.0,-0.467],[0.02,-0.453],[0.04,-0.44],[0.06,-0.427],[0.08,-0.413],[0.1,-0.4],[0.12,-0.387],[0.14,-0.373],[0.16,0.04],[0.18,0.053],[0.2,0.067],[0.22,0.08],[0.24,0.093],[0.26,0.093],[0.28,0.08],[0.3,0.067],[0.32,0.053],[0.34,0.04],[0.36,0.027],[0.38,0.013],[0.4,-0.0],[0.42,-0.013],[0.44,-0.027],[0.46,-0.04],[0.48,-0.053],[0.5,-0.067],[0.52,-0.08],[0.54,-0.093],[0.56,-0.107],[0.58,-0.12],[0.6,-0.133],[0.62,-0.147],[0.64,-0.16],[0.66,-0.173],[0.68,-0.187],[0.7,-0.2],[0.72,-0.213],[0.74,-0.227],[0.76,-0.24],[0.78,-0.253],[0.8,-0.267],[0.82,-0.28],[0.84,-0.293],[0.86,-0.307],[0.88,-0.32],[0.9,-0.333],[0.92,-0.347],[0.94,-0.36],[0.96,-0.373],[0.98,-0.387],[1.0,-0.4],[1.02,-0.513],[1.04,-0.527],[1.06,-0.54],[1.08,-0.553],[1.1,-0.567],[1.12,-0.58],[1.14,-0.593],[1.16,-0.607],[1.18,-0.62],[1.2,-0.633],[1.22,-0.647],[1.24,-0.66],[1.26,-0.673],[1.28,-0.687],[1.3,-0.7],[1.32,-0.713],[1.34,-0.727],[1.36,-0.74],[1.38,-0.753],[1.4,-0.767],[1.42,-0.78],[1.44,-0.793],[1.46,-0.807],[1.48,-0.82],[1.5,-0.833],[1.52,-0.847],[1.54,-0.86],[1.56,-0.873],[1.58,-0.887],[1.6,-0.9],[1.62,-0.913],[1.64,-0.927],[1.66,-0.94],[1.68,-0.953],[1.7,-0.967],[1.72,-0.98],[1.74,-0.993],[1.76,-1.007],[1.78,-1.02],[1.8,-1.033],[1.82,-1.047],[1.84,-1.06],[1.86,-1.073],[1.88,-1.087],[1.9,-1.1],[1.92,-1.113],[1.94,-1.127],[1.96,-1.14],[1.98,-1.153],[2.0,-1.167]],"yaw":[[-180,323,true],[-170,352,true],[-160,194,true],[-150,143,true],[-140,113,true],[-130,104,true],[-120,93,true],[-110,93,true],[-100,83,true],[-90,83,true],[-80,83,true],[-70,93,true],[-60,93,true],[-50,104,true],[-40,113,true],[-30,273,true],[-20,323,true],[-10,774,true],[0,923,true],[10,402,true],[20,224,true],[30,164,true],[40,134,true],[50,113,true],[60,104,true],[70,104,true],[80,93,true],[90,93,true],[100,93,true],[110,104,true],[120,104,true],[130,113,true],[140,134,true],[150,164,true],[160,213,true],[170,273,true],[180,323,true]],"traj":{"crash_left":[[999,620],[995,621],[988,624],[982,630],[977,638],[974,647],[973,657],[975,666],[979,675],[986,683],[994,688],[1003,692],[1013,692],[1023,691],[1032,686]],"pd_wrong":[[999,620],[997,620],[994,620],[991,619],[987,618],[984,617],[980,616],[976,615],[972,613],[969,611],[966,609],[962,607],[959,604],[957,601],[954,598],[952,594],[951,591],[950,587],[949,583],[948,579],[948,575],[949,571],[949,567],[951,564],[952,560]],"pd_fixed":[[999,620],[997,620],[994,620],[991,621],[987,622],[984,623],[980,624],[976,625],[972,627],[969,628],[965,630],[962,632],[959,635],[955,637],[952,640],[949,642],[946,645],[944,648],[941,651],[938,654],[936,657],[934,660],[931,664],[929,667],[927,670],[925,674],[922,677],[920,680],[918,684]],"center":[[999,620],[997,620],[994,620],[991,620],[987,620],[983,620],[979,620],[975,621],[971,620],[967,620],[963,620],[959,620],[955,620],[952,619],[948,618],[944,618],[940,617],[936,616],[932,615],[928,615],[924,614],[920,613],[916,612],[912,611],[908,610],[905,608],[901,606],[898,604],[894,602],[891,600],[888,598],[885,595],[881,593],[878,591],[875,588],[872,586],[868,584],[865,581],[862,578],[859,576],[856,573],[853,571],[850,568],[847,565],[844,563],[841,560],[838,557],[835,555],[832,552],[829,550],[826,547],[822,545],[819,543],[816,541],[812,540],[808,539],[804,538],[800,538],[796,538],[792,539],[788,540],[784,541],[781,543],[777,545],[774,547],[771,550],[769,553],[767,557],[765,560],[763,564],[762,568],[762,572],[761,576],[760,580],[760,584],[760,588],[760,592],[759,596],[759,600],[758,603],[758,607],[758,611],[757,615],[757,619],[756,623],[756,627],[755,631],[755,635],[754,639],[754,643],[753,647],[752,651],[752,655],[751,659],[750,663],[749,667],[748,671],[747,674],[745,678],[743,681],[740,684],[737,687],[734,690]]},"map":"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FR/UDsfXe4A7CbsO3wJeAV4FXoo/3yZ4uU5GI7HD3niCdIHAyBueonFLVd5TZtBJWv48DT/fLAPPlPJPme+BSUpeu67nWHQfaUNlX7Ze0gLPX+Zey7StZa5bpD+mFdp4F7tn0wJtfBobBI/+/mj7ziXkrLqc4KG6KIqsbeo59mpEWBZMcZexAkvWSmDl/72ZE1yXxt+P4ut0FF/vRnF1Ov58l+DpyidK3WKclT6l+pl+ffcKNDH41GGAywrZuoWjg0i/23AyR4wkHdZ52WukMwTjPHu3He3bfkJS0EPx35vRdiULJidl7GomrnYUVwoskbxxSHKzPYB9TD+s1NgdEcXnUCeWTXwmE1a7UbhtEzxYo2hH3T2owBIpbHiaWt6o+vmqSxx1Gdm05vItct2kwPPPK5e0xvucd92yS49pS/eSlmy/Ve9lmeev0v6SCs/RVPnTYF9Ma/z+Ze47E1a7uXvZjq/TuUmrE1MFlkhlkbXIcFaZyS/7+bZmu8t+Pl3y2kmFe5lVh209f5V7Tmu8l2XjpNKO21nZayU1iJKkp32uC2GVP1M2vxy4GwXVJga2K7BkragzYDip6T1NDtZ9GuDqFhvrOLAlPfq+IYqNZIXaRBf3Ocq9dif+to9xeEX+zNnsc0PsbwoskRUeUEVE+kAWvM6EeMo2C23QzY5XUWBJxxhoKyJSnSzVQxmv5obFNuwKFymC4kpERDsqCiwRERERBZaIiIiIAktEREREFFgiIiIiCiwRERERBZaIiIiIAktEREREFFgiIiIiCiwRERERBZaIiIiIKLBEREREFFgiIiIiCiwRERERUWCJiIiIKLBEREREFFgiIiIiosASERERUWCJiIiIKLBEREREFFgiIiIiosASERERUWCJiIiIKLBERERERIElIiIiosASERERUWCJiIiIiAJLRERERIElIiIiosASEREREQWWiIiIiAJLRERERIElIiIiosASEREREQWWiIiIiAJLRERERIElIiIiIgosEREREQWWiIiIiAJLRERERBRYIiIiIgosERERkWHy/wOjAYAi+t/0uwAAAABJRU5ErkJggg=="};
+{
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// map
+{
+const s=document.getElementById('mapsvg');
+const path=(pts,st)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${st}/>`;
+s.innerHTML=`<image href="data:image/png;base64,${D.map}" x="0" y="0" width="1500" height="800"/>`+
+path(D.traj.pd_fixed,'stroke="var(--mut)" stroke-width="7" stroke-dasharray="2 12"')+
+path(D.traj.pd_wrong,'stroke="var(--mut)" stroke-width="7" stroke-dasharray="22 12"')+
+path(D.traj.crash_left,'stroke="var(--ink)" stroke-width="8"')+
+path(D.traj.center,'stroke="var(--red)" stroke-width="9"')+
+`<circle cx="999" cy="620" r="16" fill="var(--ink)"/><path d="M975 620 L935 620" stroke="var(--ink)" stroke-width="7" marker-end="url(#mk)"/>`+
+`<defs><marker id="mk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`;
+}
+// reward curve
+{
+const box=document.getElementById('rewfig'),s=box.querySelector('svg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const m={l:W<520?40:52,r:14,t:16,b:40};const x0=0,x1=2,y0=-1.25,y1=0.2;
+const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+let g=`<rect x="${X(.15)}" y="${m.t}" width="${X(.4)-X(.15)}" height="${H-m.t-m.b}" fill="var(--red)" opacity=".14"/>`;
+const yt=W<520?[0,-1]:[0.1,0,-0.5,-1];
+for(const v of yt)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===0?'stroke-width="2" stroke="var(--ink)"':''}/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+for(const v of [0,0.5,1,1.5,2])g+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mut)">${v} m</text>`;
+g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mut)">左壁との距離 sl</text>`;
+g+=`<polyline points="${D.curve.map(([a,b])=>X(a).toFixed(1)+','+Y(b).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+const sx=X(.58),sy=Y(-0.12);
+g+=`<circle cx="${sx}" cy="${sy}" r="6" fill="var(--red)"/><text x="${sx+10}" y="${sy-10}" font-size="13" fill="var(--red)" font-weight="700">スタート 0.58 m → −0.12</text>`;
+g+=`<text x="${X(.275)}" y="${m.t+14}" text-anchor="middle" font-size="12" fill="var(--red)">+</text>`;
+g+=`<text x="${X(1.08)}" y="${Y(-0.32)}" font-size="12" fill="var(--mut)">1 m超で さらに −0.1</text>`;
+s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+// bars
+{
+const rows=[
+['理論上：左壁0.25 mを保ち続ける',1000,100,'pos',''],
+['符号を直したPD',144,-21.9,'',''],
+['全開で右に切る',64,-24.0,'',''],
+['全開で左に切る',73,-29.0,'',''],
+['元のお手本PD（符号が逆）',124,-57.1,'',''],
+['直進 0.4 m/s',923,-110.5,'',''],
+['止まったまま',1000,-118.9,'',''],
+['中央を走り続ける',513,-348.1,'r','']];
+const mx=348.1;
+document.getElementById('bars').innerHTML=rows.map(([n,st,v,c])=>`<div class="bar ${c==='r'?'r':''}"><span>${n}<small>${st}ステップ（${(st*0.02).toFixed(1)}秒）${st<1000||n.startsWith('直進')?'で接触':''}</small></span><div class="t"><i class="${c==='pos'?'pos':''}" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%"></i></div><b>${v>0?'+':''}${v.toFixed(1)}</b></div>`).join('')+`<p class="sub" style="font-size:13px">棒の長さは絶対値。灰色はプラス、黒と赤はマイナス。</p>`;
+}
+// yaw scan
+{
+const box=document.getElementById('yawfig'),s=box.querySelector('svg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const m={l:40,r:10,t:14,b:36};const X=v=>m.l+(v+180)/360*(W-m.l-m.r),Y=v=>m.t+(1-v/20)*(H-m.t-m.b);
+let g='';for(const v of [0,5,10,15,20])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}秒</text>`;
+for(const v of (W<520?[-180,0,180]:[-180,-90,0,90,180]))g+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mut)">${v}°</text>`;
+const bw=Math.max(2,(W-m.l-m.r)/37-3);
+g+=D.yaw.map(([d,st])=>{const t=st*0.02;return `<rect x="${X(d)-bw/2}" y="${Y(t)}" width="${bw}" height="${Y(0)-Y(t)}" fill="${d===0?'var(--ink)':'var(--red)'}" rx="1"/>`}).join('');
+g+=`<text x="${X(0)+bw}" y="${Y(18.5)}" font-size="12" fill="var(--ink)">正面 18.5秒</text>`;
+s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+// timing (static viewBox)
+{
+const s=document.getElementById('timesvg');let g='';
+const X=t=>40+t/0.6*580;
+g+=`<text x="40" y="22" font-size="13" fill="var(--ink)" font-weight="700">ソナー（5Hz）</text><text x="40" y="128" font-size="13" fill="var(--ink)" font-weight="700">学習の step（約20 ms）</text>`;
+g+=`<line x1="40" x2="620" y1="60" y2="60" stroke="var(--ink)" stroke-width="2"/><line x1="40" x2="620" y1="160" y2="160" stroke="var(--ink)" stroke-width="2"/>`;
+const pubs=[0.05,0.25,0.45];const cols=['var(--mut)','var(--red)','var(--ink)'];
+[0,0.2,0.4].forEach((t,i)=>{g+=`<circle cx="${X(t)}" cy="60" r="6" fill="var(--ink)"/><text x="${X(t)}" y="44" text-anchor="middle" font-size="12" fill="var(--mut)">測る</text>`;
+g+=`<path d="M${X(t)} 60 L${X(pubs[i])} 152" stroke="${cols[i]}" stroke-width="2" fill="none" stroke-dasharray="4 4"/><text x="${X(pubs[i])+4}" y="100" font-size="12" fill="var(--mut)">+50 ms</text>`;});
+for(let k=0;k<30;k++){const t=k*0.02+0.01;let c='var(--line)';for(let i=2;i>=0;i--)if(t>=pubs[i]){c=cols[i];break}
+g+=`<rect x="${X(t)-7}" y="168" width="14" height="22" fill="${c}" rx="2"/>`;}
+g+=`<text x="${X(0.35)}" y="214" text-anchor="middle" font-size="13" fill="var(--red)" font-weight="700">この10歩は、すべて同じ観測</text>`;
+g+=`<text x="${X(0.6)}" y="214" text-anchor="end" font-size="12" fill="var(--mut)">0.6秒</text>`;
+s.innerHTML=g;
+}
+}
+</script>
+</body></html>
