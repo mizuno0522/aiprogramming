@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3回 デモ説明シート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a one-page lab handout (same set as the day-2 sheet)
+   IDEA a printed lab sheet in the ink-and-red look of the day-2/day-3 manga and study notes
+   PICTURE the lecture slides mapped row by row onto the notebook sections, plus the 2x2 of "Claude?" drawn like slide 5
+   COLOUR paper white, ink black, one red for what matters; dark = inverted paper
+   TYPE Dela Gothic One titles + Zen Maru Gothic text
+   LAYOUT title and purpose across the top, the slide-to-section map full width; then steps beside how-to-read, takeaways last */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-size:18px;margin-bottom:4px}
+p{margin:0 0 10px}
+em{font-style:normal;color:var(--red);font-weight:700}
+a{color:var(--red);overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
+.sub{color:var(--mut);margin-top:6px}
+.box{border:3px solid var(--ink);border-radius:4px;padding:14px 18px}
+.box ul{margin:0;padding-left:1.2em}.box li{margin:3px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:3px solid var(--ink);border-radius:4px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--bg)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.map{margin-top:22px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:14px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-bottom:8px}
+.cap b{font-size:17px}.cap span{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:6.4em 3em minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.row.head{border-bottom:2px solid var(--ink);font-weight:700;font-size:14px;padding-top:0}
+.row .sl{font-size:14px;color:var(--mut);white-space:nowrap}
+.row .no{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:18px;line-height:1.2}
+.row .opt{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.two h3{margin-bottom:8px}
+.cm{display:grid;grid-template-columns:5.6em minmax(0,1fr) minmax(0,1fr);border:3px solid var(--ink);border-radius:4px;overflow:hidden;font-size:14px}
+.cm>div{padding:10px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.35}
+.cm .h{font-weight:700;background:var(--soft)}
+.cm .ok{font-weight:700}
+.cm .ng{color:var(--red);font-weight:700}
+.cm div:nth-child(3n){border-right:0}.cm div:nth-last-child(-n+3){border-bottom:0}
+.two .note{margin-top:10px}
+.note{font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px)}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.steps li>span{font-family:"Dela Gothic One",sans-serif;font-size:20px;color:var(--red);line-height:1.4}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.take{background:var(--soft)}
+.take .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.take .card{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--bg)}
+.take .card p{margin:0}
+.ipo{display:grid;grid-template-columns:minmax(0,.8fr) 2.2em minmax(0,1.6fr) 2.2em minmax(0,1fr);align-items:stretch;gap:0;margin-bottom:18px}
+.ipo .st{border:3px solid var(--ink);border-radius:4px;padding:12px 14px}
+.ipo .st.p{border-color:var(--red)}
+.ipo .st h3{margin-bottom:6px}
+.ipo .st .k{font-size:13px;color:var(--mut);font-weight:700;display:block;margin-bottom:2px}
+.ipo .ar{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:22px;color:var(--red)}
+.ipo ol{margin:4px 0 0;padding-left:1.3em}.ipo li{margin:4px 0}
+.ipo ul{margin:4px 0 0;padding-left:1.2em}
+.views td:first-child{white-space:nowrap;font-weight:700}
+.ex{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--soft);padding:2px 6px;border-radius:3px;display:inline-block;overflow-wrap:anywhere}
+.judge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:8px}
+.judge .box p{margin:6px 0 0}
+@media(max-width:820px){.ipo{grid-template-columns:minmax(0,1fr)}.ipo .ar{transform:rotate(90deg);height:2em}.judge{grid-template-columns:minmax(0,1fr)}}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.top,.cols,.map{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:2.6em minmax(0,1fr)}.row .sl{grid-column:2;order:2}.row .no{grid-row:span 2}.row.head .sl{display:none}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第3回 デモ説明シート<br>「どの LLM が書いた?」を評価し直す</h1>
+      <p class="sub">AIプログラミングラボ（2026）第3回「モデルをどう評価するか」</p>
+      <p>第1回の文体分類器を、Kaggle コンペ「Name That LLM」のレギュレーションと同じ <em>18 モデルの 18 択</em> に広げて、講義の物差しで <em>1 段ずつ測り直し</em> ます（第1回は Gemini 3.1 Pro・Claude Opus 5・GPT-5.6 Sol の 3 択）。同じモデルでも、<em>何で・どう測るか</em> で点数の意味が変わることを、自分の手で確かめます。</p>
+      <div class="links">
+        <a class="btn main" href="https://colab.research.google.com/drive/1E3Lof23aWPK_HE3lVfPg09VEvBlV5pLn">Colab で開く</a>
+        <a class="btn" href="https://drive.google.com/file/d/1kBKtMqs3ylgdWX7DxWG4hoZCMtPXEylz/view">コード一式（zip）</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>講義とのつながり</h3>
+      <ul>
+        <li><b>タスクで変わる「良さ」</b> → ① 何で測るかを先に決める</li>
+        <li><b>見逃しを減らすか、誤報を減らすか</b> → ②③④ 混同行列・しきい値・偏ったテスト</li>
+        <li><b>学習したモデル vs 学習していない大きな LLM</b> → ⑩ Claude（だめなら Gemini、ローカル LLM）に同じ作者当てをゼロショットで答えさせ、パラメータの大きさと学習の有無で比べる（スライド 6 の LLM-as-a-Judge との対比）</li>
+        <li><b>公開されている評価を見る</b> → ⑤ 自分のリーダーボード</li>
+        <li><b>Ragas・DeepEval</b> → ⑨ 評価をテストにする</li>
+        <li><b>グッドハートの法則・データの混入</b> → ⑥⑦</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="map">
+    <div aria-label="講義のスライドとノートブックの節の対応">
+      <div class="cap"><b>スライドごとに、ノートブックのどこで手を動かすか</b><span>CPU だけで 20〜30 分（18 択）。⑩ だけ任意</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="two">
+      <h3>③ スライド5 の表を、このデモで作る</h3>
+      <div class="cm" role="table" aria-label="Claude が書いたかの 2×2">
+        <div class="h"></div><div class="h">判定：Claude</div><div class="h">判定：ちがう</div>
+        <div class="h">実際：Claude</div><div class="ok">見つけた</div><div class="ng">見逃し<br><small>Recall が下がる</small></div>
+        <div class="h">実際：ちがう</div><div class="ng">誤報<br><small>Precision が下がる</small></div><div class="ok">正しく「ちがう」</div>
+      </div>
+      <p class="note">外観検査の「不良」が「Claude」に変わっただけ。しきい値を上げると誤報が減って見逃しが増え、下げるとその逆。数字は Colab を実行すると入ります（データと実行で変わります）。</p>
+    </div>
+  </div>
+</div></header>
+
+
+<section class="band" id="logic"><div class="wrap">
+  <h2>どうやって「どの LLM が書いたか」を判定しているか</h2>
+  <p>中身（何について書いたか）ではなく、<em>書き方のくせ</em> を数字にして、18 のモデルそれぞれの「らしさ」の点数を出します。深層学習は使わず、scikit-learn だけで CPU で一瞬で動きます。</p>
+  <div class="ipo" aria-label="入力・処理・出力">
+    <div class="st"><span class="k">Input 入力</span><h3>英語の文章 1 段落</h3><p>40〜250 語・改行や Markdown なしがおすすめ（学習データがこの形）。外れるとアプリが警告を出す。</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st p"><span class="k">Process 処理（features.py・app.py）</span>
+      <ol>
+        <li><b>4 つの見方で数字にする</b>（TF-IDF）：文章を短い切れ端（n-gram）に分け、どの切れ端が何回出たかを、よく出る切れ端ほど軽く数える。下の表の 4 つを横に並べて最大約 14 万次元のベクトルにする。</li>
+        <li><b>モデルごとの点数を出す</b>（LinearSVC）：モデルごとに切れ端の重みを学習してある（Claude らしい切れ端はプラス、らしくない切れ端はマイナス）。点数＝<em>切れ端の値 × 重み の合計</em>。</li>
+        <li><b>確率に直す</b>（softmax）：18 個の点数を合計 1 の確率にする。確率の尖り具合（温度）は、交差検証で確率がいちばん当たるように決めてある。</li>
+      </ol>
+    </div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><span class="k">Output 出力</span>
+      <ul>
+        <li>いちばん近い書きぐせのモデルと、18 モデルの確率（棒グラフ。会社ごとの合計も）</li>
+        <li><b>効いた特徴の上位 12</b>：予測したモデルの点数を押し上げた切れ端（寄与＝値 × 重み）</li>
+        <li>📏 評価タブ：テスト全体での成績</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll"><table class="views">
+    <tr><th>見方</th><th>切れ端の作り方</th><th>何を見ているか</th><th>例：In short, this is the best option—by far.</th></tr>
+    <tr><td>文字</td><td>文字 3〜5 個ずつ</td><td>言い回し・綴り・記号のくせ</td><td><span class="ex">In s</span> <span class="ex">on—b</span> <span class="ex">, thi</span></td></tr>
+    <tr><td>単語</td><td>単語 1〜2 個ずつ（句読点も 1 語）</td><td>好んで使う語と語の組み合わせ</td><td><span class="ex">In short</span> <span class="ex">— by</span></td></tr>
+    <tr><td>形</td><td>単語を x（全部大文字の語は X）に置き換えて、文字 2〜5 個ずつ</td><td>文の長さ・句読点・ダッシュの置き方だけ</td><td><span class="ex">x x, x x x x x—x x.</span></td></tr>
+    <tr><td>機能語</td><td>the・this・by などの機能語と句読点だけ残し、ほかを CONTENT に置き換えて単語 1〜3 個ずつ</td><td>文の骨組み（話題が変わっても残るくせ）</td><td><span class="ex">in CONTENT , this is the CONTENT CONTENT — by CONTENT .</span></td></tr>
+  </table></div>
+  <p class="note" style="margin-top:8px">「形」と「機能語」は、話題の言葉を消して <em>書き方だけ</em> を見るための工夫です。⑤ のリーダーボードでは、この 4 つを 1 つずつ使ったモデルも作って比べます。弱点：この 18 モデル以外（人や別の LLM）の文章も、必ずどれかに割り当てます。</p>
+
+  <h3 style="margin-top:20px">⑩ 学習していない LLM に、同じ作者当てを解かせる</h3>
+  <p>TF-IDF の分類器は <em>このデータで学習した</em> 小さなモデル。LLM はこのデータを一度も学習していない大きなモデル。両方に同じ文章で同じ問題を解かせる。<b>LLM は審査役ではなく、分類器と同じ問題に答える回答者</b>。</p>
+  <div class="judge">
+    <div class="box"><h3>入力 → 処理 → 出力</h3>
+      <p><b>入力</b>：テストの文章 1 段落（各モデル 2 件、計 36 件）と、18 個の選択肢（コンペの 18 モデルの名前）。</p>
+      <p><b>処理</b>：例を 1 つも見せずに（ゼロショット）「書き方だけから、どのモデルが書いたか当てて」と頼み、JSON で 1 つ選ばせる。並べた順番で答えが変わらないよう（位置の偏り）、選択肢の順番は毎回入れ替える。</p>
+      <p><b>出力</b>：同じ文章での正解率を、<em>パラメータの大きさ・このデータで学習したか</em> と並べた表。あわせて、書いたモデルごとの正解率と、どのモデル名を何割答えたか。</p>
+    </div>
+    <div class="box"><h3>見るところ</h3>
+      <p><b>大きさ vs 学習</b>：パラメータがけた違いに多い LLM が、学習した小さな分類器に勝てるか。</p>
+      <p><b>大きさの効き目</b>：学習していない LLM どうしでは、大きいモデルの方が当たるか（18 択の当てずっぽうは約 6%）。作者は外しても <em>会社まで</em> は合っているか。</p>
+      <p><b>答え方のくせ</b>：テストは各モデル同じ数なので、くせが無ければどの名前も約 1/18。迷ったときに 1 つの名前に逃げていないか。</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:10px"><table>
+    <tr><th>回答者</th><th>パラメータの大きさ</th><th>このデータで学習</th><th>キー（Colab の 🔑）</th></tr>
+    <tr><td><b>TF-IDF + LinearSVC</b></td><td>百万〜数百万（特徴の数 × 18。⑩ で実際の数を表示）</td><td><em>した</em></td><td>要らない</td></tr>
+    <tr><td><b>Claude</b> <code>claude-opus-5-5</code>（考える量 low。混雑時 sonnet → haiku）</td><td>非公開（大規模）</td><td>していない</td><td><code>CLAUDE_KEY</code></td></tr>
+    <tr><td>Gemini <code>gemini-flash-latest</code>（混雑時 flash-lite など）</td><td>非公開（lite は軽量版）</td><td>していない</td><td><code>GEMINI_API_KEY</code></td></tr>
+    <tr><td><b>ローカル LLM</b> Qwen2.5-Instruct（API が全部だめなとき）</td><td>約 31 億（3B、GPU）／約 15 億（1.5B、CPU）</td><td>していない</td><td>要らない</td></tr>
+  </table></div>
+  <p class="note" style="margin-top:6px">Claude と Gemini のパラメータ数は会社が公表していないので、数字は書きません。分類器より何けたも大きいことだけは確かです。</p>
+  <div class="box" style="margin-top:14px"><h3>参考：3 択で動かした例（12/2、各 1 回・同じ 15 件。18 択の結果はこれから）</h3>
+    <div class="scroll"><table>
+      <tr><th>回答者</th><th>大きさ</th><th>学習</th><th>正解率</th><th>読み取れること</th></tr>
+      <tr><td>TF-IDF + LinearSVC</td><td>数十万（3 択）</td><td>した</td><td><em>100%</em></td><td>いちばん小さいのに全問正解。このデータの書きぐせを学習しているから</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>非公開（大規模）</td><td>していない</td><td><em>80%</em></td><td>学習なしでもかなり当たる。ただし Claude Opus 5 の文章は 40%（Gemini・GPT は 100%）</td></tr>
+      <tr><td>Gemini（ほぼ flash-lite）</td><td>非公開（軽量版）</td><td>していない</td><td><em>33%</em></td><td>ほぼ全部「Claude Opus 5」と答えた。3 択の当てずっぽうと同じ</td></tr>
+    </table></div>
+    <p class="note" style="margin-top:6px"><b>パラメータが多くても、そのタスクを学習していないと外す</b>。小さくても学習したモデルが勝った。一方で、学習していない LLM どうしでは大きい方が当たった（80% と 33%）ので、大きさが無意味なわけではない。15 件の 1 回分なので、数字はぶれます。18 択では兄弟モデル（例：GPT-5.6 Luna・Sol・Terra）が並ぶので、学習していない LLM にはさらに難しくなるはず。</p>
+  </div>
+  <p class="note" style="margin-top:8px">試す順は Claude → Gemini → ローカル LLM（キーがあるものだけ）。途中で替わったときは、答えた LLM ごとに分けて正解率を出す。LLM は 🔑 の <code>LLM_PROVIDER</code>（<code>gemini</code> など）、モデルは <code>LLM_MODEL</code>（<code>claude-haiku-5-5</code> にすると安い）で変えられる。時間切れや混雑のときは待ってやり直し、それでもだめなら代わりのモデルに切り替える。コードは <code>llm_guess.py</code>。講義スライド 6 の LLM-as-a-Judge は LLM に <em>採点</em> させる使い方で、ここでの LLM の役割（答える側）とは別物。</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Colab での手順</h2>
+    <ol class="steps">
+      <li><span>0</span><div><b>準備（初回だけ）</b>：Colab 左の 🔑（シークレット）に <code>KAGGLE_API_TOKEN</code>（必須。kaggle.com/settings の API → Generate New Token、<code>KGAT_</code> で始まる）と、任意で ⑩ で答える LLM のキー（<code>CLAUDE_KEY</code>＝Anthropic の API キー、または <code>GEMINI_API_KEY</code>＝aistudio.google.com/apikey の無料枠）を登録し、「ノートブックからのアクセス」をオン。キーはノートブックに書かない。</div></li>
+      <li><span>1</span><div>上の <b>「Colab で開く」</b>（ドライブの <b>マイドライブ/AIラボ/namethatllm_eval_colab.ipynb</b>）を開き、「ランタイム → すべてのセルを実行」。ドライブへのアクセスを聞かれたら許可。</div></li>
+      <li><span>2</span><div><b>データ</b>：Kaggle の公開データ（prvsiyan、CC BY 4.0）を取り、<em>テスト用 25% を最初に取り分ける</em>。同じ質問への回答は学習とテストの片方にだけ入れる。</div></li>
+      <li><span>①</span><div><b>指標を宣言して採点</b>：Accuracy・Balanced accuracy・Macro F1・当てずっぽう（1/18 ≈ 0.056）と「会社まで合っていた割合」が 1 行で出る。</div></li>
+      <li><span>②</span><div><b>混同行列</b>と、モデル別の Precision / Recall / F1。取り違えの多い組み合わせも出る。</div></li>
+      <li><span>③</span><div><b>しきい値のスライダー</b>：「Claude が書いた?」の 2×2 と、しきい値ごとの P / R / F1 のグラフ。<code>TARGET</code> で Gemini・GPT にも変えられる。</div></li>
+      <li><span>④</span><div><b>偏ったテスト</b>：Claude Opus 5 だけ 60%（残り 17 モデルは各 2〜3%）にして、「全部 Claude Opus 5 と答える」と並べる。</div></li>
+      <li><span>⑤</span><div><b>リーダーボード</b>（5〜8 分）：特徴の見方（文字・単語・形・機能語・全部）ごとに、CV とテストで順位を付ける。</div></li>
+      <li><span>⑥</span><div><b>データの混入</b>：普通の KFold・グループ分け・テスト・テストを学習に混ぜた場合、の 4 つの点数。</div></li>
+      <li><span>⑦</span><div><b>グッドハートの法則</b>：16 通りの設定を公開 LB（20%）で選び、非公開 LB（80%）での点と比べる図。</div></li>
+      <li><span>⑧</span><div><b>アプリのモデルを学習</b>（<code>train.py</code>、2〜5 分）。ドライブの <code>AIラボ/namethatllm_model/</code> にも保存。</div></li>
+      <li><span>⑨</span><div><b>評価テスト</b>：pytest で 7 個の合否が出る。実データでは <em>記号の書き換えのテストが 1 つ落ちる</em>（作成時の実行で 142 件中 23% の答えが変わった）。セルの不具合ではなく、評価で見つかった弱点。</div></li>
+      <li><span>⑨-2</span><div><b>落ちたテストを読む</b>：書き換えの種類（ダッシュ・引用符）ごと、モデルごとに、どれだけ答えが変わるか、どのモデルからどのモデルへ変わったかの表。</div></li>
+      <li><span>⑩</span><div><b>学習していない LLM と比べる</b>（数分）：このデータを学習していない LLM に 36 件（18 モデル × 2 件）の作者当てをゼロショットで答えさせ、分類器と正解率・パラメータの大きさ・学習の有無を並べる。試す順は Claude（<code>CLAUDE_KEY</code>、既定 <code>claude-opus-5-5</code>、数十円程度）→ Gemini → <em>ローカル LLM</em>（Colab の中の Qwen2.5。キーが無くても動く）。混雑のときは軽いモデルに自動で切り替え、だめなら「飛ばしました」と出て次へ進む（エラーで止まらない）。</div></li>
+      <li><span>⑪</span><div><b>アプリ</b>：「🕵️ 当てる」と「📏 評価」タブ。公開リンク（gradio.live）は Colab が動いている間だけ使える。</div></li>
+    </ol>
+  </div>
+  <div>
+    <h2>結果の読み方</h2>
+    <div class="scroll"><table>
+      <tr><th>見る所</th><th>意味</th></tr>
+      <tr><td>Balanced accuracy</td><td>モデルごとの正解率の平均（コンペの指標）。少ないモデルを見捨てると下がる。18 択の当てずっぽうは 0.056（3 択なら 0.333）</td></tr>
+      <tr><td>混同行列の対角線</td><td>当たり。対角線の外が <em>取り違え</em>。どの組で多いかが、平均の点では見えない所</td></tr>
+      <tr><td>Precision / Recall</td><td>「Claude だ」と言ったうち当たりの割合／本物の Claude のうち見つけた割合。どちらを重く見るかは <em>使う場面</em> が決める</td></tr>
+      <tr><td>④ の 2 行</td><td>全部 Gemini でも Accuracy は高く出る。Balanced accuracy と Macro F1 はだまされない</td></tr>
+      <tr><td>⑤ の 2 つの順位</td><td>CV の順位とテストの順位が入れ替わったら、順位は「その評価データでの」順位だという証拠</td></tr>
+      <tr><td>⑥ の「混入」の点</td><td>テストを先に見たモデルの点。高く出るが実力ではない</td></tr>
+      <tr><td>⑦ の ★</td><td>公開 LB で 1 位の設定。対角線より下なら、公開 LB の小さなテストにたまたま合っていた</td></tr>
+      <tr><td>⑩ 分類器 vs 学習していない LLM</td><td>同じ文章での正解率を、パラメータの大きさ・このデータで学習したかと並べた表。大きさより学習が効くか、学習なしでは大きさが効くかを見る</td></tr>
+      <tr><td>⑩ 答えた割合</td><td>LLM がどのモデル名を何割答えたか。くせが無ければ約 1/18 ずつ。1 つに偏れば、迷ったときにその名前に逃げている</td></tr>
+      <tr><td>⑩ 書いたモデルごとの正解率</td><td>どの書き手の文章が、学習していない LLM には当てにくいか</td></tr>
+    </table></div>
+    <h3 style="margin-top:16px">⑨ 評価テストの合格ライン</h3>
+    <div class="scroll"><table>
+      <tr><th>テスト</th><th>合格ライン</th></tr>
+      <tr><td>当てずっぽうより十分良い</td><td>balanced accuracy ≥ 0.25（3 択なら 0.60）</td></tr>
+      <tr><td>どのモデルも見捨てない（18 個）</td><td>各モデルの Recall ≥ 0.10（3 択なら 0.40）</td></tr>
+      <tr><td>確率の形が正しい</td><td>合計 1・負にならない</td></tr>
+      <tr><td>記号だけに頼らない</td><td>— や “ ” を書き換えても 80% 以上は同じ答え。<em>3 択の実データでは 77% で不合格</em>（18 択はこれから）</td></tr>
+      <tr><td>アプリの注意書き</td><td>Markdown・短い文章で警告が出る</td></tr>
+    </table></div>
+    <p class="note" style="margin-top:8px">DeepEval の <code>assert_test</code> と同じ考え方を、普通の pytest で書いたもの（<code>tests/test_model.py</code>）。Ragas は RAG（検索）向けなので、このデモには当てはまらない。</p>
+  </div>
+</div></section>
+
+<section class="band take"><div class="wrap">
+  <h2>持ち帰ること</h2>
+  <div class="grid">
+    <div class="card"><h3>指標は「何をしたいか」から選ぶ</h3><p>同じ予測でも、Accuracy・Balanced accuracy・F1 で見え方が変わる。数が偏っていると、Accuracy だけでは少ないモデルの失敗が隠れる。</p></div>
+    <div class="card"><h3>見逃しか誤報かは、現場が決める</h3><p>しきい値一つで Precision と Recall は入れ替わる。「AI の文章を見逃したくない」か「人を疑いたくない」かで、正しい設定が変わる。</p></div>
+    <div class="card"><h3>平均点では見えない弱点がある</h3><p>テストの点は高くても、— を - に一括置換するだけで約 4 件に 1 件の答えが変わった（3 択のとき）。記号の種類に頼っているから。評価をテストにすると、こうした弱さが合否で見える。</p></div>
+    <div class="card"><h3>大きさより、学習したかどうか</h3><p>3 択・同じ 15 件の作者当てで、このデータで学習した数十万パラメータの分類器は 100%。学習していない Claude Opus 5.5 は 80%、Gemini flash-lite は 33%。パラメータが多くても、そのタスクを学習していないと外す。ただし学習なしどうしでは、大きい方が当たった。18 択でこの差がどうなるかが次の見どころ。</p></div>
+    <div class="card"><h3>点数の出どころを疑う</h3><p>分け方・混入・公開 LB への合わせ込みで、点数は実力より高く出る。リーダーボードを見るときは「どのデータで、どう分けたか」を確かめる。</p></div>
+    <div class="card"><h3>振り返りの問い</h3><p>あなたのデモの「良さ」は、何で測れますか？ その指標がいちばん高いモデルを選べば、本当に使う場面で良いと言えますか？</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <p>コード一式：<code>course/demo_namethatllm</code>（<code>evaluate.py</code>＝①〜⑦、<code>llm_guess.py</code>＝⑩、<code>tests/test_model.py</code>＝⑨、<code>app.py</code> の 📏 タブ）。講義の詳しいまとめは「第3回 予習ノート」。学習データ：prvsiyan's Extended Name That LLM Dataset（Kaggle、CC BY 4.0）。コンペのデータは使いません。</p>
+</div></footer>
+
+<script>
+{
+const R=[
+ ["スライド 2・4","①","何で測るかを決めてから、学習して採点する"],
+ ["スライド 5","②","混同行列とモデル別の Precision / Recall / F1"],
+ ["スライド 5","③","「Claude が書いた?」の二択で、しきい値を動かす"],
+ ["スライド 5","④","テストを偏らせると、Accuracy にだまされる"],
+ ["スライド 7","⑤","特徴の見方別リーダーボード（CV とテストで順位）"],
+ ["スライド 9","⑥","データの混入：テストを「もう見ていた」ら"],
+ ["スライド 9","⑦","グッドハートの法則：公開 LB と非公開 LB"],
+ ["スライド 8","⑨","評価をテストにする（DeepEval と同じ考え方）"],
+ ["スライド 6","⑩","対比：LLM に採点させる（Judge）のではなく、学習していない LLM に同じ問題を答えさせ、学習した小さな分類器と比べる",1]
+];
+const h=`<div class="row head"><span class="sl">講義</span><span>節</span><span>やること</span></div>`;
+document.getElementById("rows").innerHTML=h+R.map(r=>`<div class="row"><span class="sl">${r[0]}</span><span class="no">${r[1]}</span><span>${r[2]}${r[3]?'<span class="opt">キーが無ければローカル LLM</span>':''}</span></div>`).join("");
+}
+</script>
+</body></html>
