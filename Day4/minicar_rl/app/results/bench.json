@@ -1,0 +1,781 @@
+{
+ "学習時と同じ": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    13.74
+   ],
+   "best_lap": 13.74,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 1.8,
+   "infer_ms": 0.04,
+   "dist": 56.1,
+   "wall_s": 0.2
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    14.82
+   ],
+   "best_lap": 14.82,
+   "laps_done": 1,
+   "contacts": 6,
+   "contact_s": 2.22,
+   "cte_rms_cm": 8.7,
+   "infer_ms": 0.01,
+   "dist": 51.3,
+   "wall_s": 0.2
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    13.62
+   ],
+   "best_lap": 13.62,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 2.0,
+   "infer_ms": 0.01,
+   "dist": 56.8,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    11.7,
+    11.52
+   ],
+   "best_lap": 11.52,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 2.1,
+   "infer_ms": 0.01,
+   "dist": 66.1,
+   "wall_s": 0.3
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.42,
+    12.3
+   ],
+   "best_lap": 12.3,
+   "laps_done": 2,
+   "contacts": 2,
+   "contact_s": 0.18,
+   "cte_rms_cm": 8.0,
+   "infer_ms": 1.5,
+   "dist": 62.7,
+   "wall_s": 0.9
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    11.64,
+    11.76
+   ],
+   "best_lap": 11.64,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 11.9,
+   "infer_ms": 49.83,
+   "dist": 65.7,
+   "wall_s": 23.0
+  }
+ },
+ "スタート位置がばらばら": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    13.68
+   ],
+   "best_lap": 13.68,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 1.9,
+   "infer_ms": 0.04,
+   "dist": 57.0,
+   "wall_s": 0.2
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    14.28
+   ],
+   "best_lap": 14.28,
+   "laps_done": 1,
+   "contacts": 3,
+   "contact_s": 1.2,
+   "cte_rms_cm": 7.6,
+   "infer_ms": 0.01,
+   "dist": 53.7,
+   "wall_s": 0.2
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    13.56
+   ],
+   "best_lap": 13.56,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 2.6,
+   "infer_ms": 0.01,
+   "dist": 57.5,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    11.58,
+    11.58
+   ],
+   "best_lap": 11.58,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 2.2,
+   "infer_ms": 0.01,
+   "dist": 67.2,
+   "wall_s": 0.2
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.24,
+    12.3
+   ],
+   "best_lap": 12.24,
+   "laps_done": 2,
+   "contacts": 1,
+   "contact_s": 0.06,
+   "cte_rms_cm": 7.9,
+   "infer_ms": 1.55,
+   "dist": 63.9,
+   "wall_s": 1.0
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    11.52,
+    11.64
+   ],
+   "best_lap": 11.52,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 12.0,
+   "infer_ms": 52.74,
+   "dist": 66.7,
+   "wall_s": 24.5
+  }
+ },
+ "横ずれセンサに雑音（±3 cm）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    13.74
+   ],
+   "best_lap": 13.74,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 1.8,
+   "infer_ms": 0.04,
+   "dist": 56.1,
+   "wall_s": 0.3
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    19.68
+   ],
+   "best_lap": 19.68,
+   "laps_done": 1,
+   "contacts": 6,
+   "contact_s": 7.8,
+   "cte_rms_cm": 32.3,
+   "infer_ms": 0.01,
+   "dist": 38.7,
+   "wall_s": 0.3
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    13.86
+   ],
+   "best_lap": 13.86,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 4.1,
+   "infer_ms": 0.01,
+   "dist": 56.0,
+   "wall_s": 0.3
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    11.76,
+    11.64
+   ],
+   "best_lap": 11.64,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 2.3,
+   "infer_ms": 0.01,
+   "dist": 65.7,
+   "wall_s": 0.3
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.42,
+    12.3
+   ],
+   "best_lap": 12.3,
+   "laps_done": 2,
+   "contacts": 2,
+   "contact_s": 0.18,
+   "cte_rms_cm": 8.0,
+   "infer_ms": 2.39,
+   "dist": 62.7,
+   "wall_s": 1.3
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    11.64,
+    11.76
+   ],
+   "best_lap": 11.64,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 11.9,
+   "infer_ms": 51.23,
+   "dist": 65.7,
+   "wall_s": 24.1
+  }
+ },
+ "逆回り（初めて見るコース）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    13.74
+   ],
+   "best_lap": 13.74,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 1.3,
+   "infer_ms": 0.06,
+   "dist": 56.8,
+   "wall_s": 0.4
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    16.02
+   ],
+   "best_lap": 16.02,
+   "laps_done": 1,
+   "contacts": 1,
+   "contact_s": 1.8,
+   "cte_rms_cm": 20.2,
+   "infer_ms": 0.02,
+   "dist": 51.8,
+   "wall_s": 0.3
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    14.22
+   ],
+   "best_lap": 14.22,
+   "laps_done": 1,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 5.8,
+   "infer_ms": 0.01,
+   "dist": 55.5,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    11.94,
+    11.7
+   ],
+   "best_lap": 11.7,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 3.1,
+   "infer_ms": 0.03,
+   "dist": 66.4,
+   "wall_s": 0.4
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.3,
+    12.12
+   ],
+   "best_lap": 12.12,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 9.2,
+   "infer_ms": 1.52,
+   "dist": 64.4,
+   "wall_s": 1.1
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    12.0,
+    12.0
+   ],
+   "best_lap": 12.0,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 16.4,
+   "infer_ms": 51.69,
+   "dist": 65.4,
+   "wall_s": 24.6
+  }
+ },
+ "舵が効かない車（舵 75%）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    14.22
+   ],
+   "best_lap": 14.22,
+   "laps_done": 1,
+   "contacts": 2,
+   "contact_s": 0.36,
+   "cte_rms_cm": 7.1,
+   "infer_ms": 0.07,
+   "dist": 53.8,
+   "wall_s": 0.4
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    25.74
+   ],
+   "best_lap": 25.74,
+   "laps_done": 1,
+   "contacts": 3,
+   "contact_s": 11.34,
+   "cte_rms_cm": 107.8,
+   "infer_ms": 0.03,
+   "dist": 30.6,
+   "wall_s": 0.4
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    15.0
+   ],
+   "best_lap": 15.0,
+   "laps_done": 1,
+   "contacts": 5,
+   "contact_s": 1.98,
+   "cte_rms_cm": 16.8,
+   "infer_ms": 0.03,
+   "dist": 50.3,
+   "wall_s": 0.4
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    12.78,
+    12.72
+   ],
+   "best_lap": 12.72,
+   "laps_done": 2,
+   "contacts": 0,
+   "contact_s": 0.0,
+   "cte_rms_cm": 7.2,
+   "infer_ms": 0.01,
+   "dist": 61.1,
+   "wall_s": 0.2
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.9,
+    12.78
+   ],
+   "best_lap": 12.78,
+   "laps_done": 2,
+   "contacts": 4,
+   "contact_s": 0.48,
+   "cte_rms_cm": 15.0,
+   "infer_ms": 1.68,
+   "dist": 60.5,
+   "wall_s": 1.2
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    12.84,
+    12.9
+   ],
+   "best_lap": 12.84,
+   "laps_done": 2,
+   "contacts": 4,
+   "contact_s": 0.54,
+   "cte_rms_cm": 21.5,
+   "infer_ms": 52.25,
+   "dist": 60.4,
+   "wall_s": 25.2
+  }
+ },
+ "滑りやすい路面（横G 3.0）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    16.44
+   ],
+   "best_lap": 16.44,
+   "laps_done": 1,
+   "contacts": 8,
+   "contact_s": 3.36,
+   "cte_rms_cm": 28.5,
+   "infer_ms": 0.04,
+   "dist": 43.9,
+   "wall_s": 0.2
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [
+    25.74
+   ],
+   "best_lap": 25.74,
+   "laps_done": 1,
+   "contacts": 5,
+   "contact_s": 11.1,
+   "cte_rms_cm": 89.1,
+   "infer_ms": 0.02,
+   "dist": 30.5,
+   "wall_s": 0.3
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    18.66
+   ],
+   "best_lap": 18.66,
+   "laps_done": 1,
+   "contacts": 7,
+   "contact_s": 5.1,
+   "cte_rms_cm": 48.8,
+   "infer_ms": 0.01,
+   "dist": 38.0,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    13.92
+   ],
+   "best_lap": 13.92,
+   "laps_done": 1,
+   "contacts": 2,
+   "contact_s": 1.26,
+   "cte_rms_cm": 20.3,
+   "infer_ms": 0.02,
+   "dist": 55.1,
+   "wall_s": 0.3
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    14.82
+   ],
+   "best_lap": 14.82,
+   "laps_done": 1,
+   "contacts": 9,
+   "contact_s": 3.18,
+   "cte_rms_cm": 27.2,
+   "infer_ms": 1.5,
+   "dist": 51.0,
+   "wall_s": 0.9
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    15.3
+   ],
+   "best_lap": 15.3,
+   "laps_done": 1,
+   "contacts": 10,
+   "contact_s": 3.84,
+   "cte_rms_cm": 30.2,
+   "infer_ms": 53.16,
+   "dist": 50.2,
+   "wall_s": 25.3
+  }
+ },
+ "もっと舵が効かない（舵 60%）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    16.2
+   ],
+   "best_lap": 16.2,
+   "laps_done": 1,
+   "contacts": 6,
+   "contact_s": 3.66,
+   "cte_rms_cm": 20.8,
+   "infer_ms": 0.06,
+   "dist": 43.5,
+   "wall_s": 0.3
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [],
+   "best_lap": null,
+   "laps_done": 0,
+   "contacts": 5,
+   "contact_s": 17.16,
+   "cte_rms_cm": 107.9,
+   "infer_ms": 0.01,
+   "dist": 19.5,
+   "wall_s": 0.2
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [
+    18.42
+   ],
+   "best_lap": 18.42,
+   "laps_done": 1,
+   "contacts": 5,
+   "contact_s": 4.86,
+   "cte_rms_cm": 43.6,
+   "infer_ms": 0.01,
+   "dist": 38.3,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    15.54
+   ],
+   "best_lap": 15.54,
+   "laps_done": 1,
+   "contacts": 6,
+   "contact_s": 4.8,
+   "cte_rms_cm": 25.6,
+   "infer_ms": 0.01,
+   "dist": 43.7,
+   "wall_s": 0.2
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    14.58
+   ],
+   "best_lap": 14.58,
+   "laps_done": 1,
+   "contacts": 8,
+   "contact_s": 3.54,
+   "cte_rms_cm": 23.4,
+   "infer_ms": 1.52,
+   "dist": 51.2,
+   "wall_s": 1.1
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    15.42
+   ],
+   "best_lap": 15.42,
+   "laps_done": 1,
+   "contacts": 7,
+   "contact_s": 5.46,
+   "cte_rms_cm": 29.5,
+   "infer_ms": 52.25,
+   "dist": 46.0,
+   "wall_s": 24.7
+  }
+ },
+ "もっと滑る（横G 2.5）": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    17.82
+   ],
+   "best_lap": 17.82,
+   "laps_done": 1,
+   "contacts": 8,
+   "contact_s": 4.14,
+   "cte_rms_cm": 32.5,
+   "infer_ms": 0.04,
+   "dist": 40.6,
+   "wall_s": 0.3
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [],
+   "best_lap": null,
+   "laps_done": 0,
+   "contacts": 6,
+   "contact_s": 11.22,
+   "cte_rms_cm": 92.8,
+   "infer_ms": 0.02,
+   "dist": 28.1,
+   "wall_s": 0.4
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [],
+   "best_lap": null,
+   "laps_done": 0,
+   "contacts": 7,
+   "contact_s": 13.8,
+   "cte_rms_cm": 114.0,
+   "infer_ms": 0.01,
+   "dist": 6.8,
+   "wall_s": 0.2
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    17.28
+   ],
+   "best_lap": 17.28,
+   "laps_done": 1,
+   "contacts": 5,
+   "contact_s": 7.38,
+   "cte_rms_cm": 43.8,
+   "infer_ms": 0.01,
+   "dist": 40.7,
+   "wall_s": 0.2
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    17.28
+   ],
+   "best_lap": 17.28,
+   "laps_done": 1,
+   "contacts": 13,
+   "contact_s": 5.46,
+   "cte_rms_cm": 36.7,
+   "infer_ms": 2.26,
+   "dist": 42.3,
+   "wall_s": 1.3
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    17.04
+   ],
+   "best_lap": 17.04,
+   "laps_done": 1,
+   "contacts": 10,
+   "contact_s": 6.0,
+   "cte_rms_cm": 36.5,
+   "infer_ms": 50.3,
+   "dist": 42.4,
+   "wall_s": 23.7
+  }
+ },
+ "指令が 0.12 s 遅れて届く": {
+  "手本（Pure Pursuit）": {
+   "name": "手本（Pure Pursuit）",
+   "lap_times": [
+    18.72
+   ],
+   "best_lap": 18.72,
+   "laps_done": 1,
+   "contacts": 13,
+   "contact_s": 3.78,
+   "cte_rms_cm": 34.6,
+   "infer_ms": 0.04,
+   "dist": 38.8,
+   "wall_s": 0.2
+  },
+  "模倣（BC）": {
+   "name": "模倣（BC）",
+   "lap_times": [],
+   "best_lap": null,
+   "laps_done": 0,
+   "contacts": 5,
+   "contact_s": 9.12,
+   "cte_rms_cm": 73.4,
+   "infer_ms": 0.01,
+   "dist": 28.7,
+   "wall_s": 0.2
+  },
+  "模倣＋DAgger": {
+   "name": "模倣＋DAgger",
+   "lap_times": [],
+   "best_lap": null,
+   "laps_done": 0,
+   "contacts": 9,
+   "contact_s": 14.1,
+   "cte_rms_cm": 41.8,
+   "infer_ms": 0.01,
+   "dist": 19.8,
+   "wall_s": 0.3
+  },
+  "RL（PPO）": {
+   "name": "RL（PPO）",
+   "lap_times": [
+    17.94
+   ],
+   "best_lap": 17.94,
+   "laps_done": 1,
+   "contacts": 8,
+   "contact_s": 5.58,
+   "cte_rms_cm": 53.2,
+   "infer_ms": 0.02,
+   "dist": 37.8,
+   "wall_s": 0.3
+  },
+  "MPC": {
+   "name": "MPC",
+   "lap_times": [
+    12.84
+   ],
+   "best_lap": 12.84,
+   "laps_done": 1,
+   "contacts": 2,
+   "contact_s": 0.3,
+   "cte_rms_cm": 17.0,
+   "infer_ms": 2.63,
+   "dist": 59.8,
+   "wall_s": 1.4
+  },
+  "MPPI": {
+   "name": "MPPI",
+   "lap_times": [
+    13.56
+   ],
+   "best_lap": 13.56,
+   "laps_done": 1,
+   "contacts": 6,
+   "contact_s": 1.38,
+   "cte_rms_cm": 24.9,
+   "infer_ms": 52.05,
+   "dist": 56.7,
+   "wall_s": 25.0
+  }
+ }
+}

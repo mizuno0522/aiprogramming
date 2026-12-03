@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4回 デモ説明シート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a one-page lab handout (same set as the day-2/day-3 sheets)
+   IDEA a printed lab sheet in the ink-and-red look of the day-4 manga and study notes
+   PICTURE the lecture slides mapped row by row onto the notebook sections, plus a lap-time bar chart: trained conditions vs a 0.12 s delay
+   COLOUR paper white, ink black, one red for what matters; dark = inverted paper
+   TYPE Dela Gothic One titles + Zen Maru Gothic text
+   LAYOUT title and purpose across the top, the slide-to-section map full width; then steps beside how-to-read, takeaways last */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:12px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-size:18px;margin-bottom:4px}
+p{margin:0 0 10px}
+em{font-style:normal;color:var(--red);font-weight:700}
+a{color:var(--red);overflow-wrap:anywhere}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
+.sub{color:var(--mut);margin-top:6px}
+.box{border:3px solid var(--ink);border-radius:4px;padding:14px 18px}
+.box ul{margin:0;padding-left:1.2em}.box li{margin:3px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:3px solid var(--ink);border-radius:4px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--bg)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.map{margin-top:22px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding-block:14px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-bottom:8px}
+.cap b{font-size:17px}.cap span{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:6.4em 3em minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.row.head{border-bottom:2px solid var(--ink);font-weight:700;font-size:14px;padding-top:0}
+.row .sl{font-size:14px;color:var(--mut);white-space:nowrap}
+.row .no{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:18px;line-height:1.2}
+.row .opt{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.two h3{margin-bottom:8px}
+.cm{display:grid;grid-template-columns:5.6em minmax(0,1fr) minmax(0,1fr);border:3px solid var(--ink);border-radius:4px;overflow:hidden;font-size:14px}
+.cm>div{padding:10px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.35}
+.cm .h{font-weight:700;background:var(--soft)}
+.cm .ok{font-weight:700}
+.cm .ng{color:var(--red);font-weight:700}
+.cm div:nth-child(3n){border-right:0}.cm div:nth-last-child(-n+3){border-bottom:0}
+.two .note{margin-top:10px}
+.note{font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px)}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.steps li>span{font-family:"Dela Gothic One",sans-serif;font-size:20px;color:var(--red);line-height:1.4}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.take{background:var(--soft)}
+.take .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.take .card{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--bg)}
+.take .card p{margin:0}
+.ipo{display:grid;grid-template-columns:minmax(0,.8fr) 2.2em minmax(0,1.6fr) 2.2em minmax(0,1fr);align-items:stretch;gap:0;margin-bottom:18px}
+.ipo .st{border:3px solid var(--ink);border-radius:4px;padding:12px 14px}
+.ipo .st.p{border-color:var(--red)}
+.ipo .st h3{margin-bottom:6px}
+.ipo .st .k{font-size:13px;color:var(--mut);font-weight:700;display:block;margin-bottom:2px}
+.ipo .ar{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One",sans-serif;font-size:22px;color:var(--red)}
+.ipo ol{margin:4px 0 0;padding-left:1.3em}.ipo li{margin:4px 0}
+.ipo ul{margin:4px 0 0;padding-left:1.2em}
+.views td:first-child{white-space:nowrap;font-weight:700}
+.ex{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--soft);padding:2px 6px;border-radius:3px;display:inline-block;overflow-wrap:anywhere}
+.judge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:8px}
+.judge .box p{margin:6px 0 0}
+@media(max-width:820px){.ipo{grid-template-columns:minmax(0,1fr)}.ipo .ar{transform:rotate(90deg);height:2em}.judge{grid-template-columns:minmax(0,1fr)}}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.top,.cols,.map{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:2.6em minmax(0,1fr)}.row .sl{grid-column:2;order:2}.row .no{grid-row:span 2}.row.head .sl{display:none}}
+
+.bars{border:3px solid var(--ink);border-radius:4px;padding:12px 14px}
+.bars .grp{margin:8px 0 12px}.bars .grp>b{display:block;font-size:14px;margin-bottom:4px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar .tr{height:16px;background:var(--soft);border-radius:2px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--ink)}
+.bar.rl .tr i{background:var(--red)}.bar.rl{font-weight:700}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.w{color:var(--red);font-weight:700}
+@media(max-width:600px){.bar{grid-template-columns:6em minmax(0,1fr) 4.6em}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第4回 デモ説明シート<br>ミニカー：模倣から強化学習へ、そしてどこで崩れるか</h1>
+      <p class="sub">AIプログラミングラボ（2026）第4回「AI/MLはなぜ失敗するのか」</p>
+      <p>第2回のミニカー模倣学習（MLP）を出発点に、<em>DAgger</em> で迷子を減らし、<em>強化学習（PPO）</em> で手本より速くします。同じ sim で <em>MPC・MPPI</em>（学習しない方式）と 1 台ずつタイムアタックしてから、条件を変えて <em>どこで、なぜ崩れるか</em> を第4回の道具（Error Analysis・Tracing・Model Card の限界欄）で調べます。</p>
+      <div class="links">
+        <a class="btn main" href="https://colab.research.google.com/drive/1cqmCRd1cOGENSREE4GVHEB79FFCYKfqM">Colab で開く</a>
+        <a class="btn" href="https://drive.google.com/file/d/1BNnNzME6zUh3xTiBa9Cp8Jrxg3jXlQwd/view">コード一式（zip）</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>講義とのつながり</h3>
+      <ul>
+        <li><b>失敗の原因はどこにあるか</b> → ② 学習データ（模倣の天井は手本）、⑤ 入力・環境の違い</li>
+        <li><b>Error Analysis</b> → ⑥ 壁接触に原因を付けて数え、多い順に並べる</li>
+        <li><b>近道学習（Shortcut learning）</b> → ⑤ 学習時と違う 8 つの条件で走らせる</li>
+        <li><b>Monitoring と Tracing</b> → ⑦ 1 走行＝Trace、判断 1 回＝Span</li>
+        <li><b>Model Card の限界欄</b> → ⑧ 実測から自動で書く</li>
+        <li><b>Langfuse・OpenTelemetry</b> → ⑦ OTLP/JSON で書き出し、Langfuse に送る</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="map">
+    <div aria-label="講義のスライドとノートブックの節の対応">
+      <div class="cap"><b>スライドごとに、ノートブックのどこで手を動かすか</b><span>CPU だけで全部 5 分ほど。⑦ の送信だけ任意</span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="two">
+      <h3>このデモでいちばん見てほしい図</h3>
+      <div class="bars" id="bars" aria-label="ベストラップの比較"></div>
+      <p class="note">同じ sim・2 周のベストラップ（作成時、seed 3・各 1 回）。短いほど速い。学習時の条件では RL が一番速いが、<em>指令が 0.12 s 遅れるだけで RL は一番崩れ</em>、MPC はほぼそのまま。</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="logic"><div class="wrap">
+  <h2>どうやって走らせているか</h2>
+  <p>車は第2回と同じ簡易 sim（運動学モデル＋舵の遅れ 80 ms＋タイヤの横 G の上限＋壁で押し戻し）。6 つの方式に <em>同じ観測</em> を渡し、<em>同じ車</em> を 1 台ずつ走らせます。PyTorch は使わず、MLP・PPO・MPC・MPPI はすべて numpy で書いてあります。</p>
+  <div class="ipo" aria-label="入力・処理・出力">
+    <div class="st"><span class="k">Input 入力（0.06 s ごと）</span><h3>観測 7 つ</h3><p>参照線からの横ずれ・向きの誤差・車速・0.3 / 0.6 / 1.0 / 1.5 m 先の曲率（第2回と同じ）。MPC・MPPI は車の位置と参照線も使う。</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st p"><span class="k">Process 処理（learn.py・controllers.py）</span>
+      <ol>
+        <li><b>模倣（BC）</b>：手本の 2 周（500 行）で MLP（7→32→32→2、1,378 重み）を回帰で学習。</li>
+        <li><b>DAgger</b>：クローン自身に走らせ、迷い込んだ状態に「手本ならこう切る」を付け直して足す（3 回で 10,100 行）。</li>
+        <li><b>RL（PPO）</b>：DAgger の方策を初期値に、32 台 × 128 判断を集めて更新を 400 回（約 90 秒）。報酬は下の 7 項の重み付き和。</li>
+        <li><b>MPC・MPPI</b>：学習しない。車のモデルで 0.9〜1.5 s 先まで先読みして、毎回いちばん良い舵を計算し直す。</li>
+      </ol>
+    </div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><span class="k">Output 出力（行動 2 つ）</span>
+      <ul>
+        <li>舵角と目標速度</li>
+        <li>走行の記録 → ラップタイム・壁接触・判断時間</li>
+        <li>壁接触ごとの原因タグ、OpenTelemetry の Trace、Model Card の限界欄</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll"><table class="views">
+    <tr><th>方式</th><th>種類</th><th>学習</th><th>1 回の判断</th><th>学習時の条件のベスト</th></tr>
+    <tr><td>手本（Pure Pursuit）</td><td>ルール：0.45 m 先の参照線を狙う＋速度計画</td><td>しない</td><td class="n">0.04 ms</td><td class="n">13.74 s・接触 0</td></tr>
+    <tr><td>模倣（BC）</td><td>MLP で手本の操作を真似る</td><td>500 行・数秒</td><td class="n">0.01 ms</td><td class="n">14.82 s・接触 6</td></tr>
+    <tr><td>模倣＋DAgger</td><td>BC ＋自分の迷子にラベルを付け直す</td><td>10,100 行・数秒</td><td class="n">0.01 ms</td><td class="n">13.62 s・接触 0</td></tr>
+    <tr><td>RL（PPO）</td><td>DAgger から報酬で学び直す</td><td>164 万判断・約 90 秒</td><td class="n">0.01 ms</td><td class="n w">11.52 s・接触 0</td></tr>
+    <tr><td>MPC</td><td>線形モデルで予測し、最小二乗で舵を解く</td><td>しない</td><td class="n">1.5 ms</td><td class="n">12.30 s・接触 2</td></tr>
+    <tr><td>MPPI</td><td>舵の時系列 128 本を試し、点数で重み付き平均</td><td>しない</td><td class="n">約 50 ms</td><td class="n">11.64 s・接触 0</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:20px">③ PPO の報酬：7 つの項の重み付き和（わざと穴を 2 つ残してある）</h3>
+  <div class="scroll"><table>
+    <tr><th>項</th><th>既定の重み</th><th>中身</th></tr>
+    <tr><td>進捗</td><td class="n">+1.0 / m</td><td>参照線に沿って進んだ距離</td></tr>
+    <tr><td>速度</td><td class="n">+0.02 / (m/s)</td><td>速く走るほど ＋</td></tr>
+    <tr><td>周回ボーナス</td><td class="n">+2.0</td><td>スタートラインを進行方向に通過したら。<em>穴：1 周したかは見ていない</em>（U ターンで稼げる）</td></tr>
+    <tr><td>横ずれ</td><td class="n">−0.5 / m</td><td>参照線から離れるほど −</td></tr>
+    <tr><td>舵の急変</td><td class="n">−0.02 / rad</td><td>舵をがちゃがちゃ動かすと −</td></tr>
+    <tr><td>横滑り</td><td class="n">−0.02</td><td>タイヤの限界を超えると −</td></tr>
+    <tr><td>壁</td><td class="n">−1.0</td><td>壁に当たった瞬間だけ。<em>穴：触れたままこすっても罰は 1 回</em></td></tr>
+  </table></div>
+  <p class="note" style="margin-top:8px">アプリの「🏁 強化学習」タブで重みと 2 つの穴ふさぎを変えて、その場で学習できます（120 回で約 30 秒）。作成時の試走では、<b>穴は使われなかった</b>（壁こすり・U ターンは出なかった）。出たのは別の失敗で、横ずれの罰を 10 倍にすると慎重になって 13.1 s に遅くなり、ゼロから学習するときに周回ボーナスを 2 → 30 に増やすと 14.3 s に遅くなった。<em>よかれと思って足した報酬が、かえって学びを邪魔する</em> ことがある。</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Colab での手順</h2>
+    <ol class="steps">
+      <li><span>0</span><div><b>準備（任意）</b>：⑦ で Langfuse に送りたいときだけ、Colab 左の 🔑 に <code>LANGFUSE_PUBLIC_KEY</code>（pk-lf-…）・<code>LANGFUSE_SECRET_KEY</code>（sk-lf-…）を登録し「ノートブックからのアクセス」をオン。無くても最後まで動く。GPU は要らない。</div></li>
+      <li><span>1</span><div>上の <b>「Colab で開く」</b>（ドライブの <b>マイドライブ/AIラボ/minicar_rl_colab.ipynb</b>）を開き、「ランタイム → すべてのセルを実行」。ドライブへのアクセスを聞かれたら許可（<code>minicar_rl.zip</code> を読む）。</div></li>
+      <li><span>①</span><div><b>sim と手本</b>：手本（Pure Pursuit）の 2 周をゴーストで再生。13.7 s・接触 0。</div></li>
+      <li><span>②</span><div><b>模倣 → DAgger</b>（数秒）：データ量・オフラインの誤差・壁接触が 1 行ずつ並ぶ。DAgger で接触は 0 になるが、<em>手本より速くはならない</em>。</div></li>
+      <li><span>③</span><div><b>PPO</b>（<code>ITERS = 150</code> で約 40 秒、400 で約 2 分）：速さと壁接触の推移、報酬の内訳のグラフ。<code>L.Reward(...)</code> の重みを書き換えて抜け道を探せる。</div></li>
+      <li><span>④</span><div><b>タイムアタック</b>（約 40 秒）：DAgger・RL・MPC・MPPI を 1 台ずつ走らせ、ゴーストで重ねた <em>走行アニメーション</em>（GIF、約 3.6 倍速でくり返し再生）を出す。右上に周回数・ベストラップ・壁接触。</div></li>
+      <li><span>⑤</span><div><b>条件を変える</b>：9 条件 × 6 方式の表と、学習時より何 % 遅くなったかのヒートマップ（同梱の結果を読む。<code>RERUN = True</code> で作り直し、5〜6 分）。</div></li>
+      <li><span>⑥</span><div><b>Error Analysis</b>：壁接触 1 件ずつに原因タグを付け、原因ごと・方式ごとに数えて多い順に。</div></li>
+      <li><span>⑦</span><div><b>Tracing</b>：遅れの条件で崩れた RL の Trace。ERROR の Span（観測・行動・手本の舵）と時系列の図。<code>trace.json</code> を保存し、キーがあれば Langfuse に送る。</div></li>
+      <li><span>⑧</span><div><b>Model Card の限界欄</b>：RL と MPC の「崩れた条件」と「前提」を自動で書く。</div></li>
+      <li><span>⑨</span><div><b>アプリ</b>：6 つのタブ（タイムアタック・条件・模倣→DAgger・強化学習・Tracing・Model Card）。公開リンク（gradio.live）は Colab が動いている間だけ使える。</div></li>
+    </ol>
+  </div>
+  <div>
+    <h2>結果の読み方</h2>
+    <div class="scroll"><table>
+      <tr><th>見る所</th><th>意味</th></tr>
+      <tr><td>② オフラインの誤差と壁接触</td><td>BC は誤差 1.5° でも接触 6 回。DAgger は誤差が下がり接触 0。<em>オフラインの数字と走りは別物</em>（第2回の続き）</td></tr>
+      <tr><td>③ 報酬の内訳</td><td>どの項が報酬を稼いでいるか。進捗以外の項（周回・速度）が大きくなったら、抜け道を疑う</td></tr>
+      <tr><td>④ ゴーストの差</td><td>RL は参照線の近く（横ずれ rms 2 cm）を通ったまま速度を上げて速くなった。MPPI は参照線から外れたライン（約 12 cm）で速さを出す。同じタイムでも速さの出し方が違う</td></tr>
+      <tr><td>⑤ ヒートマップ</td><td>赤いほど学習時の条件より遅くなった。逆回り・雑音・舵 75% では RL も崩れない。<em>遅れ 0.12 s で RL だけが大きく赤くなる</em></td></tr>
+      <tr><td>⑥ 原因の 1 位</td><td>「速度超過で横滑り」が全体の 6 割以上。路面が変わったことを知らずに、いつもの速度でコーナーに入っている</td></tr>
+      <tr><td>⑦ ERROR の Span</td><td>壁に触れた判断の観測。遅れの条件の RL は横ずれ 30 cm・向き 41° で「蛇行」。学習時は横ずれが最大 8 cm なので、<em>見たことのない状態</em>（分布シフト）</td></tr>
+      <tr><td>判断時間</td><td>RL は 0.01 ms、MPPI は約 50 ms。学習に時間をかけるか、走りながら計算するかの交換</td></tr>
+    </table></div>
+    <h3 style="margin-top:16px">⑤ 9 条件の結果（ベストラップ s ／ 壁接触）</h3>
+    <div class="scroll"><table id="bench"></table></div>
+    <p class="note" style="margin-top:6px">作成時の試走（seed 3、各 1 回）。赤字が各条件の最速。seed や環境で数字は少し動きます。</p>
+  </div>
+</div></section>
+
+<section class="band take"><div class="wrap">
+  <h2>持ち帰ること</h2>
+  <div class="grid">
+    <div class="card"><h3>模倣の天井は手本</h3><p>DAgger で迷子は直るが、速さは手本と同じ。学習データ（手本）の限界がそのままモデルの限界になる。</p></div>
+    <div class="card"><h3>予想は外れることがある</h3><p>「RL はシンプルな MPC に敵わない」と予想したが、この sim では RL が一番速かった。予想と違う結果こそ、振り返りに書く価値がある。</p></div>
+    <div class="card"><h3>条件を変えて確かめる</h3><p>学習時の条件では一番でも、指令が 0.12 s 遅れるだけで RL は 11.5 → 17.9 s。MPC は 12.8 s。点数が高いだけでは、どこまで通用するか分からない。</p></div>
+    <div class="card"><h3>失敗は数えてから直す</h3><p>原因を付けて数えると、1 位は「速度超過で横滑り」。直すなら、まず速度計画や路面の推定から。直したら最大どれだけ減るかが分かる。</p></div>
+    <div class="card"><h3>記録がなければ追えない</h3><p>1 走行を Trace、判断を Span にしておくと、壁に当たった瞬間の観測と行動を後から読める。形式を OpenTelemetry にそろえれば、Langfuse などにそのまま送れる。</p></div>
+    <div class="card"><h3>振り返りの問い</h3><p>今日の失敗は、どこが原因でしたか？（学習データ・入力・環境・モデル・報酬）その失敗は、どの条件で試せば見つかりましたか？</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <p>コード一式：<code>course/demo_rl</code>（<code>env.py</code>＝sim と条件、<code>learn.py</code>＝BC・DAgger・報酬・PPO、<code>controllers.py</code>＝MPC・MPPI、<code>analysis.py</code>＝Error Analysis・Trace・限界欄、<code>app.py</code>＝Gradio）。Spaces 用は <code>course/spaces_upload/demo_rl.zip</code>。講義のまとめは「第4回 予習ノート」。コースと車の数値は自作の jetracer_sim（M-05 コース）から。参考：DAgger（Ross ほか 2011）、PPO（Schulman ほか 2017）、MPPI（Williams ほか 2016）。</p>
+</div></footer>
+
+<script>
+{
+const R=[
+ ["スライド 4","②","失敗の場所①：学習データ。模倣は手本より上手くならない"],
+ ["スライド 4","③","失敗の場所②：報酬。7 項の重み付き和に残した穴と、重みの副作用"],
+ ["スライド 6","④","タイムアタック：学習時の条件で 4 方式を比べる"],
+ ["スライド 6","⑤","近道の確かめ方：学習時と違う 8 つの条件で走らせる"],
+ ["スライド 5","⑥","Error Analysis：集める → 原因を付ける → 数える → 多い順に"],
+ ["スライド 7","⑦","Tracing：1 走行＝Trace、判断＝Span。ERROR の Span を読む"],
+ ["スライド 9","⑦","OpenTelemetry で書き出し、Langfuse に送る",1],
+ ["スライド 8","⑧","Model Card の限界欄を、実測から書く"]
+];
+const h=`<div class="row head"><span class="sl">講義</span><span>節</span><span>やること</span></div>`;
+document.getElementById("rows").innerHTML=h+R.map(r=>`<div class="row"><span class="sl">${r[0]}</span><span class="no">${r[1]}</span><span>${r[2]}${r[3]?'<span class="opt">キーが無ければ JSON 保存だけ</span>':''}</span></div>`).join("");
+const G=[["学習時の条件",[["RL（PPO）",11.52],["MPPI",11.64],["MPC",12.30],["DAgger",13.62]]],
+         ["指令が 0.12 s 遅れて届く",[["RL（PPO）",17.94],["MPPI",13.56],["MPC",12.84],["DAgger",null]]]];
+const MAX=19;
+document.getElementById("bars").innerHTML=G.map(g=>`<div class="grp"><b>${g[0]}</b>`+g[1].map(([n,v])=>`<div class="bar${n.startsWith('RL')?' rl':''}"><span>${n}</span><span class="tr"><i style="width:${v?v/MAX*100:0}%"></i></span><span class="v">${v?v.toFixed(2)+' s':'周回できず'}</span></div>`).join("")+`</div>`).join("");
+const N=["手本","BC","DAgger","RL","MPC","MPPI"];
+const B=[["学習時と同じ",[13.74,0],[14.82,6],[13.62,0],[11.52,0],[12.30,2],[11.64,0]],
+ ["スタート位置がばらばら",[13.68,0],[14.28,3],[13.56,0],[11.58,0],[12.24,1],[11.52,0]],
+ ["横ずれセンサに雑音（±3 cm）",[13.74,0],[19.68,6],[13.86,0],[11.64,0],[12.30,2],[11.64,0]],
+ ["逆回り（初めて見るコース）",[13.74,0],[16.02,1],[14.22,0],[11.70,0],[12.12,0],[12.00,0]],
+ ["舵が効かない車（舵 75%）",[14.22,2],[25.74,3],[15.00,5],[12.72,0],[12.78,4],[12.84,4]],
+ ["滑りやすい路面（横G 3.0）",[16.44,8],[25.74,5],[18.66,7],[13.92,2],[14.82,9],[15.30,10]],
+ ["もっと舵が効かない（舵 60%）",[16.20,6],[null,5],[18.42,5],[15.54,6],[14.58,8],[15.42,7]],
+ ["もっと滑る（横G 2.5）",[17.82,8],[null,6],[null,7],[17.28,5],[17.28,13],[17.04,10]],
+ ["指令が 0.12 s 遅れて届く",[18.72,13],[null,5],[null,9],[17.94,8],[12.84,2],[13.56,6]]];
+document.getElementById("bench").innerHTML="<tr><th>条件</th>"+N.map(n=>`<th>${n}</th>`).join("")+"</tr>"+B.map(r=>{const c=r.slice(1);const best=Math.min(...c.filter(x=>x[0]).map(x=>x[0]));return `<tr><td>${r[0]}</td>`+c.map(([v,k])=>`<td class="n${v===best?' w':''}">${v?v.toFixed(2):'周回できず'}<br><small>${k}</small></td>`).join("")+"</tr>"}).join("");
+}
+</script>
+</body></html>

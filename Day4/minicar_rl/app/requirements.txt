@@ -1,0 +1,6 @@
+gradio>=6.0
+plotly>=5.20
+numpy
+pandas
+matplotlib
+pillow

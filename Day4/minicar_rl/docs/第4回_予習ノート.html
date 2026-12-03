@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4回 予習ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a study note before class
+   IDEA a printed study sheet that matches the day-4 manga: ink on paper, one red for keywords
+   PICTURE a trace waterfall: one AI-coach suggestion recorded span by span, the LLM call marked red
+   COLOUR paper white, ink black, one red; dark = inverted paper
+   TYPE Dela Gothic One for titles + Zen Maru Gothic for text
+   LAYOUT title + goals across the top, the trace sheet full width beneath with what it reveals; sections in two columns below, stacking under 720px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a69e);--red:light-dark(#d7261e,#ff5a4e);--rule:light-dark(#141414,#f1efe9);--soft:light-dark(#f4f2ec,#1d1c1a);--line:light-dark(#d8d5cc,#3a3833);--dot:light-dark(#d8d5cc,#3d3b37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;padding-bottom:6px;border-bottom:3px solid var(--rule)}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px}
+.date{color:var(--mut);margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.goals{border:3px solid var(--rule);padding:14px 18px;border-radius:4px}
+.goals ol{margin:0;padding-left:1.3em}
+.goals li{margin:2px 0}
+em{font-style:normal;color:var(--red);font-weight:700}
+.sheet{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:22px;padding-block:16px;border-top:3px solid var(--rule);border-bottom:3px solid var(--rule);align-items:center}
+.cap{color:var(--mut);font-size:14px;margin-bottom:6px}
+.fig{position:relative;height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:8px 0 14px}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bars{display:grid;gap:10px}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.bar .t b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px}
+.bar .tr{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:2px;margin:3px 0}
+.bar .tr div{height:100%;background:var(--ink)}
+.bar.r .tr div{background:var(--red)}
+.bar small{color:var(--mut);font-size:13px;display:block;line-height:1.45}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--rule);font-weight:700}
+td.num{text-align:right;white-space:nowrap}
+.cm td,.cm th{text-align:center}
+.cm td b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;display:block}
+.cm td.hit{color:var(--red)}
+pre{background:var(--soft);padding:12px 14px;border-radius:4px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0 0 10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.flow div{border:2px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:14px;line-height:1.45;position:relative}
+.flow div b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:16px}
+.flow div.hl{border-color:var(--red);color:var(--red)}
+.flow div.hl span{color:var(--ink)}
+.big{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:clamp(30px,4vw,40px);line-height:1;margin-right:8px}
+.callout{display:flex;align-items:center;gap:6px;margin:4px 0 12px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.paper{border:2px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--bg)}
+.paper .meta{color:var(--mut);font-size:14px;margin-bottom:8px}
+.paper dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.paper dt{font-weight:700}
+.paper dd{margin:0}
+.paper a,.lk{color:var(--red);overflow-wrap:anywhere}
+.yr{font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:15px;margin-right:6px}
+.demo{background:var(--soft)}
+.demo td,.demo th{border-color:var(--line)}
+ul.tight{margin:0;padding-left:1.2em}ul.tight li{margin:4px 0}
+.n{white-space:nowrap}
+.copy{font:700 15px "Zen Maru Gothic",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;margin-bottom:8px}
+.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav.toc{display:flex;gap:6px 18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-top:14px}
+nav.toc a{color:var(--ink);flex:none}
+html{scroll-padding-top:20px}
+@media(max-width:720px){.top,.cols,.sheet{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+.wf{display:grid;gap:12px}
+.sp{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:2px 12px;align-items:center}
+.sp .sn{font-weight:700;font-size:15px;line-height:1.35}
+.sp:not(.root) .sn{padding-left:1em}
+.sp .st{position:relative;height:22px;background:var(--soft);border:1px solid var(--line);border-radius:2px}
+.sp .st span{position:absolute;top:3px;bottom:3px;min-width:4px;background:var(--ink);border-radius:1px}
+.sp.hot .st span{background:var(--red)}
+.sp.hot .sn{color:var(--red)}
+.sp small{grid-column:2;color:var(--mut);font-size:13px;line-height:1.4}
+@media(max-width:600px){.sp{grid-template-columns:minmax(0,1fr)}.sp small{grid-column:1}.sp:not(.root) .sn{padding-left:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>第4回 予習ノート<br>AI/MLはなぜ失敗するのか</h1>
+      <p class="date">12/4（金）8:50–12:00　AIプログラミングラボ（2026）</p>
+      <p>今日の問いは「<em>その出力は、なぜそうなったのか？</em>」。前回は指標とリーダーボードの「平均の点数」を見た。今日はその裏で、<em>どのケースが、なぜ</em>失敗しているのか、そしてそれをどう観測するのかを見る。実装中のエラーや意図しない出力も、重要な発見として扱う。</p>
+    </div>
+    <div class="goals">
+      <h3>今日のゴール（これだけできればOK）</h3>
+      <ol>
+        <li>失敗の原因になりうる場所を、<em>機械学習の4か所＋生成AIの4か所</em>で言える</li>
+        <li><em>Error Analysis</em> の4手順（集める → 原因を付ける → 数える → 多い順に）を知る</li>
+        <li>点数が高くても<em>近道（Shortcut learning）</em>で解いていることがあり、条件を変えて確かめると知る</li>
+        <li><em>Monitoring と Tracing</em> の違い、Trace と Span、Observability を言える</li>
+        <li>自分のモデルの Model Card で<em>限界の欄</em>を開く</li>
+        <li>振り返りメモを書いて共有する（<em>これで10点</em>）</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div>
+      <p class="cap">Tracing のイメージ：ミニカー AI コーチの「1回の提案」を Trace として記録したら（説明用の例。時間の長さは仮）</p>
+      <div class="wf" id="wf"></div>
+    </div>
+    <div>
+      <h3>この記録があると分かること</h3>
+      <ul class="tight">
+        <li>コーチに<em>実際に渡したプロンプト</em>と、返ってきた提案（JSON）</li>
+        <li>どの手順に時間がかかったか（LLM 待ちか、sim か）</li>
+        <li>2回目以降に注視距離を縮め続けた「直しすぎ」が、<em>どの入力から</em>始まったか</li>
+      </ul>
+      <p class="cap" style="margin-top:8px">デモの README の「今後探索したい技術」に書いた「Langfuse / Opik で LLM の入出力と sim のスコアを並べて記録する」が、今日の内容そのもの。</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#where">原因の場所</a><a href="#ea">Error Analysis</a><a href="#py">Python</a><a href="#shortcut">近道学習</a><a href="#obs">Monitoring・Tracing</a><a href="#card">Model Card</a><a href="#oss">OSS</a><a href="#beyond">その先</a><a href="#words">キーワード</a><a href="#mydemo">自分のデモ</a><a href="#papers-sec">論文ノート</a><a href="#memo">振り返り</a>
+  </nav>
+</div></header>
+
+<section class="band" id="where"><div class="wrap cols">
+  <div>
+    <h2>失敗の原因は、どこにあるか</h2>
+    <table>
+      <thead><tr><th>場所</th><th>よくある失敗</th></tr></thead>
+      <tbody>
+      <tr><td colspan="2" style="background:var(--soft)"><b>機械学習</b></td></tr>
+      <tr><td>学習データ</td><td>偏り・ラベルの誤り</td></tr>
+      <tr><td>入力データ</td><td>学習時と条件が違う（照明・マイク・方言）</td></tr>
+      <tr><td>前処理</td><td>画像サイズ・サンプリングレートの不一致</td></tr>
+      <tr><td>モデル</td><td>そもそも得意でないタスク</td></tr>
+      <tr><td colspan="2" style="background:var(--soft)"><b>生成AIを利用したシステムでは、さらに</b></td></tr>
+      <tr><td>Prompt</td><td>指示があいまい・矛盾している</td></tr>
+      <tr><td>Retrieval</td><td>関係のない文書を取ってくる</td></tr>
+      <tr><td><em>Context</em></td><td>長い入力の途中にある情報を見落とす</td></tr>
+      <tr><td>Tool</td><td>呼び出しの失敗・誤った引数</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">原因は<em>モデルの外にもある</em>。たとえば Whisper は 16kHz の音で学習しているので、別のサンプリングレートのまま渡すと、モデルが悪くなくても失敗する（前処理のずれ）。</p>
+  </div>
+  <div>
+    <h2>Context の例：Lost in the Middle</h2>
+    <div class="fig" id="uc" role="img" aria-label="正答しやすさは関係する情報が最初と最後にあるとき高く、真ん中にあるとき低いU字の形" style="height:220px"></div>
+    <p class="cap">形のイメージ（論文の数値ではない）</p>
+    <p>関係する情報が長い入力の<em>最初か最後</em>にあると正答しやすく、<em>真ん中</em>にあると精度が落ちる（Liu ほか, 2023）。RAG で検索した文書をたくさん並べるときは、並べる順番も失敗の原因になる。</p>
+  </div>
+</div></section>
+
+<section class="band" id="ea"><div class="wrap">
+  <h2>失敗を集めて、分ける（Error Analysis）</h2>
+  <div class="flow">
+    <div><b>① 集める</b>失敗例を集める</div>
+    <div><b>② 原因を付ける</b>一件ずつ見てタグを付ける</div>
+    <div><b>③ 数える</b>原因ごとに数える</div>
+    <div class="hl"><b>④ 多い順に</b><span>多い原因から手を付ける</span></div>
+  </div>
+  <p>例：音声認識デモで、書き起こしを誤った例を分類する（講義スライド5）</p>
+  <table class="stack">
+    <thead><tr><th>原因のタグ</th><th>どんな失敗か</th><th>打ち手の候補</th></tr></thead>
+    <tbody>
+    <tr><td><b>雑音</b></td><td>工場や車内の音で聞き取れない</td><td>録音環境・マイクを変える</td></tr>
+    <tr><td><b>専門用語・固有名詞</b></td><td>部品名や社名が別の言葉になる</td><td>用語を後処理で補正・追加学習</td></tr>
+    <tr><td><b>方言・話し方</b></td><td>早口・言いよどみ・地域の言葉</td><td>より大きいモデルを試す</td></tr>
+    <tr><td><b><em>ハルシネーション</em></b></td><td>話していない文が出力に現れる</td><td>無音区間を除いてから入力する</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">最後の行は whisper-large-v3 の Model Card にも限界として明記されている。数えるのは「<em>直したら最大どれだけ減るか</em>」を知るため。雑音が失敗の1割なら、雑音を完全に消しても誤りは最大1割しか減らない（Andrew Ng『Machine Learning Yearning』の考え方）。</p>
+</div></section>
+
+<section class="band" id="py"><div class="wrap cols">
+  <div>
+    <h2>Python で数える</h2>
+    <button class="copy" data-copy="code1">コードをコピー</button>
+<pre id="code1"><code># 失敗例に、見ながら手でタグを付けたもの（説明用の例）
+from collections import Counter
+fails = [
+    {"id": 1, "tags": ["雑音"]},
+    {"id": 2, "tags": ["専門用語"]},
+    {"id": 3, "tags": ["雑音", "方言"]},   # 原因は複数あってよい
+    {"id": 4, "tags": ["ハルシネーション"]},
+    {"id": 5, "tags": ["専門用語"]},
+]
+c = Counter(t for f in fails for t in f["tags"])
+for tag, n in c.most_common():          # 多い順
+    print(f"{tag:10s} {n}件  {n/len(fails):.0%}")</code></pre>
+    <p>表計算ソフトで「1行＝1件、列＝原因のタグ」にしても同じ。最初は 20〜100 件ほど目で見るのがコツ。</p>
+  </div>
+  <div>
+    <h2>OpenTelemetry で Span を残す</h2>
+    <button class="copy" data-copy="code2">コードをコピー</button>
+<pre id="code2"><code># pip install opentelemetry-sdk
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import (
+    SimpleSpanProcessor, ConsoleSpanExporter)
+
+provider = TracerProvider()
+provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer("my-demo")
+
+with tracer.start_as_current_span("answer") as root:      # Trace
+    root.set_attribute("question", "16kHzって何？")
+    with tracer.start_as_current_span("retrieve") as s:   # Span
+        s.set_attribute("doc_ids", ["d3", "d7"])
+    with tracer.start_as_current_span("llm_call") as s:   # Span
+        s.set_attribute("prompt_tokens", 812)</code></pre>
+    <p>ここでは画面に出すだけ。出し先（Exporter）を OTLP に替えると、同じコードのまま観測ツールに送れる。これが「共通の形式」の意味。</p>
+  </div>
+</div></section>
+
+<section class="band" id="shortcut"><div class="wrap cols">
+  <div>
+    <h2>点数が高くても、近道で解いていることがある</h2>
+    <p><b>例：野生動物の自動撮影カメラ</b>（Beery ほか, 2018）。学習した場所のカメラではよく当たるのに、<em>新しい場所のカメラでは分類の精度が大きく落ちる</em>。動物そのものではなく、背景や撮影条件に頼って判断していた可能性がある。</p>
+    <p><b>Shortcut learning（近道学習）</b>（Geirhos ほか, 2020）：標準的なテストでは高い点数をとるが、条件が変わると通用しない判断のしかた。<em>評価データが学習データと似ていると、近道でも点数は高く出る</em>。</p>
+  </div>
+  <div>
+    <h2>確かめ方</h2>
+    <p>条件を変えた入力で試す。</p>
+    <div class="flow" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><b>別の背景</b>写っているものは同じ</div>
+      <div><b>別の照明</b>昼・夜・逆光</div>
+      <div><b>別のマイク</b>スマホ・PC・会議室</div>
+      <div><b>別の話者</b>早口・方言・声の高さ</div>
+    </div>
+    <p>第3回で見た「評価データの混入」と同じく、<em>点数が実力を表さない</em>パターンの一つ。</p>
+  </div>
+</div></section>
+
+<section class="band" id="obs"><div class="wrap cols">
+  <div>
+    <h2>見続ける（Monitoring）</h2>
+    <p><b>機械学習</b>：運用中の入力と出力の<em>傾向</em>を見続ける。</p>
+    <ul class="tight">
+      <li>入力の分布が学習時から変わっていないか</li>
+      <li>予測の分布が偏ってきていないか</li>
+      <li>正解が分かったとき、精度が落ちていないか</li>
+    </ul>
+    <p class="cap" style="margin-top:8px">→ 第7回 MLOps で詳しく（Evidently など）</p>
+  </div>
+  <div>
+    <h2>たどる（Tracing）</h2>
+    <p><b>生成AI</b>：<em>1回の応答の内部</em>を記録する。</p>
+    <table class="stack">
+      <thead><tr><th>記録の単位</th><th>残るもの</th></tr></thead>
+      <tbody>
+      <tr><td><b>Trace</b></td><td>ユーザーの質問 → 回答（1回の応答全体）</td></tr>
+      <tr><td>Span：検索</td><td>どの文書を取ってきたか・かかった時間</td></tr>
+      <tr><td>Span：LLM 呼び出し</td><td>実際に渡したプロンプト・トークン数</td></tr>
+      <tr><td>Span：ツール呼び出し</td><td>引数と戻り値</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">それぞれの手順（Span）が残るので、どこで崩れたかを後から追える。<br><b>Observability</b>：外に出てくる記録から、<em>内部で何が起きたかを推し量れる状態</em>にしておくこと。</p>
+  </div>
+</div></section>
+
+<section class="band" id="card"><div class="wrap">
+  <h2>失敗のしかたは、Model Card に書かれていることがある</h2>
+  <p>whisper-large-v3 の Model Card（Performance and Limitations）に書かれている限界：</p>
+  <table class="stack">
+    <thead><tr><th>限界</th><th>中身</th><th>Error Analysis のタグなら</th></tr></thead>
+    <tbody>
+    <tr><td><b>ハルシネーション</b></td><td>実際には話されていない文を、予測に含むことがある</td><td>ハルシネーション（無音・雑音区間で起きやすい）</td></tr>
+    <tr><td><b>繰り返し</b></td><td>同じ文を繰り返し出力しやすい（ビームサーチである程度緩和）</td><td>繰り返し</td></tr>
+    <tr><td><b>言語による差</b></td><td>データの少ない言語では精度が低い</td><td>言語</td></tr>
+    <tr><td><b>話者による差</b></td><td>アクセント・方言、話者の性別・人種・年齢で誤り率が異なる</td><td>方言・話し方</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">→ <em>動かす前に、限界の欄を読む</em>。授業ではこの後、自分の使っているモデルのカードを開く。<a class="lk" href="https://huggingface.co/openai/whisper-large-v3">huggingface.co/openai/whisper-large-v3</a>（第1回の Whisper small なら <a class="lk" href="https://huggingface.co/openai/whisper-small">openai/whisper-small</a>）</p>
+</div></section>
+
+<section class="band" id="oss"><div class="wrap">
+  <h2>AIシステムの内部を観測するOSS</h2>
+  <table class="stack">
+    <thead><tr><th>困りごと</th><th>OSS</th><th>やること</th><th>どこの・ライセンス</th></tr></thead>
+    <tbody>
+    <tr><td>①「なぜこの回答になった？」検索・生成・ツールの各手順に何が渡ったかが見えない</td><td><b>Langfuse</b></td><td>Tracing・プロンプト管理・評価をまとめて扱う</td><td>MIT（一部除く）。Y Combinator W23 出身、2026年1月から ClickHouse の一部</td></tr>
+    <tr><td>②「記録した後、どう評価する？」大量の記録を一件ずつ判定するのは大変</td><td><b>Opik</b></td><td>Tracing に加え、LLM-as-a-Judge でハルシネーションなどを判定</td><td>Comet が開発（Apache-2.0）</td></tr>
+    <tr><td>③「ツールごとに記録の形式が違う」替えるたびに記録のコードを書き直す</td><td><b>OpenTelemetry</b></td><td>Trace・Metrics・Logs を共通の形式で出す、ベンダー中立の標準</td><td>CNCF のプロジェクト。OpenTracing と OpenCensus が統合して誕生</td></tr>
+    </tbody>
+  </table>
+  <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">
+    <div><b>自分のアプリ</b>各手順で記録する</div>
+    <div class="hl"><b>共通の形式で記録</b><span>OpenTelemetry</span></div>
+    <div><b>観測ツールの画面</b>Trace を見る（Langfuse・Opik など）</div>
+  </div>
+  <p>Opik の判定に使う LLM-as-a-Judge は第3回の内容。位置・長さ・自分びいきの偏りがそのまま当てはまる。</p>
+</div></section>
+
+<section class="band" id="beyond"><div class="wrap cols">
+  <div>
+    <h2>その先：失敗を研究する世界</h2>
+    <p><b>ハルシネーション</b>：もっともらしいが、事実でない。LLM が事実と異なる内容を生成する現象は、原因・検出・対策をめぐる大きな研究領域になっている（Huang ほか, 2023 のサーベイなど）。</p>
+    <p><b>分布シフト</b>：学習時と違うデータが来たら？ 現実の変化を集めた 10 のデータセットで、学習時と異なるデータでは性能が大きく落ちることを示した（WILDS, Koh ほか, 2020）。</p>
+    <p><b>次回へ</b>：原因の仮説を、どう確かめる？ 一つ変えて、前と比べる。その記録をどう残すか → 第5回「試して、比べる」（MLflow・Promptfoo）。</p>
+    <p class="cap">理解する必要はない。自分のデモの失敗に名前があると知っておくだけで十分。</p>
+  </div>
+  <div id="words">
+    <h2>押さえておくキーワード</h2>
+    <div class="scroll"><table>
+      <tr><th>言葉</th><th>ひとことで</th></tr>
+      <tr><td>Error Analysis</td><td>失敗例を集めて原因ごとに分け、多い原因から直す手順</td></tr>
+      <tr><td>前処理</td><td>モデルに渡す前の加工（サイズ・サンプリングレート・正規化など）</td></tr>
+      <tr><td>Retrieval</td><td>質問に関係する文書を検索して取ってくること（RAG の前半）</td></tr>
+      <tr><td>Context</td><td>LLM に一度に渡す入力全体（指示・文書・会話履歴）</td></tr>
+      <tr><td>Lost in the Middle</td><td>長い入力の真ん中にある情報を LLM が使いにくい現象</td></tr>
+      <tr><td>Shortcut learning</td><td>テストでは通用するが、条件が変わると通用しない近道の判断</td></tr>
+      <tr><td>分布シフト</td><td>運用中のデータが学習時のデータと違ってくること</td></tr>
+      <tr><td>ハルシネーション</td><td>もっともらしいが事実でない（音声なら話していない）内容の出力</td></tr>
+      <tr><td>Monitoring</td><td>運用中の入力・出力の傾向を見続けること</td></tr>
+      <tr><td>Tracing</td><td>1回の処理の内部の手順を記録すること</td></tr>
+      <tr><td>Trace／Span</td><td>1回の処理全体／その中の一つの手順の記録</td></tr>
+      <tr><td>Observability</td><td>外に出る記録から内部で何が起きたかを推し量れる状態</td></tr>
+      <tr><td>OTLP</td><td>OpenTelemetry の記録を送るための共通の通信形式</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band demo" id="mydemo"><div class="wrap">
+  <h2>自分のデモに当てはめる</h2>
+  <p>今日の問い「<em>今日の失敗は、どこが原因でしたか？</em>」の下準備。これまでのデモの README「5. 失敗・予想外の結果」を、今日の言葉で分け直す。</p>
+  <table class="stack">
+    <thead><tr><th>デモ</th><th>起きた失敗</th><th>原因の場所</th><th>今日の名前</th><th>次に試すこと</th></tr></thead>
+    <tbody>
+    <tr><td><b>音声認識（Whisper small・第1回）</b></td><td>まだ失敗を集めていない</td><td>入力データ・モデル</td><td>ハルシネーション・話者による差（Model Card の限界）</td><td>無音を長めに含む録音、雑音のある場所の録音で試し、誤りにタグを付ける</td></tr>
+    <tr><td><b>どの LLM が書いた？</b></td><td>記号（— や “ ”）を書き換えるだけで、142 件中 23% の予測が変わった。平均の点数では見えず、テストで初めて分かった</td><td>モデル（手がかりの選び方）</td><td>近道学習に近い（記号に強く頼る）</td><td>記号をそろえてから学習し、精度と書き換えへの強さを比べる</td></tr>
+    <tr><td></td><td>外部の文章を学習に足すと精度が下がった。改行・Markdown 入りや 40 語未満の文章でも大きく落ちる</td><td>学習データ・入力データ</td><td>書式の違いを覚えた／学習時と条件が違う入力</td><td>条件（長さ・書式）ごとに分けて正解率を出す</td></tr>
+    <tr><td><b>ミニカー模倣学習ラボ</b></td><td>拡張なしの NN は誤差 1.15° と小さいのに1周もできない。手本が通らない場所に少しずれると戻り方を知らない</td><td>学習データ</td><td>分布シフト（学習時に見ていない状態に入る）</td><td>横ずらし拡張と DAgger の比較。条件を変えた sim で試す</td></tr>
+    <tr><td><b>ミニカー AI コーチ</b></td><td>2回目以降に注視距離を縮め続け、12.10 → 12.30 s に悪化（直しすぎ）</td><td>Prompt・ループの設計</td><td>記録がなければ追えない → Tracing</td><td>Langfuse / Opik で、毎回のプロンプト・提案・sim のスコアを並べて残す</td></tr>
+    <tr><td></td><td>接触 0 なのに「膨らむ」と指摘し続けた。sim の「改善」が実機で効くとは限らない（実効舵角 14〜22° と 27°）</td><td>前処理（判定ルール）・入力データ</td><td>評価ルールのずれ／sim と実機の分布シフト</td><td>実機の bag で同じ採点をして、sim との差を数える</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:12px">どれも「<em>平均の点数では見えない</em>」「<em>モデルの外にも原因がある</em>」「<em>記録がなければ追えない</em>」のどれかに当てはまる。振り返りにはそのまま書ける。</p>
+</div></section>
+
+<section class="band" id="papers-sec"><div class="wrap">
+  <h2>論文ノート（講義の情報源）</h2>
+  <div class="papers" id="papers"></div>
+</div></section>
+
+<section class="band" id="memo"><div class="wrap">
+  <h2>振り返りメモの型（コピペ用）</h2>
+  <button class="copy" data-copy="code3">メモの型をコピー</button>
+<pre id="code3"><code>■ 実装中に起きた失敗（エラー・意図しない出力）：
+■ 予想外の結果（うまくいった・いかなかったこと）：
+■ 原因について考えたこと（データ・入力・前処理・モデル・Prompt）：
+■ 次に試したいこと（別のモデル・別の入力・別の観測）：
+■ 今日の問い「今日の失敗は、どこが原因でしたか？」：</code></pre>
+  <p class="cap">正解・不正解はない。資料を閉じて、自分の記憶と言葉で書いて共有する。今日の話で気になったものがあれば、自分の探索にも持ち込んでみる。</p>
+</div></section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* hero: trace waterfall (illustrative) */
+const SP=[
+ ["Trace：コーチの1回の提案",0,100,"入力のログ → 提案 → 採点まで",1],
+ ["bag 読み込み・コーナー切り出し",0,8,"C1〜C5 と、各コーナーの横ずれ・接触",0],
+ ["LLM 呼び出し",8,47,"渡したプロンプト・トークン数・返ってきた JSON",2],
+ ["sim で3周走らせる",55,40,"提案パラメータ・ラップ・壁接触",0],
+ ["採点・前回と比べる",95,5,"「接触が少ない → 速い」の順で判定",0]];
+document.getElementById("wf").innerHTML=SP.map(([n,s,w,d,k])=>`<div class="sp${k===1?" root":""}${k===2?" hot":""}"><div class="sn">${esc(n)}</div><div class="st"><span style="left:${s}%;width:${w}%"></span></div><small>${esc(d)}</small></div>`).join("");
+
+/* Lost in the Middle: shape only */
+const u=document.getElementById("uc");
+const drawU=()=>{const W=u.clientWidth,H=u.clientHeight,pl=12,pr=12,pt=16,pb=30;
+ const ys=[.92,.55,.42,.5,.75],n=ys.length,X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(H-pt-pb)*(1-v);
+ const d=ys.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");
+ const lab=[[0,"最初","start"],[2,"真ん中","middle"],[4,"最後","end"]];
+ u.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" style="stroke:var(--line)" stroke-width="2"/>
+ <path d="${d}" fill="none" style="stroke:var(--red)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+ ${ys.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="2.5"/>`).join("")}
+ ${lab.map(([i,t,a])=>`<text x="${X(i)}" y="${H-8}" text-anchor="${a}" font-size="14" font-weight="700" style="fill:${i===2?"var(--red)":"var(--ink)"}">${t}</text>`).join("")}
+ <text x="${pl}" y="12" font-size="13" style="fill:var(--mut)">正答しやすさ ↑　関係する情報の位置 →</text></svg>`;};
+const roU=new ResizeObserver(drawU);roU.observe(u);
+
+/* paper notes */
+const P=[
+ {y:2023,k:"Lost in the Middle",t:"Lost in the Middle: How Language Models Use Long Contexts",a:"Nelson F. Liu・Kevin Lin・John Hewitt・Ashwin Paranjape・Michele Bevilacqua・Fabio Petroni・Percy Liang（Stanford ほか）",v:"TACL 2024",u:"https://arxiv.org/abs/2307.03172",ux:"arXiv:2307.03172",
+  what:"複数の文書を渡して質問に答えさせる課題と、キーと値の検索課題で、答えに必要な情報を入力のどこに置くかを変えて正答率を測った。",
+  key:"情報が最初か最後にあると正答しやすく、真ん中にあると落ちるU字の形。長い入力を扱えるモデルでも同じ傾向だった。",
+  demo:"講義スライド4の Context の例。RAG で文書を並べる順番も失敗の原因になる。"},
+ {y:2018,k:"Error Analysis",t:"Machine Learning Yearning",a:"Andrew Ng",v:"機械学習の実務書（無料公開の草稿）",u:"",ux:"",
+  what:"開発用データで間違えた例を 100 件ほど目で見て、表に原因ごとの印を付けて数える手順を紹介した。",
+  key:"数えると「その原因を完全に直しても、誤りは最大どれだけ減るか」が分かる。間違えた例のうち犬（を猫と誤認）が 5% なら、犬対策で減らせる誤りは最大でもその 5% 分。",
+  demo:"講義スライド5の4手順の元。"},
+ {y:2018,k:"場所が変わると外れる",t:"Recognition in Terra Incognita",a:"Sara Beery・Grant Van Horn・Pietro Perona（Caltech）",v:"ECCV 2018",u:"https://arxiv.org/abs/1807.04975",ux:"arXiv:1807.04975",
+  what:"自動撮影カメラの画像で動物を分類するモデルを、学習に使った場所と、使っていない新しい場所のカメラで比べた。",
+  key:"新しい場所では精度が大きく落ちる。背景や撮影条件に頼っていた可能性がある。",
+  demo:"講義スライド6の例。"},
+ {y:2020,k:"Shortcut learning",t:"Shortcut Learning in Deep Neural Networks",a:"Robert Geirhos・Jörn-Henrik Jacobsen・Claudio Michaelis・Richard Zemel・Wieland Brendel・Matthias Bethge・Felix A. Wichmann",v:"Nature Machine Intelligence 2020",u:"https://arxiv.org/abs/2004.07780",ux:"arXiv:2004.07780",
+  what:"深層学習のさまざまな失敗例を、「テストでは通用するが現実では通用しない近道の判断」という一つの型として整理した。",
+  key:"評価データが学習データと似ていると近道でも点数が出る。確かめるには、条件を変えたデータ（分布の外）で試す。",
+  demo:"講義スライド6の考え方。"},
+ {y:"Card",k:"Whisper の限界",t:"openai/whisper-large-v3 Model Card（Performance and Limitations）",a:"OpenAI（公開元）",v:"",u:"https://huggingface.co/openai/whisper-large-v3",ux:"huggingface.co/openai/whisper-large-v3",
+  what:"ハルシネーション・繰り返し・言語による差・話者による差を、モデルの限界として明記している。",
+  key:"失敗のしかたは、動かす前に読める。繰り返しはビームサーチや温度の調整である程度緩和できると書かれている。",
+  demo:"講義スライド8。自分のモデルのカードでも同じ欄を探す。"},
+ {y:"OSS",k:"Langfuse・Opik",t:"Langfuse（MIT 一部除く）／Opik（Apache-2.0）",a:"Langfuse／Comet",v:"",u:"https://github.com/langfuse/langfuse",ux:"github.com/langfuse/langfuse",u2:"https://github.com/comet-ml/opik",ux2:"github.com/comet-ml/opik",
+  what:"LLM アプリの Trace を記録して画面で見る。Langfuse はプロンプト管理と評価、Opik は LLM-as-a-Judge による判定にも力を入れている。",
+  key:"どちらも自分のサーバーで動かせる OSS。OpenTelemetry 形式の記録も受け取れる。",
+  demo:"講義スライド9の困りごと①②。"},
+ {y:"標準",k:"OpenTelemetry",t:"OpenTelemetry",a:"CNCF（Cloud Native Computing Foundation）",v:"",u:"https://opentelemetry.io",ux:"opentelemetry.io",
+  what:"Trace・Metrics・Logs を共通の形式で出すための仕様・SDK。OpenTracing と OpenCensus が統合して生まれた。",
+  key:"記録のコードは一度書けば、出し先（Exporter）を替えるだけで別の観測ツールに送れる。",
+  demo:"講義スライド9の困りごと③。"},
+ {y:2023,k:"ハルシネーション",t:"A Survey on Hallucination in Large Language Models",a:"Lei Huang ほか（ハルビン工業大学ほか）",v:"ACM TOIS",u:"https://arxiv.org/abs/2311.05232",ux:"arXiv:2311.05232",
+  what:"LLM のハルシネーションを、事実と違う（事実性）と、指示や入力と食い違う（忠実性）に分け、原因・検出・対策を整理したサーベイ。",
+  key:"原因は学習データ・学習のしかた・生成のしかたのそれぞれにある。RAG は対策の一つだが、それ自体も失敗しうる。",
+  demo:"講義スライド10。"},
+ {y:2020,k:"WILDS",t:"WILDS: A Benchmark of in-the-Wild Distribution Shifts",a:"Pang Wei Koh ほか（Stanford ほか）",v:"ICML 2021",u:"https://arxiv.org/abs/2012.07421",ux:"arXiv:2012.07421",
+  what:"病院が違う医療画像、場所が違う自動撮影カメラなど、現実の分布シフトを集めた 10 のデータセットを作った。",
+  key:"学習時と同じ分布での成績と、異なる分布での成績に大きな差がある。自動撮影カメラ（iWildCam）も含まれる。",
+  demo:"講義スライド10。模倣学習の「ずれると戻れない」も分布シフトの一種。"}];
+document.getElementById("papers").innerHTML=P.map(p=>`<article class="paper"><h3><span class="yr">${esc(p.y)}</span>${esc(p.k)}</h3>
+<div class="meta">${esc(p.t)}<br>${esc(p.a)}${p.v?"　"+esc(p.v):""}</div>
+<dl>${p.u?`<dt>リンク</dt><dd><a href="${p.u}">${esc(p.ux)}</a>${p.u2?`　<a href="${p.u2}">${esc(p.ux2)}</a>`:""}${p.u.includes("arxiv")?`　<a href="https://huggingface.co/papers/${p.u.split("/").pop()}">HF Papers</a>`:""}</dd>`:""}
+<dt>何をした</dt><dd>${esc(p.what)}</dd><dt>要点</dt><dd>${esc(p.key)}</dd><dt>今日では</dt><dd>${esc(p.demo)}</dd></dl></article>`).join("");
+
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+ const t=document.getElementById(b.dataset.copy).textContent,old=b.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent="コピーしました"}catch(e){b.textContent="コピーできませんでした"}
+ setTimeout(()=>{b.textContent=old},1600);}));
+}
+</script>
+</body>
+</html>
