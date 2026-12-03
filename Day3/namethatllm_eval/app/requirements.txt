@@ -1,0 +1,7 @@
+# train.py を実行した環境と scikit-learn のバージョンをそろえる(joblib の読み込みのため)
+scikit-learn==1.9.1
+numpy
+scipy
+pandas
+joblib
+plotly>=5.20
