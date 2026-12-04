@@ -153,7 +153,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div>
 <h2>③ 1つのセンサー値で10〜20歩進む</h2>
 <p><code>step()</code> は行動を送ったあと、<code>spin_once(0.01)</code> を1回まわすだけで、そのとき手元にある値を返します（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L135-L145">rl_env.py:135-145</a></code>）。新しいデータが届くのを待ちません。</p>
-<p>ソナーは5Hz（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/usb_node/scripts/sonar_sim.py#L216">sonar_sim.py:216</a></code>）で、50±20 ms 遅れて届き、さらに EMA（α=0.5）で平滑化されます。その結果、<em>行動を変えても次の観測がほとんど変わらず</em>、行動と結果の対応を学べません。</p>
+<p>ソナーは5Hz（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/usb_node/scripts/sonar_sim.py#L61-L62">sonar_sim.py:61-62</a></code>）で、50±20 ms 遅れて届き、さらに EMA（α=0.5）で平滑化されます。その結果、<em>行動を変えても次の観測がほとんど変わらず</em>、行動と結果の対応を学べません。</p>
 <p>観測には絶対座標 <code>x, y, yaw</code> が入っていて（172-174行）、先の曲率や速度は入っていません。スタート位置が毎回同じなので、「この座標ではこう切る」という暗記に流れやすい構成です。</p>
 </div>
 </div></section>
