@@ -125,11 +125,12 @@ figure.fig img{display:block;width:100%;height:auto}
 </div></section>
 <section class="band" id="mat"><div class="wrap">
 <h2>予習と講座の資料</h2>
-<p>講義の前後に、次の4つの資料を作って使いました。</p>
+<p>講義の前後に、次の5つの資料を作って使いました。</p>
 <ul>
 <li><a href="https://claude.ai/artifact/BwwnsNgJ1hfGrajZPrKwYg"><strong>第4回 マンガ解説</strong></a>：ユウとソラ先生の会話で、キャラクターごとの声の音声付き（全44コマ・約12分）。失敗の場所、Error Analysis、近道学習、Monitoring と Tracing、Model Card の限界欄、観測する OSS の順です。</li>
 <li><a href="https://claude.ai/artifact/TNt8u19gccxLkYHrkrBmXA"><strong>第4回 予習ノート</strong></a>：失敗の場所の表、Error Analysis の4手順と原因のタグ、近道学習の例、Trace と Span、Whisper の限界欄、Langfuse・Opik・OpenTelemetry の比較です。最後に「自分のデモに当てはめる」表を作り、今日の問いの下準備をしました。</li>
 <li><a href="https://claude.ai/artifact/UmtycpUHdhPhyYydYDf8fq"><strong>第4回 デモ説明シート</strong></a>：ミニカーRLラボのノートブックを一人で進めるための1枚。講義のスライドとノートブックの節の対応表と、学習時の条件と 0.12 秒遅れのラップタイムの比較を載せています。</li>
+<li><a href="https://colab.research.google.com/drive/1fiU3d8x-XSWwG0IALPlIvix72ra-Azls"><strong>ミニカーRLラボのノートブック（最終版・Colab）</strong></a>：模倣学習 → DAgger → PPO と MPC・MPPI のタイムアタック、条件を変えた比較、Error Analysis、Langfuse への Trace 送信まで。GitHub の <a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day4/minicar_rl/notebook/minicar_rl_colab.ipynb">minicar_rl_colab.ipynb</a>（main・<a href="https://github.com/mizuno0522/aiprogramming/commit/7daa185">7daa185</a>）と同じ内容です。</li>
 <li><a href="https://claude.ai/artifact/HR8HARAaNJs14voBjCJKZc"><strong>昨年のRL失敗 なぜなぜ分析</strong></a>：昨年の強化学習のコードを読み直した図解ページ（このレポートの図はここから取りました）。</li>
 </ul>
 </div></section>
@@ -299,6 +300,49 @@ figure.fig img{display:block;width:100%;height:auto}
 </tbody>
 </table></div>
 <p>限界欄は「わかっている失敗」を先に書いておく欄です。4点は作ったときに分かっていた失敗で、5点目は第4回で条件を変えて試して初めて分かった失敗でした。限界欄は一度書いて終わりではなく、試すたびに足していくものだと分かりました。</p>
+<p>5点目は、カードを作る <code>modelcard.py</code> と GitHub（<a href="https://github.com/mizuno0522/aiprogramming/commit/f87955a">f87955a</a>）に反映しました。Hugging Face 上の公開済みカードは、再学習なしで限界欄だけを直すノートブック（<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day2/minicar_imitation/notebook/minicar_imitation_card_update.ipynb">minicar_imitation_card_update.ipynb</a>）を Colab で実行して更新します（この時点では未実行）。</p>
+</div>
+<div class="sub">
+<h3>Langfuse に Trace を送って見る（つまずいた4つの外側）</h3>
+<p>デモの走行記録を OpenTelemetry の形にして、Langfuse（日本リージョン jp.cloud.langfuse.com）に実際に送りました。1回の走行が1 Trace で、その中に周回ごとの Span と、制御1回ごとの <code>decide</code> Span（壁接触はイベント）が入ります。Langfuse の画面で、1 Trace・Span 444個のツリーとして見えました。</p>
+<p>ただ、画面に出るまでに4回つまずきました。どれもモデルではなく、観測の仕組みの「外側」の失敗でした。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>症状</th>
+<th>原因</th>
+<th>直したこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>送ると 401（認証エラー）</td>
+<td>プロジェクトは日本リージョンなのに、送り先が EU に固定されていた</td>
+<td>送り先をシークレット <code>LANGFUSE_BASE_URL</code> から読む。401 なら US・日本も試す</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>HTTP 200 なのに一覧に出ない</td>
+<td>Span の時刻が固定の過去の日付（2025-12-03）起点で、画面の期間フィルタ（直近）の外にあった</td>
+<td>Span の時刻を「送った時刻」にそろえる</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>時刻を直しても出ない</td>
+<td>自前で組み立てた OTLP/JSON が、取り込みで捨てられた可能性があった</td>
+<td>公式の OpenTelemetry SDK と OTLP/HTTP（protobuf）の exporter で送る。送る前にキーのリージョンとプロジェクト名を表示</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>送信は成功したのに、確認のセルが 410 で止まる</td>
+<td>Langfuse v4 で <code>GET /api/public/traces</code> が廃止された</td>
+<td>後継の <code>GET /api/public/v2/observations</code> に差し替え。確認に失敗しても止めずに Trace のリンクを出す</td>
+</tr>
+</tbody>
+</table></div>
+<p>1は設定（どこに送るか）、2はデータの時刻、3は自前の形式、4は API の版の違いです。HTTP 200 は「受け取った」だけで「見える」ことは保証しない、というのが一番の学びでした。観測の仕組みそのものも、ほかのシステムと同じように失敗するので、送った後に画面と API で確かめる手順まで含めて作る必要があります。</p>
 </div>
 <div class="sub">
 <h3>昨年の強化学習は、なぜすぐコースアウトしたか</h3>
@@ -496,7 +540,7 @@ figure.fig img{display:block;width:100%;height:auto}
 <li>学習の前に「ランダム・何もしない・お手本」の3つで累積報酬を比べるスクリプトを用意し、毎回のチェックにする。</li>
 <li>学習中に遅れ・舵の効き・路面をばらつかせる（ドメインランダマイゼーション）と、RL が 0.12 秒の遅れに強くなるかを見る。</li>
 <li>MPC にむだ時間（遅れ）をモデルとして入れ、どこまで戻るかを比べる。</li>
-<li>1エピソードを1 Trace として OpenTelemetry で記録し、Langfuse で報酬の内訳と終了理由を見る。</li>
+<li>1回の走行を1 Trace として Langfuse に送るところまではできた。次は強化学習の1エピソードも同じ形で送り、報酬の内訳と終了理由を Span の属性にして見る。</li>
 <li>MLflow で報酬の重み・seed ごとの成績を記録して比べる（第5回）。</li>
 </ul>
 </div></section>
@@ -507,11 +551,11 @@ figure.fig img{display:block;width:100%;height:auto}
 <li><strong>ミニカーRLラボ（今年）の遅れ 0.12 秒での崩れ</strong>：原因は<strong>入力データ</strong>（学習時と条件が違う）です。学習時には無かった遅れで、見たことのない状態（横ずれ 30 cm・向き 41°）に入りました。Tracing で、最初の壁接触の直前を Span として見て確かめました。</li>
 <li><strong>昨年の強化学習のすぐコースアウト</strong>：原因の中心は<strong>学習データ</strong>です。強化学習では、環境と報酬がデータを作ります。その報酬が「早く衝突する」を勧め（報酬ハッキング）、リセットのバグで毎回壁向きのスタートになり、お手本のデータもラベルが逆でした。さらに<strong>前処理</strong>（正規化が学習・お手本・実機でばらばら）にも原因がありました。</li>
 </ol>
-<p>2つに共通する本質は、<strong>モデルの外側を観測・検証していなかった</strong>ことです。今年のデモでは Tracing で外側を見たので、どこで崩れたかがすぐ分かりました。昨年は外側を見る仕組みが無く、「すぐコースアウトする」という1つの症状しか見えませんでした。</p>
+<p>2つに共通する本質は、<strong>モデルの外側を観測・検証していなかった</strong>ことです。今年のデモでは Tracing で外側を見たので、どこで崩れたかがすぐ分かりました。その Tracing の仕組み自体も、送り先・時刻・形式・API の版という外側でつまずきました。昨年は外側を見る仕組みが無く、「すぐコースアウトする」という1つの症状しか見えませんでした。</p>
 </div></section>
 <section class="band" id="gh"><div class="wrap">
 <h2>成果物を GitHub に登録</h2>
-<p>第4回の成果物（ミニカーRLラボのノートブックとコード一式、予習ノート・デモ説明シート・マンガ解説、昨年の強化学習のなぜなぜ分析と再現シミュレーション、このレポート）を GitHub の Day4 フォルダに、作った順にコミットして登録しました。ノートブックは実行結果を消してあります。図はレポートと同じ figures フォルダに置いています。変更点と理由は改訂履歴にまとめ、README には中身・動かし方・主な結果を書いて、ほかの人が見ても分かるようにしました。</p>
+<p>第4回の成果物（ミニカーRLラボのノートブックとコード一式、予習ノート・デモ説明シート・マンガ解説、昨年の強化学習のなぜなぜ分析と再現シミュレーション、このレポート）を GitHub の Day4 フォルダに、作った順にコミットして登録しました。ノートブックは実行結果を消してあり、Langfuse への送信を直した最終版（7daa185）が Colab の最終版と同じです。図はレポートと同じ figures フォルダに置いています。変更点と理由は改訂履歴にまとめ、README には中身・動かし方・主な結果を書いて、ほかの人が見ても分かるようにしました。</p>
 <ul>
 <li>フォルダ：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day4">Day4</a></li>
 <li>改訂履歴：<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day4/%E6%94%B9%E8%A8%82%E5%B1%A5%E6%AD%B4.md">改訂履歴.md</a></li>
@@ -552,7 +596,8 @@ figure.fig img{display:block;width:100%;height:auto}
 <div class="sub">
 <h3>演習（ミニカーRLラボ・昨年の強化学習）</h3>
 <ul>
-<li>デモ「ミニカーRLラボ」の README とノートブック minicar_rl_colab.ipynb</li>
+<li>デモ「ミニカーRLラボ」の <a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day4/minicar_rl">README</a> とノートブック <a href="https://colab.research.google.com/drive/1fiU3d8x-XSWwG0IALPlIvix72ra-Azls">minicar_rl_colab.ipynb（Colab 最終版）</a></li>
+<li>Langfuse：<a href="https://langfuse.com/integrations/native/opentelemetry">OpenTelemetry で送る方法</a>・<a href="https://langfuse.com/faq/all/deprecated-api-migration">廃止された API の移行（v2/observations）</a></li>
 <li>昨年のコード（公開リポジトリ）：<a href="https://github.com/mizuno0522/minicarbattle2025">mizuno0522/minicarbattle2025</a> の <a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">42_Tokyo/ros_ws/src</a>（main。分析した 42bbf1e から src 以下は変更なし）。本文のファイル名と行番号は、main の該当行へのリンクです
 <ul>
 <li>環境と報酬：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py">rein_learn/scripts/rl_env.py</a></li>
