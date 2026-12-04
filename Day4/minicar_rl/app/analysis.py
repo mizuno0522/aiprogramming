@@ -75,6 +75,11 @@ def count_tags(events):
 
 
 # ---------------------------------------------------------------- Tracing（OpenTelemetry の OTLP/JSON）
+def _laps(log):
+    import learn as L
+    return L.lap_times(log)
+
+
 def _id(n):
     return "".join(random.choice("0123456789abcdef") for _ in range(n))
 
@@ -92,7 +97,11 @@ def _attr(k, v):
 def to_otel(log, controller, cond_name, t0_ns=None, every=1):
     """1 回の走行 = 1 Trace。周回ごとに Span、その下に「判断」1 回ごとの Span を置く。
     壁に触れた判断は status=ERROR にして、原因のタグを event として付ける。"""
-    t0 = t0_ns or 1_764_800_000_000_000_000
+    import time as _time
+    dur_ns = int((log[-1]["t"] + E.DT * E.SUB) * 1e9)
+    # 時刻は「今」を終わりにそろえる（sim の時刻 0 をそのまま使うと 1970 年や過去の日付になり、
+    # Langfuse の画面の期間フィルタ（既定は直近 24 時間など）の外に出て見えない）
+    t0 = t0_ns or (_time.time_ns() - dur_ns)
     ns = lambda t: str(int(t0 + t * 1e9))
     trace_id = _id(32)
     root = _id(16)
@@ -145,7 +154,12 @@ def to_otel(log, controller, cond_name, t0_ns=None, every=1):
                          startTimeUnixNano=ns(0), endTimeUnixNano=ns(dur),
                          attributes=[_attr("controller", controller), _attr("condition", cond_name),
                                      _attr("course", E.COURSE), _attr("wall_contacts", n_touch),
-                                     _attr("langfuse.trace.name", f"minicar {controller}")],
+                                     _attr("langfuse.trace.name", f"minicar {controller}"),
+                                     _attr("langfuse.observation.input", json.dumps(
+                                         {"controller": controller, "condition": cond_name, "course": E.COURSE}, ensure_ascii=False)),
+                                     _attr("langfuse.observation.output", json.dumps(
+                                         {"lap_times_s": _laps(log), "wall_contacts": n_touch,
+                                          "contact_tags": count_tags(list(tags.values()))}, ensure_ascii=False))],
                          status={"code": 2 if n_touch else 1}))
     return {"resourceSpans": [{
         "resource": {"attributes": [_attr("service.name", "minicar-rl-lab")]},
