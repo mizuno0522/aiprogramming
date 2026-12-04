@@ -5,6 +5,7 @@ import json
 import math
 import os
 import random
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -151,9 +152,26 @@ def to_otel(log, controller, cond_name, t0_ns=None, every=1):
         "scopeSpans": [{"scope": {"name": "minicar.sim", "version": "1.0"}, "spans": spans}]}]}
 
 
+LANGFUSE_HOSTS = {"EU": "https://cloud.langfuse.com", "US": "https://us.cloud.langfuse.com",
+                  "JP": "https://jp.cloud.langfuse.com"}
+
+
+def langfuse_endpoint(host=None):
+    """Langfuse の OTLP の送り先。host は「https://cloud.langfuse.com」（EU、既定）・「https://us.cloud.langfuse.com」（US）
+    ・「https://jp.cloud.langfuse.com」（日本）・自前のサーバーの URL・「EU」「US」「JP」のどれでもよい。
+    未指定ならシークレット／環境変数 LANGFUSE_BASE_URL（Langfuse 公式の名前）→ LANGFUSE_HOST の順に読む。"""
+    host = (host or os.environ.get("LANGFUSE_BASE_URL") or os.environ.get("LANGFUSE_HOST") or "EU").strip().strip("'\"")
+    host = LANGFUSE_HOSTS.get(host.upper(), host)
+    if not host.startswith("http"):
+        host = "https://" + host
+    host = host.rstrip("/")
+    if "/api/public/otel" in host:
+        return host if host.endswith("/v1/traces") else host + "/v1/traces"
+    return host + "/api/public/otel/v1/traces"
+
+
 def send_otlp(otel, endpoint, public_key=None, secret_key=None, headers=None):
-    """OTLP/HTTP(JSON) で送る。Langfuse なら endpoint = https://cloud.langfuse.com/api/public/otel/v1/traces
-    （US は us.cloud.langfuse.com）、Basic 認証は「公開キー:秘密キー」を base64 にしたもの。"""
+    """OTLP/HTTP(JSON) で送る。Basic 認証は「公開キー:秘密キー」を base64 にしたもの。"""
     h = {"Content-Type": "application/json", "x-langfuse-ingestion-version": "4"}
     if public_key and secret_key:
         h["Authorization"] = "Basic " + base64.b64encode(f"{public_key}:{secret_key}".encode()).decode()
@@ -161,6 +179,54 @@ def send_otlp(otel, endpoint, public_key=None, secret_key=None, headers=None):
     req = urllib.request.Request(endpoint, data=json.dumps(otel).encode(), headers=h, method="POST")
     with urllib.request.urlopen(req, timeout=20) as res:
         return res.status
+
+
+def send_langfuse(otel, public_key=None, secret_key=None, host=None):
+    """Langfuse に送る。キーの前後の空白・改行は取り除く。
+    401（認証エラー）のときは、ホストを指定していなければほかのリージョン（EU・US・JP）でも試す。
+    戻り値: (HTTP ステータス, 送った先, メッセージ)。送れなかったら RuntimeError（日本語の説明つき）。"""
+    pk = (public_key or os.environ.get("LANGFUSE_PUBLIC_KEY") or "").strip().strip("'\"")
+    sk = (secret_key or os.environ.get("LANGFUSE_SECRET_KEY") or "").strip().strip("'\"")
+    if not (pk and sk):
+        raise RuntimeError("Langfuse のキーがありません。Colab の 🔑 に LANGFUSE_PUBLIC_KEY（pk-lf-…）と "
+                           "LANGFUSE_SECRET_KEY（sk-lf-…）を登録し、「ノートブックからのアクセス」をオンにしてください。")
+    if pk.startswith("sk-lf-") and sk.startswith("pk-lf-"):
+        pk, sk = sk, pk                      # 入れ違いは直して送る
+    hint = []
+    if not pk.startswith("pk-lf-"):
+        hint.append("公開キーが pk-lf- で始まっていません")
+    if not sk.startswith("sk-lf-"):
+        hint.append("秘密キーが sk-lf- で始まっていません")
+    host_given = bool(host or os.environ.get("LANGFUSE_BASE_URL") or os.environ.get("LANGFUSE_HOST"))
+    first = langfuse_endpoint(host)
+    tries = [first]
+    if not host_given:
+        tries += [langfuse_endpoint(r) for r in ("US", "JP") if langfuse_endpoint(r) != first]
+    last = None
+    for ep in tries:
+        try:
+            st = send_otlp(otel, ep, pk, sk)
+            msg = f"送信しました（HTTP {st}、送り先 {ep.split('/api/')[0]}）。"
+            if ep != first:
+                msg += f"\n最初の送り先 {first.split('/api/')[0]} では認証エラーだったので、こちらのリージョンで送りました。" \
+                       f"次からはシークレット LANGFUSE_BASE_URL に {ep.split('/api/')[0]} を入れておくと速いです。"
+            return st, ep, msg
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code != 401:
+                break
+    if last is not None and last.code == 401:
+        raise RuntimeError(
+            "HTTP 401（認証エラー）：Langfuse がキーを受け付けませんでした。\n"
+            f"試した送り先：{', '.join(t.split('/api/')[0] for t in tries)}\n"
+            "確かめること：\n"
+            "1. キーは同じプロジェクトの「公開キー pk-lf-… と秘密キー sk-lf-… の組」か（別のプロジェクトのキーを混ぜると 401）\n"
+            "2. リージョン：Langfuse の画面の URL（cloud.langfuse.com＝EU、us.cloud.langfuse.com＝US、jp.cloud.langfuse.com＝日本）を、"
+            "シークレット LANGFUSE_BASE_URL に入れる（例 https://jp.cloud.langfuse.com。自前のサーバーならその URL）\n"
+            "3. キーを作り直した・削除したなら、新しいキーに入れ替える\n"
+            "4. シークレットの「ノートブックからのアクセス」がオンか"
+            + (f"\n気になる点：{'、'.join(hint)}" if hint else ""))
+    raise RuntimeError(f"送れませんでした：HTTP {getattr(last, 'code', '?')} {getattr(last, 'reason', '')}（送り先 {tries[0]}）")
 
 
 # ---------------------------------------------------------------- Model Card の限界欄

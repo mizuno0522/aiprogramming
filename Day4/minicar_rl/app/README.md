@@ -90,9 +90,9 @@ PyTorch は使っていません。MLP・逆伝播・Adam・PPO・MPC・MPPI は
 
 ## Langfuse に Trace を送る（任意）
 
-1. https://cloud.langfuse.com でプロジェクトを作り、API キー（公開キー `pk-lf-…`・秘密キー `sk-lf-…`）を作る
-2. 「🧵 Tracing」タブで Trace を作り、「Langfuse に送る」にキーを入れて送る（Spaces なら Secrets に `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY`）
-3. 送り先は `https://cloud.langfuse.com/api/public/otel/v1/traces`（US リージョンは `us.cloud.langfuse.com`）。OTLP/HTTP の JSON を Basic 認証で送っています（[Langfuse の OpenTelemetry のページ](https://langfuse.com/integrations/native/opentelemetry)）
+1. Langfuse Cloud（EU https://cloud.langfuse.com・US・日本 https://jp.cloud.langfuse.com のどれか）でプロジェクトを作り、API キー（公開キー `pk-lf-…`・秘密キー `sk-lf-…`）を作る
+2. 「🧵 Tracing」タブで Trace を作り、「Langfuse に送る」にキーを入れて送る（Colab なら 🔑、Spaces なら Secrets に `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY`、EU 以外なら `LANGFUSE_BASE_URL` に画面の URL。例：日本 `https://jp.cloud.langfuse.com`、US `https://us.cloud.langfuse.com`）
+3. 送り先は `<ホスト>/api/public/otel/v1/traces`。`LANGFUSE_BASE_URL` → `LANGFUSE_HOST` の順に読み、どちらも無ければ EU（`https://cloud.langfuse.com`）に送ります。401（認証エラー）なら US・日本でも自動で試します。それでも 401 なら、公開キーと秘密キーが同じプロジェクトの組か確かめてください。OTLP/HTTP の JSON を Basic 認証で送っています（[Langfuse の OpenTelemetry のページ](https://langfuse.com/integrations/native/opentelemetry)）
 
 ダウンロードした JSON は OTLP の形なので、OpenTelemetry Collector や OTel を受け取れるほかのツール（Opik など）にも送れます。
 

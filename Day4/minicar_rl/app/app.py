@@ -190,19 +190,16 @@ def show_trace(cond, name):
     return V.trace_timeline(log, name), md, first, str(path), otel
 
 
-def send_trace(otel, endpoint, pk, sk):
+def send_trace(otel, host, pk, sk):
     if not otel:
         raise gr.Error("先に Trace を作ってください")
-    endpoint = endpoint or os.environ.get("OTEL_ENDPOINT", "https://cloud.langfuse.com/api/public/otel/v1/traces")
-    pk = pk or os.environ.get("LANGFUSE_PUBLIC_KEY")
-    sk = sk or os.environ.get("LANGFUSE_SECRET_KEY")
-    if not (pk and sk):
-        raise gr.Error("Langfuse の公開キーと秘密キーを入れてください（Spaces なら Secrets に LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY）")
     try:
-        st = A.send_otlp(otel, endpoint, pk, sk)
+        _, _, msg = A.send_langfuse(otel, pk, sk, host)
+    except RuntimeError as e:
+        raise gr.Error(str(e), duration=None)
     except Exception as e:
-        raise gr.Error(f"送れませんでした: {e}")
-    return f"送信しました（HTTP {st}）。Langfuse の Tracing 画面で「minicar …」を開いてください。"
+        raise gr.Error(f"送れませんでした: {e}", duration=None)
+    return msg + "\nLangfuse の Tracing 画面で「minicar …」を開いてください。"
 
 
 # ---------------------------------------------------------------- ⑥ Model Card
@@ -317,10 +314,11 @@ with gr.Blocks(title="ミニカー RL ラボ") as demo:
                 tr_file = gr.File(label="Trace（OTLP/JSON）")
             tr_state = gr.State()
             with gr.Accordion("Langfuse に送る（任意）", open=False):
-                lf_ep = gr.Textbox(value="https://cloud.langfuse.com/api/public/otel/v1/traces", label="エンドポイント（US は us.cloud.langfuse.com）")
+                lf_ep = gr.Textbox(value="", label="Langfuse のベース URL（空なら Secrets の LANGFUSE_BASE_URL → LANGFUSE_HOST、無ければ EU。例：日本 https://jp.cloud.langfuse.com・US https://us.cloud.langfuse.com）",
+                                   placeholder="https://cloud.langfuse.com")
                 with gr.Row():
-                    lf_pk = gr.Textbox(label="公開キー pk-lf-…", type="password")
-                    lf_sk = gr.Textbox(label="秘密キー sk-lf-…", type="password")
+                    lf_pk = gr.Textbox(label="公開キー pk-lf-…（空なら Secrets の LANGFUSE_PUBLIC_KEY）", type="password")
+                    lf_sk = gr.Textbox(label="秘密キー sk-lf-…（空なら Secrets の LANGFUSE_SECRET_KEY）", type="password")
                 lf_btn = gr.Button("送る")
                 lf_md = gr.Markdown()
             tr_btn.click(show_trace, [tr_cond, tr_name], [tr_plot, tr_md, tr_span, tr_file, tr_state])
