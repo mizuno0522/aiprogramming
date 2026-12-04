@@ -210,6 +210,59 @@ figure.fig img{display:block;width:100%;height:auto}
 </ul>
 </div>
 <div class="sub">
+<h3>先日公開した Model Card の限界欄を見直す</h3>
+<p>先日 Hugging Face に公開した模倣学習モデルの Model Card（<code>course/demo_imitation/modelcard.py</code> で作成）を、第4回で学んだ「限界欄」の目で読み直しました。「限界と注意（わかっている失敗）」には、次の4点がすでに書かれていました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>すでに書かれていた限界</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>共変量シフト</td>
+<td>手本が通らなかった「少しずれた状態」に入ると戻り方を知らず、ずれが広がることがある。横ずらし拡張なしの NN で特に起きやすい</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>手本の癖も真似る</td>
+<td>下手な手本から学習すると、同じコーナーで同じように当たる</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>舵を逆算した手本</td>
+<td>記録に舵が無い bag では、タイヤが滑っている区間の舵が実際より小さく出る</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>評価は seed 0 の1回・sim だけ</td>
+<td>ばらつきや実機での成績は測っていない（実機の実効舵角は sim より小さい）</td>
+</tr>
+</tbody>
+</table></div>
+<p>1の共変量シフトは、第4回の用語でいう OOD（学習中に見たことのない状態）そのもので、すでに押さえられていました。一方で、第4回のデモで分かった「<strong>条件が変わると崩れる</strong>」ことは書かれていませんでした。そこで、次の1点を追加しました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>追加した限界</th>
+<th>根拠（ミニカーRLラボ）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5</td>
+<td>指令の遅れ・舵の効きが弱い・滑る路面では崩れる。たとえば遅れ 0.12 秒以上、舵の効き 60% 以下は保証しない</td>
+<td>模倣＋DAgger は、指令が 0.12 秒遅れると周回できず、舵 60% では 18.42 秒・接触5回に落ちた</td>
+</tr>
+</tbody>
+</table></div>
+<p>限界欄は「わかっている失敗」を先に書いておく欄です。4点は作ったときに分かっていた失敗で、5点目は第4回で条件を変えて試して初めて分かった失敗でした。限界欄は一度書いて終わりではなく、試すたびに足していくものだと分かりました。</p>
+</div>
+<div class="sub">
 <h3>昨年の強化学習は、なぜすぐコースアウトしたか</h3>
 <p>昨年のコード（<a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">minicarbattle2025/42_Tokyo/ros_ws/src</a>）を読み直しました。PPO（Stable-Baselines3）を ROS 2 のシミュレータ上で学習させる構成です。さらに、コース地図（course_map.png）の上でシミュレータの式を Python で再現して、走り方ごとの報酬を実際に計算しました。</p>
 <figure class="fig"><img src="figures/fig1_course_map.png" alt="図1 コース地図と再現シミュレーションの軌跡" loading="lazy"></figure>
