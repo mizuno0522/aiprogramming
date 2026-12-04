@@ -4,3 +4,5 @@ numpy
 pandas
 matplotlib
 pillow
+opentelemetry-sdk>=1.25
+opentelemetry-exporter-otlp-proto-http>=1.25

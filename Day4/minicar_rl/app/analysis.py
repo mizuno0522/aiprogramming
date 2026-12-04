@@ -243,6 +243,127 @@ def send_langfuse(otel, public_key=None, secret_key=None, host=None):
     raise RuntimeError(f"送れませんでした：HTTP {getattr(last, 'code', '?')} {getattr(last, 'reason', '')}（送り先 {tries[0]}）")
 
 
+def _auth(pk, sk):
+    return "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()
+
+
+def _get_json(url, pk, sk, timeout=20):
+    req = urllib.request.Request(url, headers={"Authorization": _auth(pk, sk)})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return json.loads(res.read().decode())
+
+
+def _clean_keys(public_key, secret_key):
+    pk = (public_key or os.environ.get("LANGFUSE_PUBLIC_KEY") or "").strip().strip("'\"")
+    sk = (secret_key or os.environ.get("LANGFUSE_SECRET_KEY") or "").strip().strip("'\"")
+    if pk.startswith("sk-lf-") and sk.startswith("pk-lf-"):
+        pk, sk = sk, pk
+    return pk, sk
+
+
+def langfuse_whoami(public_key=None, secret_key=None, host=None):
+    """キーがどのリージョンの、どのプロジェクトのものかを Langfuse の公開 API（GET /api/public/projects）で調べる。
+    ホストを指定していなければ EU・US・日本を順に試す。戻り値: (ベース URL, プロジェクトの一覧)。"""
+    pk, sk = _clean_keys(public_key, secret_key)
+    if not (pk and sk):
+        raise RuntimeError("Langfuse のキーがありません（LANGFUSE_PUBLIC_KEY・LANGFUSE_SECRET_KEY）。")
+    given = host or os.environ.get("LANGFUSE_BASE_URL") or os.environ.get("LANGFUSE_HOST")
+    cands = [langfuse_endpoint(given)] if given else [langfuse_endpoint(r) for r in ("EU", "US", "JP")]
+    errors = []
+    for ep in cands:
+        base = ep.split("/api/")[0]
+        try:
+            d = _get_json(base + "/api/public/projects", pk, sk)
+            return base, d.get("data", [])
+        except urllib.error.HTTPError as e:
+            errors.append(f"{base}: HTTP {e.code}")
+        except Exception as e:
+            errors.append(f"{base}: {e}")
+    raise RuntimeError("キーを受け付けるリージョンが見つかりませんでした（" + "、".join(errors) + "）。\n"
+                       "公開キー pk-lf-… と秘密キー sk-lf-… が同じプロジェクトの組か、LANGFUSE_BASE_URL が画面の URL と同じかを確かめてください。")
+
+
+def send_langfuse_otel(otel, public_key=None, secret_key=None, host=None):
+    """公式の OpenTelemetry SDK と OTLP/HTTP（protobuf）の exporter で Langfuse に送る（確実な方法）。
+    otel は to_otel() の dict。中の Span を、時刻・親子関係・属性・event・status をそのままにして作り直して送る。
+    戻り値: dict（base・project_name・project_id・trace_id・n_spans・url＝Langfuse の画面でその Trace を開く URL）。"""
+    from opentelemetry import trace as ot
+    from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.sdk.resources import Resource
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import BatchSpanProcessor
+    from opentelemetry.trace import Status, StatusCode
+
+    pk, sk = _clean_keys(public_key, secret_key)
+    base, projects = langfuse_whoami(pk, sk, host)
+    exporter = OTLPSpanExporter(endpoint=base + "/api/public/otel/v1/traces",
+                                headers={"Authorization": _auth(pk, sk), "x-langfuse-ingestion-version": "4"})
+    provider = TracerProvider(resource=Resource.create({"service.name": "minicar-rl-lab"}))
+    provider.add_span_processor(BatchSpanProcessor(exporter, max_queue_size=4096, max_export_batch_size=512))
+    tracer = provider.get_tracer("minicar.sim", "1.0")
+
+    def val(v):
+        return next(iter(v.values())) if v else None
+
+    def attrs(a):
+        out = {}
+        for kv in a or []:
+            x = val(kv["value"])
+            out[kv["key"]] = int(x) if "intValue" in kv["value"] else x
+        return out
+
+    spans = otel["resourceSpans"][0]["scopeSpans"][0]["spans"]
+    by_id, children = {}, {}
+    for sp in spans:
+        children.setdefault(sp.get("parentSpanId"), []).append(sp)
+    root = spans[0]
+    made = 0
+
+    def emit(sp, parent_ctx):
+        nonlocal made
+        span = tracer.start_span(sp["name"], context=parent_ctx, start_time=int(sp["startTimeUnixNano"]),
+                                 attributes=attrs(sp.get("attributes")))
+        for ev in sp.get("events", []):
+            span.add_event(ev["name"], attributes=attrs(ev.get("attributes")), timestamp=int(ev["timeUnixNano"]))
+        code = sp.get("status", {}).get("code", 0)
+        if code == 2:
+            span.set_status(Status(StatusCode.ERROR))
+        elif code == 1:
+            span.set_status(Status(StatusCode.OK))
+        ctx = ot.set_span_in_context(span)
+        for ch in children.get(sp["spanId"], []):
+            emit(ch, ctx)
+        span.end(end_time=int(sp["endTimeUnixNano"]))
+        made += 1
+        return span
+
+    root_span = emit(root, None)
+    provider.force_flush()
+    provider.shutdown()
+    trace_id = format(root_span.get_span_context().trace_id, "032x")
+    proj = projects[0] if projects else {}
+    return dict(base=base, project_name=proj.get("name", "?"), project_id=proj.get("id", ""), trace_id=trace_id,
+                n_spans=made, url=f"{base}/project/{proj.get('id', '')}/traces/{trace_id}")
+
+
+def langfuse_find_trace(trace_id, public_key=None, secret_key=None, base=None, wait_s=60):
+    """送った Trace が Langfuse に入ったかを公開 API（GET /api/public/traces/{id}）で確かめる。
+    取り込みには少し時間がかかるので、最大 wait_s 秒まで 5 秒おきに聞き直す。見つかれば Trace の情報、無ければ None。"""
+    import time as _time
+    pk, sk = _clean_keys(public_key, secret_key)
+    base = base or langfuse_endpoint().split("/api/")[0]
+    t_end = _time.time() + wait_s
+    while True:
+        try:
+            return _get_json(f"{base}/api/public/traces/{trace_id}", pk, sk)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+        if _time.time() > t_end:
+            return None
+        _time.sleep(5)
+
+
 # ---------------------------------------------------------------- Model Card の限界欄
 def limitations(bench, name="RL（PPO）"):  # noqa: C901
     """ベンチの結果（条件 × 方式）から、その方式の「限界」の欄を書く。"""

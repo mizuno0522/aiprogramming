@@ -190,16 +190,24 @@ def show_trace(cond, name):
     return V.trace_timeline(log, name), md, first, str(path), otel
 
 
-def send_trace(otel, host, pk, sk):
+def send_trace(otel, host, pk, sk, progress=gr.Progress()):
     if not otel:
         raise gr.Error("先に Trace を作ってください")
     try:
-        _, _, msg = A.send_langfuse(otel, pk, sk, host)
+        progress(0.1, desc="キーのプロジェクトを確かめる")
+        r = A.send_langfuse_otel(otel, pk or None, sk or None, host or None)
+        progress(0.5, desc="Langfuse に入ったか確かめる（最大 60 秒）")
+        found = A.langfuse_find_trace(r["trace_id"], pk or None, sk or None, base=r["base"], wait_s=60)
     except RuntimeError as e:
         raise gr.Error(str(e), duration=None)
     except Exception as e:
         raise gr.Error(f"送れませんでした: {e}", duration=None)
-    return msg + "\nLangfuse の Tracing 画面で「minicar …」を開いてください。"
+    head = (f"送り先：{r['base']}　プロジェクト：**{r['project_name']}**（id {r['project_id']}）\n\n"
+            f"Span {r['n_spans']} 個を送りました（traceId {r['trace_id']}）。\n\n")
+    if found:
+        return head + f"✅ Langfuse に入ったことを確かめました。[この Trace を開く]({r['url']})"
+    return head + ("⚠️ 60 秒待っても Langfuse の API で見つかりませんでした。少し待ってから "
+                   f"[この Trace を開く]({r['url']}) を試してください。画面で別のプロジェクトを見ていないかも確かめてください。")
 
 
 # ---------------------------------------------------------------- ⑥ Model Card

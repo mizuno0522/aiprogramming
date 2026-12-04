@@ -98,8 +98,8 @@ td.w{color:var(--red);font-weight:700}
       <p class="sub">AIプログラミングラボ（2026）第4回「AI/MLはなぜ失敗するのか」</p>
       <p>第2回のミニカー模倣学習（MLP）を出発点に、<em>DAgger</em> で迷子を減らし、<em>強化学習（PPO）</em> で手本より速くします。同じ sim で <em>MPC・MPPI</em>（学習しない方式）と 1 台ずつタイムアタックしてから、条件を変えて <em>どこで、なぜ崩れるか</em> を第4回の道具（Error Analysis・Tracing・Model Card の限界欄）で調べます。</p>
       <div class="links">
-        <a class="btn main" href="https://colab.research.google.com/drive/1WOkFzQCStSvaFyDif3qCHxupbDs1QlVg">Colab で開く</a>
-        <a class="btn" href="https://drive.google.com/file/d/1FagH1vwHoO7ev9HsehdJIS3Bgli4XdAd/view">コード一式（zip）</a>
+        <a class="btn main" href="https://colab.research.google.com/drive/1YpyqBtE5GXlP5JJUAZRq-a--ANOHf6Qb">Colab で開く</a>
+        <a class="btn" href="https://drive.google.com/file/d/1yU1VlxaUAca3X8qgv2mP6ab4XdWX9Z1R/view">コード一式（zip）</a>
       </div>
     </div>
     <div class="box">
@@ -187,7 +187,7 @@ td.w{color:var(--red);font-weight:700}
       <li><span>④</span><div><b>タイムアタック</b>（約 40 秒）：DAgger・RL・MPC・MPPI を 1 台ずつ走らせ、ゴーストで重ねた <em>走行アニメーション</em>（GIF、約 3.6 倍速でくり返し再生）を出す。右上に周回数・ベストラップ・壁接触。</div></li>
       <li><span>⑤</span><div><b>条件を変える</b>：9 条件 × 6 方式の表と、学習時より何 % 遅くなったかのヒートマップ（同梱の結果を読む。<code>RERUN = True</code> で作り直し、5〜6 分）。</div></li>
       <li><span>⑥</span><div><b>Error Analysis</b>：壁接触 1 件ずつに原因タグを付け、原因ごと・方式ごとに数えて多い順に。</div></li>
-      <li><span>⑦</span><div><b>Tracing</b>：遅れの条件で崩れた RL の Trace。ERROR の Span（観測・行動・手本の舵）と時系列の図。<code>trace.json</code> を保存し、キーがあれば Langfuse に送る。</div></li>
+      <li><span>⑦</span><div><b>Tracing</b>：遅れの条件で崩れた RL の Trace。ERROR の Span（観測・行動・手本の舵）と時系列の図。<code>trace.json</code> を保存し、キーがあれば Langfuse に送る（キーのプロジェクト名を表示 → 公式の OpenTelemetry SDK で送信 → 公開 API で入ったことを確かめ、その Trace を開くリンクを出す）。</div></li>
       <li><span>⑧</span><div><b>Model Card の限界欄</b>：RL と MPC の「崩れた条件」と「前提」を自動で書く。</div></li>
       <li><span>⑨</span><div><b>アプリ</b>：6 つのタブ（タイムアタック・条件・模倣→DAgger・強化学習・Tracing・Model Card）。公開リンク（gradio.live）は Colab が動いている間だけ使える。</div></li>
     </ol>
