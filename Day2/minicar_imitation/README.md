@@ -42,7 +42,8 @@ Day2/minicar_imitation/
 ├── README.md            … このファイル
 ├── 改訂履歴.md          … ノートブックとコードの改訂の記録（コミットは古い順）
 ├── notebook/
-│   └── minicar_imitation_colab.ipynb   … Colab で開くノートブック（最新版、出力は消してある）
+│   ├── minicar_imitation_colab.ipynb   … Colab で開くノートブック（最新版、出力は消してある）
+│   └── minicar_imitation_card_update.ipynb … 公開済みカードの限界欄に追記する（再学習なし）
 ├── app/                 … 模倣学習ラボのコード一式（minicar_imitation.zip を展開したもの）
 │   ├── app.py           … Gradio の画面（「📏 大きさ比べ」「📇 Model Card」タブつき）
 │   ├── policy.py        … 観測の作り方・学習・横ずらし拡張・sim で走らせる

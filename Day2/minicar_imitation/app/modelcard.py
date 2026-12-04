@@ -232,6 +232,7 @@ steer_rad, v_target = model.predict([[0.02, 0.05, 1.8, 0.0, 0.3, 0.9, 1.2]])[0]
 - **手本の癖も真似る**: 下手な手本から学習すると、同じコーナーで同じように当たる。
 - **舵を逆算した手本**（記録に舵が無い bag）では、タイヤが滑っている区間の舵が実際より小さく出る。
 - **評価は seed 0 の 1 回・sim だけ**。ばらつきや実機での成績は測っていない（実機の実効舵角は sim より小さい）。
+- **指令の遅れ・舵の効きが弱い・滑る路面では崩れる**: 第 4 回のミニカー RL ラボで、同じ模倣学習の方策（模倣＋DAgger）は、指令が 0.12 秒遅れると周回できず、舵の効きが 60% では 18.42 秒・壁接触 5 回に落ちた（学習時の条件では 13.62 秒・接触 0 回）。**遅れ 0.12 秒以上・舵 60% 以下では動作を保証しない。**
 
 ## 系譜（どのように作られたか）
 
@@ -408,6 +409,7 @@ Evaluated in two stages. **Offline numbers alone are not enough to choose a mode
 - **Copies the demonstrator's habits**: cloning a poor driver reproduces the same mistakes in the same corners.
 - **Back-computed steering** (bags without a steering log) under-estimates steering where the tyres slide.
 - **Single seed, simulation only**: variance and real-car performance were not measured (the real car's effective steering is smaller than the sim's).
+- **Command delay, weak steering and slippery surfaces break it**: in the lecture-4 mini-car RL lab, an imitation policy of the same kind (imitation + DAgger) could not complete a lap with a 0.12 s command delay, and with 60% steering effectiveness it dropped to 18.42 s with 5 wall contacts (13.62 s, 0 contacts under the training conditions). **Not guaranteed to work with a command delay of 0.12 s or more, or steering effectiveness of 60% or less.**
 
 ## Lineage
 
@@ -576,3 +578,37 @@ def make_collection(user, repo_ids, token, private=False):
             hint = ("トークンにコレクションを書く権限がありません。https://huggingface.co/settings/tokens でこのトークンの "
                     "「Edit permissions」を開き、User permissions の Collections で Write（コレクションへの書き込み）にチェックして保存し、⑩-2 だけをもう一度実行してください。")
         raise RuntimeError(f"HTTP {code}: {body or str(e).splitlines()[0]} {hint}".strip()) from None
+
+
+LIMIT_JA = '- **指令の遅れ・舵の効きが弱い・滑る路面では崩れる**: 第 4 回のミニカー RL ラボで、同じ模倣学習の方策（模倣＋DAgger）は、指令が 0.12 秒遅れると周回できず、舵の効きが 60% では 18.42 秒・壁接触 5 回に落ちた（学習時の条件では 13.62 秒・接触 0 回）。**遅れ 0.12 秒以上・舵 60% 以下では動作を保証しない。**'
+LIMIT_EN = '- **Command delay, weak steering and slippery surfaces break it**: in the lecture-4 mini-car RL lab, an imitation policy of the same kind (imitation + DAgger) could not complete a lap with a 0.12 s command delay, and with 60% steering effectiveness it dropped to 18.42 s with 5 wall contacts (13.62 s, 0 contacts under the training conditions). **Not guaranteed to work with a command delay of 0.12 s or more, or steering effectiveness of 60% or less.**'
+
+
+def patch_hub_limitations(repo_ids, token):
+    """公開済みのカード (README.md) の限界欄に LIMIT_EN / LIMIT_JA を足して、README だけを上げ直す (再学習しない)。
+    既に入っていれば何もしない。戻り値: [(repo_id, "updated" / "already" / エラー文)]"""
+    from huggingface_hub import HfApi, hf_hub_download
+    api = HfApi(token=token)
+    out = []
+    for rid in repo_ids:
+        try:
+            path = hf_hub_download(rid, "README.md", token=token, force_download=True)
+            md = open(path, encoding="utf-8").read()
+            if "0.12" in md and "18.42" in md:
+                out.append((rid, "already")); continue
+            en_key, ja_key = "- **Single seed, simulation only**", "- **評価は seed 0 の 1 回・sim だけ**"
+            lines, new = md.splitlines(), []
+            for ln in lines:
+                new.append(ln)
+                if ln.startswith(en_key):
+                    new.append(LIMIT_EN)
+                elif ln.startswith(ja_key):
+                    new.append(LIMIT_JA)
+            if len(new) != len(lines) + 2:
+                out.append((rid, "限界欄が見つからず、追記できませんでした")); continue
+            api.upload_file(path_or_fileobj=("\n".join(new) + "\n").encode("utf-8"), path_in_repo="README.md", repo_id=rid,
+                            repo_type="model", commit_message="Model card: add known failure under command delay / weak steering (from lecture-4 RL lab)")
+            out.append((rid, "updated"))
+        except Exception as e:
+            out.append((rid, str(e).splitlines()[0][:200]))
+    return out
