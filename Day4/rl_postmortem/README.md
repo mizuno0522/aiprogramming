@@ -1,6 +1,6 @@
 # 昨年の強化学習のなぜなぜ分析（Day4）
 
-[minicarbattle2025/42_Tokyo/ros_ws/src](https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src)（main・42bbf1e）の強化学習（ROS 2 ＋ Stable-Baselines3 の PPO）が、スタート直後にすぐコースアウトした理由を調べたものです。
+公開リポジトリ [mizuno0522/minicarbattle2025](https://github.com/mizuno0522/minicarbattle2025) の [42_Tokyo/ros_ws/src](https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src)（main。分析した 42bbf1e から src 以下は変更なし）の強化学習（ROS 2 ＋ Stable-Baselines3 の PPO）が、スタート直後にすぐコースアウトした理由を調べたものです。
 
 | ファイル | 内容 |
 |---|---|

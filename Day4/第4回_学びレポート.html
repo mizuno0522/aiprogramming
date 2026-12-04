@@ -302,12 +302,12 @@ figure.fig img{display:block;width:100%;height:auto}
 </div>
 <div class="sub">
 <h3>昨年の強化学習は、なぜすぐコースアウトしたか</h3>
-<p>昨年のコード（<a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">minicarbattle2025/42_Tokyo/ros_ws/src</a>）を読み直しました。PPO（Stable-Baselines3）を ROS 2 のシミュレータ上で学習させる構成です。さらに、コース地図（course_map.png）の上でシミュレータの式を Python で再現して、走り方ごとの報酬を実際に計算しました。</p>
+<p>昨年のコード（公開リポジトリ <a href="https://github.com/mizuno0522/minicarbattle2025">mizuno0522/minicarbattle2025</a> の <a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">42_Tokyo/ros_ws/src</a>）を読み直しました。PPO（Stable-Baselines3）を ROS 2 のシミュレータ上で学習させる構成です。さらに、コース地図（course_map.png）の上でシミュレータの式を Python で再現して、走り方ごとの報酬を実際に計算しました。</p>
 <figure class="fig"><img src="figures/fig1_course_map.png" alt="図1 コース地図と再現シミュレーションの軌跡" loading="lazy"></figure>
 <p>図1：どの走り方も、スタートから数メートル以内で壁に当たります。</p>
 <p><strong>① 報酬：走り続けるほど損をする</strong></p>
 <figure class="fig"><img src="figures/fig2_reward_shape.png" alt="図2 左壁との距離と1ステップの報酬" loading="lazy"></figure>
-<p>報酬がプラスになるのは、左壁から 0.15〜0.40 m の細い帯だけです（<code>rl_env.py:182-229</code>）。スタート地点は 0.58 m なので、最初の1歩から −0.12 です。衝突しても罰はなく、「前進ボーナス」は止まっていてももらえます。</p>
+<p>報酬がプラスになるのは、左壁から 0.15〜0.40 m の細い帯だけです（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L182-L229">rl_env.py:182-229</a></code>）。スタート地点は 0.58 m なので、最初の1歩から −0.12 です。衝突しても罰はなく、「前進ボーナス」は止まっていてももらえます。</p>
 <figure class="fig"><img src="figures/fig3_returns.png" alt="図3 走り方ごとの累積報酬" loading="lazy"></figure>
 <p>いちばん長く走れた「中央を走り続ける」（−348）がいちばん悪く、すぐ壁に突っ込む走り方（−24〜−29）が上位に来ました。PPO は「早く衝突する」方向に押されます。</p>
 <p><strong>② リセット：位置は戻るが、向きは前回ぶつかった時のまま</strong></p>
@@ -432,43 +432,43 @@ figure.fig img{display:block;width:100%;height:auto}
 <td>報酬ハッキング</td>
 <td>①</td>
 <td>「早く衝突する」が累積報酬で最適。止まっていても前進ボーナスがもらえる</td>
-<td>rl_env.py:182-229</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L182-L229">rl_env.py:182-229</a></td>
 </tr>
 <tr class="even">
 <td>データの問題（ラベル誤り・尺度の不一致）</td>
 <td>⑤</td>
 <td>お手本 PD の符号が逆。BC は生の値、PPO は正規化値</td>
-<td>pd_controller.py:66、collect_data.py:82</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/pd_controller.py#L66">pd_controller.py:66</a>、<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/collect_data.py#L82">collect_data.py:82</a></td>
 </tr>
 <tr class="odd">
 <td>近道学習</td>
 <td>③</td>
 <td>絶対座標 x, y, yaw を見て、場所を暗記する方向に学ぶ</td>
-<td>rl_env.py:172-176</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L172-L176">rl_env.py:172-176</a></td>
 </tr>
 <tr class="even">
 <td>OOD（分布の外）</td>
 <td>②③</td>
 <td>毎回ばらばらな向きからスタートする。実機では遅延やセンサー周期が変わる</td>
-<td>sim.launch.py:44-49</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/launch/sim.launch.py#L44-L49">sim.launch.py:44-49</a></td>
 </tr>
 <tr class="odd">
 <td>学習時と実機の食い違い（Training-Serving Skew）</td>
 <td>⑥、④の舵角上限</td>
 <td>観測の次元、angular.z の意味、速度のスケールが違う</td>
-<td>rein_learn.py:80-131</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rein_learn.py#L80-L131">rein_learn.py:80-131</a></td>
 </tr>
 <tr class="even">
 <td>パイプラインのバグ</td>
 <td>②③、未定義変数</td>
 <td>IMU がリセットされない。step がデータを待たない。odom_sim が NameError</td>
-<td>odom_sim.py:97, 123</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L97">odom_sim.py:97</a>,<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L123">123</a></td>
 </tr>
 <tr class="odd">
 <td>最適化の不安定さ</td>
 <td>④</td>
 <td>探索ノイズが行動の幅と同じ。エントロピー係数0。バックも可</td>
-<td>train_ppo.py:81-94</td>
+<td><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/train_ppo.py#L81-L94">train_ppo.py:81-94</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -553,7 +553,15 @@ figure.fig img{display:block;width:100%;height:auto}
 <h3>演習（ミニカーRLラボ・昨年の強化学習）</h3>
 <ul>
 <li>デモ「ミニカーRLラボ」の README とノートブック minicar_rl_colab.ipynb</li>
-<li>昨年のコード：<a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">minicarbattle2025/42_Tokyo/ros_ws/src</a>（main・42bbf1e）</li>
+<li>昨年のコード（公開リポジトリ）：<a href="https://github.com/mizuno0522/minicarbattle2025">mizuno0522/minicarbattle2025</a> の <a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src">42_Tokyo/ros_ws/src</a>（main。分析した 42bbf1e から src 以下は変更なし）。本文のファイル名と行番号は、main の該当行へのリンクです
+<ul>
+<li>環境と報酬：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py">rein_learn/scripts/rl_env.py</a></li>
+<li>学習：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/train_ppo.py">rein_learn/scripts/train_ppo.py</a></li>
+<li>シミュレータの起動：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/launch/sim.launch.py">rein_learn/launch/sim.launch.py</a></li>
+<li>お手本とデータ収集：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/pd_controller.py">rein_learn/scripts/pd_controller.py</a>・<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/collect_data.py">rein_learn/scripts/collect_data.py</a></li>
+<li>実機ノード：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rein_learn.py">rein_learn/scripts/rein_learn.py</a></li>
+<li>シミュレータのノード：<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py">odometry/scripts/odom_sim.py</a>・<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/imu_node/scripts/imu_sim.py">imu_node/scripts/imu_sim.py</a>・<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/usb_node/scripts/sonar_sim.py">usb_node/scripts/sonar_sim.py</a></li>
+</ul></li>
 <li>再現シミュレーション：course_map.png（1 cm/px、15×8 m）の上で odom_sim・imu_sim・sonar_sim の式を再実装。1ステップ 20 ms、1エピソード最大 1000 ステップと仮定した目安の値</li>
 <li>GitHub：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day4">Day4</a>・<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day4/%E6%94%B9%E8%A8%82%E5%B1%A5%E6%AD%B4.md">改訂履歴</a></li>
 </ul>

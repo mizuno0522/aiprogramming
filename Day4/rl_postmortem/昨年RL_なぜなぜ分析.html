@@ -97,7 +97,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band alt" id="reward"><div class="wrap two">
 <div>
 <h2>① 報酬がプラスになるのは、左壁から 0.15〜0.40 m の細い帯だけ</h2>
-<p><code>rein_learn/scripts/rl_env.py:182-229</code> の報酬は、左壁との距離 <code>sl</code> がほぼすべてを決めます。目標は 0.25 m で、ずれ 0.3 m ごとに −1 されます。そこに一律の「前進ボーナス」+0.5 を足し、全体を ×0.2 しています。</p>
+<p><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L182-L229">rein_learn/scripts/rl_env.py:182-229</a></code> の報酬は、左壁との距離 <code>sl</code> がほぼすべてを決めます。目標は 0.25 m で、ずれ 0.3 m ごとに −1 されます。そこに一律の「前進ボーナス」+0.5 を足し、全体を ×0.2 しています。</p>
 <p>スタート地点の <code>sl</code> は 0.58 m なので、<em>最初の1歩から −0.12</em> です。さらに、衝突してエピソードが終わっても罰はありません（<code>_check_done</code> 234-263行）。マイナスが続くなら、早く終わるほど合計が良くなります。</p>
 <p>「前進ボーナス」は、止まっていてもバックしていても毎回もらえます。前に進んだ距離は、報酬のどこにも入っていません。</p>
 </div>
@@ -140,11 +140,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <text x="490" y="106" font-size="12">位置</text>
 <text x="570" y="212" font-size="12" style="fill:var(--red)">yaw（20msごとに上書き）</text>
 </g></svg>
-<figcaption><code>rein_learn/launch/sim.launch.py:44-49</code> は <code>imu_node</code> 版の imu_sim を起動しています。<code>/reset</code> に対応している <code>rein_learn/scripts/imu_sim.py</code>（62-67行）は、どこからも使われていません。odom_sim は yaw を IMU の値で上書きします（202行）。</figcaption></figure>
+<figcaption><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/launch/sim.launch.py#L44-L49">rein_learn/launch/sim.launch.py:44-49</a></code> は <code>imu_node</code> 版の imu_sim を起動しています。<code>/reset</code> に対応している <code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/imu_sim.py#L62-L67">rein_learn/scripts/imu_sim.py</a></code>（62-67行）は、どこからも使われていません。odom_sim は yaw を IMU の値で上書きします（202行）。</figcaption></figure>
 <figure><div class="fig" id="yawfig" style="min-height:260px"><svg aria-label="スタート時の向きと壁に当たるまでの秒数"></svg></div>
 <figcaption>スタート時の向きを変えて、0.4 m/s で直進したときに壁に当たるまでの秒数。正面（0°）なら18秒走れますが、<em>±40°ずれると2〜3秒、横向きなら約1.7秒</em>で当たります。前回ぶつかったときの向きは、たいてい壁を向いています。</figcaption></figure>
 </div>
-<p class="note" style="margin-top:14px">現在の <code>odometry/scripts/odom_sim.py</code> には、97行目（<code>msg</code>）と123行目（<code>current_time</code>）に未定義の変数があり、NameError でノードが止まります。止まると観測が届かず、2秒後に0ベクトルが返ります（<code>rl_env.py:147-150</code>）。0は「衝突」と判定されるので、即終了になります。学習した当時のファイルとは違う版かもしれません。</p>
+<p class="note" style="margin-top:14px">現在の <code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py">odometry/scripts/odom_sim.py</a></code> には、<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L97">97行目</a>（<code>msg</code>）と<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L123">123行目</a>（<code>current_time</code>）に未定義の変数があり、NameError でノードが止まります。止まると観測が届かず、2秒後に0ベクトルが返ります（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L147-L150">rl_env.py:147-150</a></code>）。0は「衝突」と判定されるので、即終了になります。学習した当時のファイルとは違う版かもしれません。</p>
 </div></section>
 
 <section class="band" id="timing"><div class="wrap two">
@@ -152,8 +152,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <figcaption>上の段：ソナーの計測（5Hz）と、届くまでの遅れ（50±20 ms）。下の段：学習の1ステップ（約20 ms）。同じ色のステップは、同じ観測を見ています。</figcaption></figure>
 <div>
 <h2>③ 1つのセンサー値で10〜20歩進む</h2>
-<p><code>step()</code> は行動を送ったあと、<code>spin_once(0.01)</code> を1回まわすだけで、そのとき手元にある値を返します（<code>rl_env.py:135-145</code>）。新しいデータが届くのを待ちません。</p>
-<p>ソナーは5Hz（<code>sonar_sim.py:216</code>）で、50±20 ms 遅れて届き、さらに EMA（α=0.5）で平滑化されます。その結果、<em>行動を変えても次の観測がほとんど変わらず</em>、行動と結果の対応を学べません。</p>
+<p><code>step()</code> は行動を送ったあと、<code>spin_once(0.01)</code> を1回まわすだけで、そのとき手元にある値を返します（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L135-L145">rl_env.py:135-145</a></code>）。新しいデータが届くのを待ちません。</p>
+<p>ソナーは5Hz（<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/usb_node/scripts/sonar_sim.py#L216">sonar_sim.py:216</a></code>）で、50±20 ms 遅れて届き、さらに EMA（α=0.5）で平滑化されます。その結果、<em>行動を変えても次の観測がほとんど変わらず</em>、行動と結果の対応を学べません。</p>
 <p>観測には絶対座標 <code>x, y, yaw</code> が入っていて（172-174行）、先の曲率や速度は入っていません。スタート位置が毎回同じなので、「この座標ではこう切る」という暗記に流れやすい構成です。</p>
 </div>
 </div></section>
@@ -170,7 +170,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </dl></div>
 <div><h3>お手本・実機（pd_controller.py / collect_data.py / rein_learn.py）</h3><dl>
 <dt>お手本</dt><dd class="x">PDの符号が逆（66行）。左壁から遠いと右へ切る → 124ステップで接触</dd>
-<dt>BCデータ</dt><dd class="x">観測を正規化せず m・rad のまま保存（collect_data.py:82）</dd>
+<dt>BCデータ</dt><dd class="x">観測を正規化せず m・rad のまま保存（<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/collect_data.py#L82">collect_data.py:82</a>）</dd>
 <dt>実機の観測</dt><dd class="x">5次元（ソナーだけ）。8次元のモデルには入らない</dd>
 <dt>angular.z</dt><dd class="x">「×1.0 rad/s」の角速度として送る。速度は ×0.5</dd>
 <dt>その他</dt><dd class="x"><code>get_package_share_directory</code> の import 漏れ、<code>model.zip</code> は1バイト</dd>
@@ -186,7 +186,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <thead><tr><th>要因</th><th>なぜ1</th><th>なぜ2</th><th>なぜ3</th><th>なぜ4</th><th>なぜ5（本質）</th><th>対策</th></tr></thead>
 <tbody>
 <tr><td>全体</td><td>すぐ衝突する行動を学んだ</td><td>報酬上それが最適。しかも壁向きでスタートする</td><td>報酬やリセットが正しいか確かめる手段がない</td><td>環境を単体でテストする工程がない</td><td class="root">RLでは環境と報酬が仕様でありデータでもあるのに、モデルの外側を検証していなかった</td><td>学習の前に、環境・報酬・リセットを単体で検証する</td></tr>
-<tr><td>① 報酬</td><td>早く終わるほど累積報酬が高い</td><td>すぐ衝突 −24、走り続ける −348</td><td>プラスは左壁0.15〜0.40 mだけ。スタートで −0.12/歩。衝突の罰なし（rl_env.py:182-263）</td><td>「速く安全に周回する」ではなく「壁との距離」で報酬を書いた。前進量を測る中心線がない</td><td class="root">ランダム・停止・お手本で累積報酬を比べていない</td><td>中心線に沿った前進量 Δs を報酬に。衝突に大きな罰。学習前に走り方ごとの累積報酬を計算する</td></tr>
+<tr><td>① 報酬</td><td>早く終わるほど累積報酬が高い</td><td>すぐ衝突 −24、走り続ける −348</td><td>プラスは左壁0.15〜0.40 mだけ。スタートで −0.12/歩。衝突の罰なし（<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L182-L263">rl_env.py:182-263</a>）</td><td>「速く安全に周回する」ではなく「壁との距離」で報酬を書いた。前進量を測る中心線がない</td><td class="root">ランダム・停止・お手本で累積報酬を比べていない</td><td>中心線に沿った前進量 Δs を報酬に。衝突に大きな罰。学習前に走り方ごとの累積報酬を計算する</td></tr>
 <tr><td>② リセット</td><td>毎回、壁を向いてスタートする</td><td>位置は戻るが yaw は前回の衝突時のまま</td><td>起動している imu_node/imu_sim.py は /reset を購読しない。odom_sim は yaw を IMU で上書き</td><td>同名の imu_sim.py が2つあり、どちらが動くか確かめていない</td><td class="root">リセット直後の (x, y, yaw) を記録・目視していない</td><td>launch を直す。reset 後の姿勢を assert とログで確認する</td></tr>
 <tr><td>③ 観測</td><td>行動と結果の関係を学べない／場所を暗記する</td><td>同じ観測で10〜20歩進む。絶対座標 x, y, yaw を見ている</td><td>step() がセンサーの到着を待たない。ソナーは5Hz＋遅延＋EMA</td><td>ROSのリアルタイムシミュレータと学習ループの時間を同期させる設計がない</td><td class="root">環境を単体で動かして、step の周期と観測の更新を測っていない</td><td>固定周期（例：100 ms）で新しいデータを待つ。観測は、ずれ・向きの誤差・先の曲率・速度・前回の行動</td></tr>
 <tr><td>④ 行動・探索</td><td>ほぼランダムな操舵から抜け出せない</td><td>初期の標準偏差 1.0 は行動の幅と同じ。ent_coef=0。バックも可</td><td>SB3 の既定値のまま使った</td><td>舵角の上限が、表示（±0.6）と物理（tan にそのまま）で違う</td><td class="root">行動の単位と範囲の仕様を1か所で決めていない</td><td>log_std_init=−1 程度。スロットルは0以上。舵角の上限を統一する</td></tr>
@@ -200,13 +200,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="scroll"><table class="stack">
 <thead><tr><th>講義の用語</th><th>該当</th><th>このコードでの中身</th><th>場所</th></tr></thead>
 <tbody>
-<tr><td>報酬ハッキング</td><td>①</td><td>「早く衝突する」が累積報酬で最適。止まっていても前進ボーナスがもらえる</td><td><code>rl_env.py:182-229</code></td></tr>
-<tr><td>データの問題（ラベル誤り・尺度の不一致）</td><td>⑤</td><td>お手本PDの符号が逆。BCは生の値、PPOは正規化値</td><td><code>pd_controller.py:66</code>、<code>collect_data.py:82</code></td></tr>
-<tr><td>近道学習</td><td>③</td><td>絶対座標 x, y, yaw を見て、場所を暗記する方向に学ぶ</td><td><code>rl_env.py:172-176</code></td></tr>
-<tr><td>OOD（分布の外）</td><td>②③</td><td>毎回ばらばらな向きからスタートする。実機では遅延やセンサー周期が変わる</td><td><code>sim.launch.py:44-49</code></td></tr>
-<tr><td>学習時と実機の食い違い（Training-Serving Skew）</td><td>⑥、④の舵角上限</td><td>観測の次元、angular.z の意味、速度のスケールが違う</td><td><code>rein_learn.py:80-131</code></td></tr>
-<tr><td>パイプラインのバグ</td><td>②③、未定義変数</td><td>IMU がリセットされない。step がデータを待たない。odom_sim が NameError</td><td><code>odom_sim.py:97,123</code></td></tr>
-<tr><td>最適化の不安定さ</td><td>④</td><td>探索ノイズが行動の幅と同じ。エントロピー係数0。バックも可</td><td><code>train_ppo.py:81-94</code></td></tr>
+<tr><td>報酬ハッキング</td><td>①</td><td>「早く衝突する」が累積報酬で最適。止まっていても前進ボーナスがもらえる</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L182-L229">rl_env.py:182-229</a></code></td></tr>
+<tr><td>データの問題（ラベル誤り・尺度の不一致）</td><td>⑤</td><td>お手本PDの符号が逆。BCは生の値、PPOは正規化値</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/pd_controller.py#L66">pd_controller.py:66</a></code>、<code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/collect_data.py#L82">collect_data.py:82</a></code></td></tr>
+<tr><td>近道学習</td><td>③</td><td>絶対座標 x, y, yaw を見て、場所を暗記する方向に学ぶ</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rl_env.py#L172-L176">rl_env.py:172-176</a></code></td></tr>
+<tr><td>OOD（分布の外）</td><td>②③</td><td>毎回ばらばらな向きからスタートする。実機では遅延やセンサー周期が変わる</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/launch/sim.launch.py#L44-L49">sim.launch.py:44-49</a></code></td></tr>
+<tr><td>学習時と実機の食い違い（Training-Serving Skew）</td><td>⑥、④の舵角上限</td><td>観測の次元、angular.z の意味、速度のスケールが違う</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/rein_learn.py#L80-L131">rein_learn.py:80-131</a></code></td></tr>
+<tr><td>パイプラインのバグ</td><td>②③、未定義変数</td><td>IMU がリセットされない。step がデータを待たない。odom_sim が NameError</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L97">odom_sim.py:97</a>,<a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/odometry/scripts/odom_sim.py#L123">123</a></code></td></tr>
+<tr><td>最適化の不安定さ</td><td>④</td><td>探索ノイズが行動の幅と同じ。エントロピー係数0。バックも可</td><td><code><a href="https://github.com/mizuno0522/minicarbattle2025/blob/main/42_Tokyo/ros_ws/src/rein_learn/scripts/train_ppo.py#L81-L94">train_ppo.py:81-94</a></code></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -232,7 +232,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <li><b>Tracing（記録）を残す。</b>1エピソードごとに、軌跡・報酬の内訳・終了理由を保存して、学習曲線と一緒に見る。</li>
 <li><b>入出力の仕様を1か所で定義する。</b>観測の並び・正規化・行動の単位を1つのモジュールにまとめ、学習・BC・実機ノードがすべてそれを読み込む。</li>
 </ol>
-<p class="note">再現シミュレーションの前提：<code>course_map.png</code>（1 cm/px、15×8 m）を地図とし、odom_sim・imu_sim・sonar_sim の式（速度の一次遅れ τ=0.15 s、自転車モデル L=0.6 m、ソナー5Hz・遅延50±20 ms・EMA α=0.5・ノイズ）を Python で再実装した。1ステップは 20 ms（odom の50Hz）と仮定し、1エピソードは最大1000ステップ（20秒）。報酬と終了条件は rl_env.py の式そのまま。実際の ROS 上での値とは多少ずれるので、目安として見てください。コード参照は <code>mizuno0522/minicarbattle2025</code> main（42bbf1e）。</p>
+<p class="note">再現シミュレーションの前提：<code>course_map.png</code>（1 cm/px、15×8 m）を地図とし、odom_sim・imu_sim・sonar_sim の式（速度の一次遅れ τ=0.15 s、自転車モデル L=0.6 m、ソナー5Hz・遅延50±20 ms・EMA α=0.5・ノイズ）を Python で再実装した。1ステップは 20 ms（odom の50Hz）と仮定し、1エピソードは最大1000ステップ（20秒）。報酬と終了条件は rl_env.py の式そのまま。実際の ROS 上での値とは多少ずれるので、目安として見てください。コード参照は公開リポジトリ <a href="https://github.com/mizuno0522/minicarbattle2025/tree/main/42_Tokyo/ros_ws/src"><code>mizuno0522/minicarbattle2025</code> の 42_Tokyo/ros_ws/src</a>（main。分析した 42bbf1e から src 以下は変更なし）。ファイル名と行番号のリンクは、その行を開きます。</p>
 </div></section>
 
 <script>
