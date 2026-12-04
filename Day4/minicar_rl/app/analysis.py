@@ -124,7 +124,8 @@ def to_otel(log, controller, cond_name, t0_ns=None, every=1):
         n_touch = sum(r["touch"] for r in rows)
         spans.append(dict(traceId=trace_id, spanId=sid, parentSpanId=root, name=name, kind=1,
                           startTimeUnixNano=ns(rows[0]["t"]), endTimeUnixNano=ns(rows[-1]["t"] + E.DT * E.SUB),
-                          attributes=[_attr("lap.index", L), _attr("lap.wall_contacts", n_touch),
+                          attributes=[_attr("controller", controller), _attr("condition", cond_name),
+                                      _attr("lap.index", L), _attr("lap.wall_contacts", n_touch),
                                       _attr("lap.duration_s", round(rows[-1]["t"] - rows[0]["t"] + E.DT * E.SUB, 2))],
                           status={"code": 2 if n_touch else 1}))
         lap_spans.append((L, sid))
@@ -138,7 +139,8 @@ def to_otel(log, controller, cond_name, t0_ns=None, every=1):
                 [_attr("action.steer_deg", math.degrees(r["steer_cmd"])), _attr("action.target_speed_mps", r["v_cmd"]),
                  _attr("expert.steer_deg", r["expert"][0] * math.degrees(T.DELTA_MAX)),
                  _attr("car.x", r["x"]), _attr("car.y", r["y"]), _attr("car.slip", r["slip"]),
-                 _attr("decide.latency_ms", float(r["infer_ms"])), _attr("where", corner_at(T.REF_S[r["near"]]))]
+                 _attr("decide.latency_ms", float(r["infer_ms"])), _attr("where", corner_at(T.REF_S[r["near"]])),
+                 _attr("controller", controller), _attr("condition", cond_name)]
         events = []
         if i in tags:
             e = tags[i]
@@ -343,24 +345,45 @@ def send_langfuse_otel(otel, public_key=None, secret_key=None, host=None):
     trace_id = format(root_span.get_span_context().trace_id, "032x")
     proj = projects[0] if projects else {}
     return dict(base=base, project_name=proj.get("name", "?"), project_id=proj.get("id", ""), trace_id=trace_id,
-                n_spans=made, url=f"{base}/project/{proj.get('id', '')}/traces/{trace_id}")
+                n_spans=made, url=f"{base}/project/{proj.get('id', '')}/traces/{trace_id}",
+                project_url=f"{base}/project/{proj.get('id', '')}")
 
 
 def langfuse_find_trace(trace_id, public_key=None, secret_key=None, base=None, wait_s=60):
-    """送った Trace が Langfuse に入ったかを公開 API（GET /api/public/traces/{id}）で確かめる。
-    取り込みには少し時間がかかるので、最大 wait_s 秒まで 5 秒おきに聞き直す。見つかれば Trace の情報、無ければ None。"""
+    """送った Trace が Langfuse に入ったかを確かめる。
+    Langfuse v4（Cloud は 2026-11-16 から）では GET /api/public/traces/{id} が廃止されたので、
+    後継の GET /api/public/v2/observations?traceId=… で、その Trace の observation（Span）を数える。
+    取り込みには少し時間がかかるので、最大 wait_s 秒まで 5 秒おきに聞き直す。
+    戻り値: dict（ok・count・root_name・message）。エラーでも例外は投げず、ok=False と理由を返す。"""
+    import datetime as _dt
     import time as _time
+    import urllib.parse as _up
     pk, sk = _clean_keys(public_key, secret_key)
     base = base or langfuse_endpoint().split("/api/")[0]
+    now = _dt.datetime.now(_dt.timezone.utc)
+    q = _up.urlencode({"traceId": trace_id, "fields": "core,basic", "limit": 1000,
+                       "fromStartTime": (now - _dt.timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       "toStartTime": (now + _dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    url = f"{base}/api/public/v2/observations?{q}"
     t_end = _time.time() + wait_s
+    last = ""
     while True:
         try:
-            return _get_json(f"{base}/api/public/traces/{trace_id}", pk, sk)
+            d = _get_json(url, pk, sk)
+            rows = d.get("data", [])
+            if rows:
+                root = [r for r in rows if not r.get("parentObservationId")]
+                return dict(ok=True, count=len(rows), root_name=(root[0].get("name") if root else None),
+                            message=f"observation {len(rows)} 個が入っています")
+            last = "まだ 0 個"
         except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
+            last = f"HTTP {e.code} {e.reason}"
+            if e.code in (401, 403, 404, 410):
+                return dict(ok=False, count=0, root_name=None, message=f"確認用 API が使えませんでした（{last}）")
+        except Exception as e:
+            last = str(e)
         if _time.time() > t_end:
-            return None
+            return dict(ok=False, count=0, root_name=None, message=f"{wait_s} 秒待っても見つかりませんでした（{last}）")
         _time.sleep(5)
 
 

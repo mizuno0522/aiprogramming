@@ -92,7 +92,7 @@ PyTorch は使っていません。MLP・逆伝播・Adam・PPO・MPC・MPPI は
 
 1. Langfuse Cloud（EU https://cloud.langfuse.com・US・日本 https://jp.cloud.langfuse.com のどれか）でプロジェクトを作り、API キー（公開キー `pk-lf-…`・秘密キー `sk-lf-…`）を作る
 2. 「🧵 Tracing」タブで Trace を作り、「Langfuse に送る」にキーを入れて送る（Colab なら 🔑、Spaces なら Secrets に `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY`、EU 以外なら `LANGFUSE_BASE_URL` に画面の URL。例：日本 `https://jp.cloud.langfuse.com`、US `https://us.cloud.langfuse.com`）
-3. 送り方：まず公開 API（`GET /api/public/projects`）でキーのリージョンとプロジェクトを確かめ（`LANGFUSE_BASE_URL` → `LANGFUSE_HOST`、無ければ EU・US・日本を順に試す）、公式の OpenTelemetry SDK と OTLP/HTTP（protobuf）の exporter で `<ベース URL>/api/public/otel/v1/traces` に送り、最後に `GET /api/public/traces/{traceId}` で入ったことを確かめて、その Trace を開くリンクを出します（`analysis.send_langfuse_otel`・`langfuse_find_trace`）。Span の時刻は送った時刻を終わりにそろえます
+3. 送り方：まず公開 API（`GET /api/public/projects`）でキーのリージョンとプロジェクトを確かめ（`LANGFUSE_BASE_URL` → `LANGFUSE_HOST`、無ければ EU・US・日本を順に試す）、公式の OpenTelemetry SDK と OTLP/HTTP（protobuf）の exporter で `<ベース URL>/api/public/otel/v1/traces` に送り、最後に `GET /api/public/v2/observations?traceId=…`（Langfuse v4 で廃止された `GET /api/public/traces/{id}` の後継）で入ったことを確かめて、その Trace を開くリンクを出します（`analysis.send_langfuse_otel`・`langfuse_find_trace`）。Span の時刻は送った時刻を終わりにそろえます
 
 ダウンロードした JSON は OTLP の形なので、OpenTelemetry Collector や OTel を受け取れるほかのツール（Opik など）にも送れます。
 

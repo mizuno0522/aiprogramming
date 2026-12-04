@@ -203,11 +203,13 @@ def send_trace(otel, host, pk, sk, progress=gr.Progress()):
     except Exception as e:
         raise gr.Error(f"送れませんでした: {e}", duration=None)
     head = (f"送り先：{r['base']}　プロジェクト：**{r['project_name']}**（id {r['project_id']}）\n\n"
-            f"Span {r['n_spans']} 個を送りました（traceId {r['trace_id']}）。\n\n")
-    if found:
-        return head + f"✅ Langfuse に入ったことを確かめました。[この Trace を開く]({r['url']})"
-    return head + ("⚠️ 60 秒待っても Langfuse の API で見つかりませんでした。少し待ってから "
-                   f"[この Trace を開く]({r['url']}) を試してください。画面で別のプロジェクトを見ていないかも確かめてください。")
+            f"Span {r['n_spans']} 個を送りました（traceId `{r['trace_id']}`）。\n\n")
+    if found["ok"]:
+        return head + (f"✅ Langfuse に入ったことを確かめました（{found['message']}）。[この Trace を開く]({r['url']})\n\n"
+                       "一覧で探すときは、プロジェクトの **Observations**（または Traces）の表で、期間を「直近」にし、"
+                       "名前「time_attack …」か traceId で絞り込んでください。")
+    return head + (f"⚠️ 送信は済んでいます。確認用 API だけ結果が取れませんでした（{found['message']}）。"
+                   f"[この Trace を開く]({r['url']}) で確認してください（取り込みに少し時間がかかることがあります）。")
 
 
 # ---------------------------------------------------------------- ⑥ Model Card
