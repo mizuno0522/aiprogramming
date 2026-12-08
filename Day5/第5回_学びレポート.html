@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第5回 学びレポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a learning report to share, calm and scannable
+   IDEA a weekly leader page: red tab, headline, panels divided by rules (same as lecture 3)
+   PICTURE stacked bars: 200 redo outcomes, same day vs separate days
+   COLOUR white, ink #121212, red #e3120b, slate #2e6f8e, pale panels #e3ecf0; night #10191e
+   TYPE Noto Serif JP 700 display + Noto Sans JP
+   LAYOUT laptop: title + conclusion left, chart panel right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5359,#a9b6bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#17252c);--rule:light-dark(#c9d3d8,#2b3b43);--quiet:light-dark(#9fb1ba,#4f6570)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px}
+h1,h2{font-family:"Noto Serif JP",serif;letter-spacing:-.01em;line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);margin:14px 0 10px}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:17px;margin:22px 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.lead{font-size:17px;max-width:38em}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--panel);padding:22px 22px 18px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel p.sub{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;gap:10px 12px;align-items:center;position:relative}
+.bars .nm{font-size:14px;line-height:1.35}
+.bars .nm small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px}
+.fill{height:100%;background:var(--quiet)}
+.fill.hi{background:var(--red)}
+.fill.mid{background:var(--slate)}
+.chance{position:absolute;top:-6px;bottom:-6px;left:33.3%;border-left:2px dashed var(--ink);opacity:.55}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.toc{display:flex;gap:6px 18px;overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);font-size:14px;white-space:nowrap;background:var(--bg)}
+.toc a{color:var(--ink);text-decoration:none;flex:none}
+.toc a:hover,.toc a:focus-visible{color:var(--red);text-decoration:underline}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}
+section.band{border-bottom:1px solid var(--rule)}
+section .wrap{max-width:860px}
+section a{color:var(--slate)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--panel);padding:16px 18px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;font-size:15px}
+#mat .wrap{max-width:1180px}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.rank span{background:var(--panel);padding:4px 10px;font-size:14px}
+.rank i{font-style:normal;color:var(--mute)}
+.ans{border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:16px 0}
+ol{padding-left:1.4em}
+code{font-size:14px;background:var(--panel);padding:1px 5px;overflow-wrap:anywhere}
+.src li{font-size:15px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bars{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+
+.pair{display:grid;grid-template-columns:max-content minmax(0,1fr) 5.2em;gap:6px 12px;align-items:center}
+.pair .nm{font-size:14px;line-height:1.3;grid-row:span 2}
+.pair .bar{height:18px;position:relative}
+.pair .f{height:100%;background:var(--slate)}
+.pair .f.d{background:var(--red)}
+.pair .f.x{background:repeating-linear-gradient(45deg,var(--red) 0 6px,transparent 6px 12px)}
+.pair .nm small{display:block;color:var(--mute);font-size:13px}
+.pair .v{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 0 0}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+figure.fig{margin:14px 0;border:1px solid var(--rule);background:#fff}
+figure.fig img{display:block;width:100%;height:auto}
+.sub{margin-top:8px}
+.sub h3{font-size:19px;margin:28px 0 8px}
+#m2 .wrap{max-width:1180px}
+#m2 table{font-size:14px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em}}
+
+.stk{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 12px;align-items:center}
+.stk .nm{font-size:14px;line-height:1.3}
+.stk .bar{display:flex;height:26px;font-size:12px;font-weight:700;color:#fff}
+.stk .bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.stk .y{background:var(--slate)}.stk .n{background:var(--quiet);color:var(--ink)}.stk .r{background:var(--red)}
+p.cap{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <span class="tab">AIプログラミングラボ2026</span>
+      <h1>第5回 学びレポート<br>試して、比べる</h1>
+      <p class="meta">2026年12月8日（火）・HILO</p>
+      <p class="lead">点火時期と EGR 率を一つずつ変え、13B → 8C の燃費向上の内訳を分け、点火マップの版の差が本物かを確かめました。AI サロゲート・物理＋ML・AI による最適化・LLM による次の試験の提案まで試しました。いちばんの学びは、<b>1回の比較の結論は当てにならない</b>ことと、<b>AI の最適点は制約の境界ぎりぎりにある</b>ことです。</p>
+    </div>
+    <figure class="panel" style="margin:0">
+      <h2>本当に 0.9% 良い版でも、3回ずつでは判定が割れた</h2>
+      <p class="sub">点火マップ v1.0 と v1.1 を3回ずつ測る実験を 200回やり直した結果</p>
+      <div class="stk">
+        <div class="nm">同じ日に<br>交互に測る</div><div class="bar"><span class="y" style="width:44.5%">良い 89</span><span class="n" style="width:55.5%">言えない 111</span></div>
+        <div class="nm">別の日に<br>まとめて測る</div><div class="bar"><span class="y" style="width:60%">良い 120</span><span class="n" style="width:35%">言えない 70</span><span class="r" style="width:5%">10</span></div>
+      </div>
+      <div class="key"><span><i style="background:var(--slate)"></i>「v1.1 が良い」</span><span><i style="background:var(--quiet)"></i>「言えない」</span><span><i style="background:var(--red)"></i>逆の結論</span></div>
+      <p class="note">別の日にまとめて測ると、日による差（約 0.8%）が版の差に混ざり、10回は逆の結論になりました。回数を増やしても減りません。数値はすべて合成です。</p>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#s0">概要</a><a href="#mat">資料</a><a href="#m1">① 比べ方</a><a href="#m2">② 自分のモデル</a><a href="#m3">③ 予想と違ったこと</a><a href="#m4">④ 次に試したいこと</a><a href="#m5">⑤ 今日の問い</a><a href="#gh">GitHub</a><a href="#src">出典</a>
+</nav>
+
+<section class="band" id="s0"><div class="wrap">
+<h2>概要</h2>
+<p>今日のテーマは「試して、比べる」でした。前回立てた失敗の原因の候補を、条件を一つだけ変えて比べることで確かめます。比べる前に基準（ベースライン）を測ること、同じテストデータ・同じ指標で比べること、コード・データ・Parameter・seed・指標を記録に残すこと、そして「その差は本物か」を疑うことを学びました。記録には MLflow、プロンプトの比較には Promptfoo、版の固定には Hugging Face の revision が使えます。</p>
+<p>演習では、MX-30 Rotary-EV の発電用ロータリーエンジン 8C 型をモデルにした「ロータリー発電エンジンの台上試験ラボ」を Colab で動かしました。点火時期と EGR 率を一つずつ変えて比べ、13B → 8C の燃費向上の内訳を分け、点火マップの版の差が本物かを確かめました。さらに、台上試験の代わりに予測する AI サロゲートモデルを作り、物理＋ML（グレーボックス）、AI による最適化、LLM による次の試験の提案まで試しました。</p>
+<p>いちばんの学びは、<strong>1回の比較の結論は当てにならない</strong>ということです。本当に 0.9% 良い点火マップでも、3回ずつ測って「差がある」と言えたのは 200回中 89回でした。別の日にまとめて測ると、10回は逆の結論を出しました。もう1つは、<strong>AI の最適点は制約の境界ぎりぎりにある</strong>ことです。境界付近の判定が少し外れるだけで、AI が選んだ点は台上で制約違反になりました。</p>
+
+</div></section>
+<section class="band" id="mat"><div class="wrap">
+<h2>予習と講座の資料</h2>
+<p>講義の前後に、次の資料を作って使いました。</p>
+<ul>
+<li><a href="https://claude.ai/artifact/VJx85DSwYMLDuYQbBghzky"><strong>第5回 マンガ解説</strong></a>：ユウとソラ先生の会話で、全8話。一度に変えるのは一つだけ、比べるために残す5つの記録、質問セット × 条件の表、Hugging Face の revision、MLflow と Promptfoo、「その差は本物か」の順です。第4回の RL ラボの「RL 11.52 秒・MPPI 11.64 秒の 0.12 秒差は本物か」を例にしています。</li>
+<li><a href="https://claude.ai/artifact/T9enPH2kjvZTs7pfjBAiua"><strong>第5回「試して、比べる」デモ案</strong></a>：演習で作るデモの案をまとめたドキュメント。ここからロータリーエンジンの台上試験ラボを作りました。</li>
+<li><a href="https://colab.research.google.com/drive/1jOfcU1PoKmzpkyicsgGG4PWEbq4FfEDS"><strong>ロータリー発電エンジンの台上試験ラボ（Colab 最終版）</strong></a>：① 1回試験する → ② 一つだけ変える → ③ 13B → 8C どれが効いた？ → ④ その差は本物か → ⑤ AI サロゲートモデル → ⑥ LLM が次の試験を提案 → ⑦ MLflow → ⑧ Gradio アプリ、の順にセルごとに確かめるノートブックです。</li>
+<li><a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day5/rotary_lab/app/docs/ADR-001_%E7%89%A9%E7%90%86%EF%BC%8BML%E3%82%B5%E3%83%AD%E3%82%B2%E3%83%BC%E3%83%88.md"><strong>ADR-001：物理＋ML サロゲート</strong></a>：サロゲートモデルの精度を上げる方法として、なぜ物理＋ML を選んだか、他に検討した9案と採らなかった理由、実測の表を残した設計判断の記録です。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m1"><div class="wrap">
+<h2>① 今日知った比べ方</h2>
+<ul>
+<li><strong>一度に変えるのは一つだけ</strong>：モデル・前処理・テストデータをまとめて変えると、良くなっても「どれが効いたか」が分かりません。比べる前提は同じテストデータ・同じ指標で、先に基準（ベースライン）を測っておきます。</li>
+<li><strong>比べるために残す5つ</strong>：コード（Git のコミット・Notebook の版）、データの版、Parameter・Prompt、乱数シード・環境、指標と出力の例です。残さないと、同じ条件で比べられず、結果も再現しません。</li>
+<li><strong>seed で結果が揺れる</strong>：同じ設定でも乱数シードで結果が変わります。深層強化学習は特にばらつきが大きく、統計的な比較なしには新しい手法が本当に良いか判断しにくい、と指摘されています（Henderson ほか 2018）。</li>
+<li><strong>生成AIは「質問セット × 条件」の表で比べる</strong>：同じ質問セットを条件を変えて流し、表で並べます。合計点が同じでも、行ごとに見ると崩れる質問が条件ごとに違います（Promptfoo）。</li>
+<li><strong>版を固定する</strong>：Hugging Face のモデルもデータも Git で版管理され、公開後も更新されます。<code>revision=</code> でコミットを指定すると、同じ版で比べられます。</li>
+<li><strong>実験を支える OSS</strong>：MLflow（Tracking で1回分ずつ記録）、Promptfoo（質問セット × 条件の表を自動で作る）です。</li>
+<li><strong>その差は本物か</strong>：複数回試して、揺れの幅より大きな差かを確かめます（統計的検定・信頼区間）。本番では A/B テストで比べます。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m2"><div class="wrap">
+<h2>② 自分のモデルについて分かったこと</h2>
+<div class="sub"><h3>ロータリー発電エンジンの台上試験ラボ（第5回デモ）</h3>
+<p>MX-30 Rotary-EV の発電用ロータリーエンジン 8C 型をモデルにした簡易シミュレータです。点火時期 [deg BTDC] と冷却 EGR 率 [%] を変えて台上試験し、燃費（BSFC [g/kWh]、小さいほど良い）と燃焼重心 CA50 を見ます。ノック・筒内最高圧 75 bar・排気温度 850℃・燃焼変動 COV 5%・低負荷の EGR 22% という制約を守ることが前提です。台上試験には計測のばらつき（約 0.5%）と日による差（約 0.8%）を入れてあります。数値はすべて合成です。</p>
+</div>
+<div class="sub"><h3>一つだけ変えると、間違った結論を出しそうになる</h3>
+<p>中出力（3500 rpm・負荷 65%）で、基準（点火 15° BTDC・EGR 0%）から一つずつ変えました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>変えたもの</th>
+<th>BSFC [g/kWh]</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>基準（点火 15°・EGR 0%）</td>
+<td>235.9</td>
+<td>燃焼重心 18° ATDC</td>
+</tr>
+<tr class="even">
+<td>EGR 率だけ 15%</td>
+<td>249.5</td>
+<td>約 6% 悪化。着火が遅れて燃焼重心が 28° まで遅れた</td>
+</tr>
+<tr class="odd">
+<td>点火時期だけ 27°</td>
+<td>—</td>
+<td>ノックと筒内圧の上限を破る</td>
+</tr>
+<tr class="even">
+<td>両方（点火 27°・EGR 15%）</td>
+<td>227.3</td>
+<td>約 3.6% 良くなる。燃焼重心は 16° に戻る</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img src="figures/fig1_sweep.png" alt="図1 点火時期を振ったときの BSFC（EGR 0% と 15%）" loading="lazy"></figure>
+<p class="cap">図1：点火時期を振ったときの BSFC（EGR 0% と 15%）</p>
+<p>一つずつ見ると「EGR は悪い」「進角は使えない」と誤解しかねません。点火時期と EGR 率には交互作用があり、特許の「EGR 率が高いほど点火を進角する」はこのことでした。「一つだけ変える」は原因を分けるための基本ですが、交互作用がある因子は組み合わせても試す必要があります。</p>
+</div>
+<div class="sub"><h3>どれが効いた？ 仕様差を先に切り出す</h3>
+<p>技報では、8C 型のユニット燃費は 13B 型比で最大 25% 向上しました。ただし 13B と 8C は寸法も排気量（1308 cc と 830 cc）も違います。そこで、寸法・排気量だけ 8C にした「8C の寸法に 13B の技術」を基準にして、改良を一つずつ入れました（同じ発電出力の3運転点、点火時期と EGR 率は制約内で最適に合わせてから比較）。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>区分</th>
+<th>条件</th>
+<th>BSFC</th>
+<th>燃費向上</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>基準</td>
+<td>13B 相当</td>
+<td>295.6</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>仕様差</td>
+<td>寸法・排気量だけ 8C に</td>
+<td>263.8</td>
+<td>+12.1%</td>
+</tr>
+<tr class="odd">
+<td>改良</td>
+<td>圧縮比 10.0 → 11.9 だけ</td>
+<td>249.9</td>
+<td>+5.6%</td>
+</tr>
+<tr class="even">
+<td>改良</td>
+<td>ポート噴射 → 直噴 だけ</td>
+<td>258.1</td>
+<td>+2.2%</td>
+</tr>
+<tr class="odd">
+<td>改良</td>
+<td>冷却 EGR を追加 だけ</td>
+<td>249.7</td>
+<td>+5.6%</td>
+</tr>
+<tr class="even">
+<td>改良</td>
+<td>点火プラグ 2本 → L側 1本 だけ</td>
+<td>261.5</td>
+<td>+0.9%</td>
+</tr>
+<tr class="odd">
+<td>改良まとめ</td>
+<td>改良4つまとめて（＝8C 相当）</td>
+<td>228.1</td>
+<td>+15.6%</td>
+</tr>
+<tr class="even">
+<td>全体</td>
+<td>13B 相当 → 8C 相当</td>
+<td>228.1</td>
+<td>+29.6%</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img src="figures/fig2_which.png" alt="図2 13B → 8C の燃費向上の内訳" loading="lazy"></figure>
+<p class="cap">図2：13B → 8C の燃費向上の内訳</p>
+<p>全体 +29.6% のうち +12.1% は仕様差でした。仕様差を差し引かないと、改良の効果を倍近くに見積もってしまいます。また、1つずつ入れた効果の合計（+14.3%）と、まとめて入れた効果（+15.6%）は一致しませんでした。圧縮比は、ノックを抑える直噴・冷却 EGR と組み合わせて初めて効き切ります。<strong>「改良の効果」の数字は、何を基準にそろえたかで変わる</strong>ので、比べるときは基準を書いておく必要があります。</p>
+</div>
+<div class="sub"><h3>その差は本物か（点火マップ v1.0 と v1.1）</h3>
+<p>点火マップは JSON ファイルで、中身のハッシュ（revision）で版を固定しました。v1.1 は v1.0 より本当は約 0.9% 良い（シミュレータだから分かる）という設定で、同じ実験を 200回やり直しました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>測り方</th>
+<th>「v1.1 が良い」</th>
+<th>「言えない」</th>
+<th>「v1.0 が良い」（逆の結論）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>同じ日に交互に3回ずつ</td>
+<td>89回</td>
+<td>111回</td>
+<td>0回</td>
+</tr>
+<tr class="even">
+<td>別の日にまとめて3回ずつ</td>
+<td>120回</td>
+<td>70回</td>
+<td><strong>10回</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img src="figures/fig3_redo_sameday.png" alt="図3 同じ日に交互に測ったときの 200回の結果" loading="lazy"></figure>
+<p class="cap">図3：同じ日に交互に測ったときの 200回の結果</p>
+<figure class="fig"><img src="figures/fig3b_redo_sepdays.png" alt="図3b 別の日にまとめて測ったときの 200回の結果" loading="lazy"></figure>
+<p class="cap">図3b：別の日にまとめて測ったときの 200回の結果</p>
+<p>本物の差でも、3回ずつでは半分以上「言えない」になりました。5回ずつなら約9割で差が出ます。別の日にまとめて測ると、日による差（約 0.8%）が版の差に混ざり、逆の結論が出ます。こちらは回数を増やしても減りません。<strong>回数より先に、測り方（交互に測る）をそろえる</strong>ことが大事でした。</p>
+<p>さらに、v1.2 は燃費だけ見ると一番良いのに、高出力でノックと筒内圧の上限、低出力で EGR のデポジット上限を破っていました。燃費の数字だけで版を選ぶと、使えない版を選んでしまいます。</p>
+</div>
+<div class="sub"><h3>AI サロゲートモデル：その精度差は本物か</h3>
+<p>台上試験のデータ（v1：240点、v2：400点）から、燃費と制約値を一瞬で予測するサロゲートモデルを作りました。評価は版によらない固定のテストデータ（264点）での燃費 RMSE と、制約の判定の正解率（特に境界 ±10% 付近）・見逃し（本当は違反なのに OK と予測した点）です。</p>
+<p>基準（ランダムフォレスト・基本の特徴量・v1・seed 0）から一つずつ変えました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>変えたもの</th>
+<th>燃費 RMSE [g/kWh]</th>
+<th>境界付近の正解率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ランダムフォレスト・基本の特徴量</td>
+<td>23.1</td>
+<td>77%</td>
+</tr>
+<tr class="even">
+<td>特徴量だけ ＋物理（推定燃焼重心）</td>
+<td>12.1</td>
+<td>87%</td>
+</tr>
+<tr class="odd">
+<td>ガウス過程＋物理・v1 → v2</td>
+<td>2.8 → 2.6</td>
+<td>93%</td>
+</tr>
+</tbody>
+</table></div>
+<p>「物理の特徴量」は、特許の「EGR 率が高いほど着火が遅れる」を式にした推定燃焼重心です。ドメイン知識を1つ渡すだけで RMSE が半分になりました。</p>
+<p>モデルの差が本物かは、seed を5つ変えて学習し直して確かめました。ランダムフォレストと勾配ブースティングの RMSE の差（＋物理・v2）は +2.97（95% 区間 +2.86〜+3.07）で、区間が 0 をまたがないので seed の揺れより大きい本物の差です。</p>
+<figure class="fig"><img src="figures/fig6_seed.png" alt="図4 seed を変えて学習し直したときの RMSE" loading="lazy"></figure>
+<p class="cap">図4：seed を変えて学習し直したときの RMSE</p>
+<p>新しいライブラリとアンサンブルも、同じ物差しで比べました（＋物理・v2）。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>モデル</th>
+<th>燃費 RMSE</th>
+<th>ランダムフォレストとの差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ランダムフォレスト（基準）</td>
+<td>10.4</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>LightGBM</td>
+<td>9.2</td>
+<td>seed の揺れの範囲</td>
+</tr>
+<tr class="odd">
+<td>CatBoost</td>
+<td>5.2</td>
+<td>本物の差</td>
+</tr>
+<tr class="even">
+<td>ガウス過程</td>
+<td>2.6</td>
+<td>単体で最良</td>
+</tr>
+<tr class="odd">
+<td>アンサンブル（4つの平均）</td>
+<td>5.9</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>アンサンブル（上位2つ＝GP＋CatBoost の平均）</td>
+<td>3.3</td>
+<td>本物の差</td>
+</tr>
+<tr class="odd">
+<td>アンサンブル（スタッキング）</td>
+<td>6.4</td>
+<td>見逃しは1点と最少</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>アンサンブルは一番良い単体（GP）を超えませんでした。</strong> 弱いメンバーを等しく平均すると、良いメンバーの精度が薄まります。</p>
+</div>
+<div class="sub"><h3>物理＋ML（グレーボックス）：外挿で効く</h3>
+<p>「サロゲートモデル」はモデルの種類ではなく、台上の代わりに予測するという役割の名前です。そこで、モデルを替えるのではなく、教科書レベルの物理式で大筋を出し、ML（GP か CatBoost）は台上の結果と式の「ずれ」だけを学ぶ形を試しました（seed 5つ、毎回学習データを選び直し、燃費 RMSE）。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>場面</th>
+<th>GP</th>
+<th>物理式だけ</th>
+<th>物理＋ML（GP）</th>
+<th>台上ばらつき（天井）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>通常（360点）</td>
+<td>2.72</td>
+<td>21.93</td>
+<td><strong>2.61</strong>（本物の差）</td>
+<td>1.84</td>
+</tr>
+<tr class="even">
+<td>少データ（40点）</td>
+<td>6.14</td>
+<td>21.93</td>
+<td><strong>5.92</strong>（seed の揺れの範囲）</td>
+<td>1.84</td>
+</tr>
+<tr class="odd">
+<td>外挿（高出力を学習しない）</td>
+<td>9.00</td>
+<td>26.22</td>
+<td><strong>7.04</strong>（本物の差）</td>
+<td>1.78</td>
+</tr>
+</tbody>
+</table></div>
+<p>物理式だけでは RMSE 22〜26 とランダムフォレストより悪いのに、ML と組むと効きました。外挿では危ない見逃しも 2.0 → 0.2 に減りました。式に必要なのは「正確さ」ではなく「形（どちらに曲がるか）」です。ただし、どのモデルも台上ばらつき（約 1.8）より下には行きません。精度には天井があり、それは計測のばらつきで決まります。また、このデモのシミュレータ自体が単純な物理モデルなので、物理式に有利です。実機では効き目が小さい可能性があります（ADR-001 に記録）。</p>
+</div>
+<div class="sub"><h3>境界付近で判定を外す：AI で最適化 → 台上で確かめる</h3>
+<p>MLP（＋物理・v2）は、制約の判定の正解率が全体で 98.5%、境界付近で 93.3% でした。数字だけ見ると十分に見えます。</p>
+<figure class="fig"><img src="figures/fig4_parity.png" alt="図5 予測と実測の BSFC。黄色が制約の境界付近（±10%）、× が判定を外した点" loading="lazy"></figure>
+<p class="cap">図5：予測と実測の BSFC。黄色が制約の境界付近（±10%）、× が判定を外した点</p>
+<p>ところが、このモデルで制約の余裕 0% のまま最適化すると、AI が選んだ点は台上で<strong>制約違反</strong>になりました。中出力の地図で見ると、燃費の良い領域（黄色）を本当の制約の境界（赤線）が斜めに切っていて、最適点はその境界ぎりぎりにあります。AI が予測した境界（黄色の破線）が本当の境界から少しずれるだけで、選んだ点が違反側に入ります。</p>
+<figure class="fig"><img src="figures/fig5_map.png" alt="図6 中出力の AI の燃費予測と制約の境界（赤＝本当の境界、黄色の破線＝AI が予測した境界、◆＝本当の最適）" loading="lazy"></figure>
+<p class="cap">図6：中出力の AI の燃費予測と制約の境界（赤＝本当の境界、黄色の破線＝AI が予測した境界、◆＝本当の最適）</p>
+<p>余裕を 5% 持たせると、台上でも OK になりました（最適との差は少し広がる）。<strong>全体の正解率が高くても、効くのは境界付近の数点の当たり外れ</strong>です。サロゲートモデルの評価には、境界付近の正解率と見逃しを入れる必要があります。</p>
+</div>
+<div class="sub"><h3>LLM に次の試験を提案させる</h3>
+<p>これまでの試験結果を LLM に渡し、次に試す点火時期 × EGR 率と理由を JSON で答えさせます。プロンプトは3つの版（v1 試験結果だけ、v2 ＋制約と特許の知識、v3 ＋サロゲートモデルの予測と不確かさ）を一つずつ足して比べる作りです。LLM を使わない提案者とも、同じ初期3点・同じ提案回数で比べます。</p>
+<ul>
+<li><strong>サロゲートモデル任せ</strong>（事前の 240点のデータあり）：3運転点とも1回目で最適との差 0.03% 以内・違反 0。</li>
+<li><strong>ベイズ最適化（BoTorch）</strong>：5回で最適との差 約 1.1〜1.7%、8回で 0.36% まで近づくが、境界を探りに行くので違反試験が平均2〜3回。</li>
+<li><strong>ランダム</strong>：5回のうち1〜5回が制約違反。</li>
+</ul>
+<p>ゼロから学ぶ方法は、少ない予算では「安全に探る」のが苦手でした。実機なら違反試験は危ない試験なので、予算と安全のどちらを重く見るかで選び方が変わります。Gemini は無料枠の上限（429）で止まることがあり、Claude・ローカル LLM・サロゲートモデル任せの順に自動で切り替える作りにしました。どの提案者が答えたかは MLflow に残ります。</p>
+</div>
+<div class="sub"><h3>Colab で質問して確かめたこと</h3>
+<p>Colab で動かしながら、次の点を質問して確かめました。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>質問</th>
+<th>確かめたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>その精度差は本物か</td>
+<td>seed を変えて学習し直し、差の 95% 区間が 0 をまたぐかで判定する。RF と勾配ブースティングの差 +2.97 は本物、LightGBM と RF の差は揺れの範囲</td>
+</tr>
+<tr class="even">
+<td>境界付近の図は何を見ているか</td>
+<td>予測と実測の散布図で、黄色が制約の境界 ±10% の点、× が判定を外した点。外れは境界付近に集まる</td>
+</tr>
+<tr class="odd">
+<td>制約の境界マップの読み方</td>
+<td>赤線が本当の制約の境界、黄色の破線が AI の予測した境界、◆ が本当の最適。最適点は境界ぎりぎりにあるので、2本の線のずれがそのまま違反になる</td>
+</tr>
+</tbody>
+</table></div>
+<p>動かす途中では、次のつまずきもありました。どれもモデルではなく、実験を回す環境の問題でした。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>原因</th>
+<th>直したこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MLflow で「attempt to write a readonly database」</td>
+<td>ランタイムを再起動せずに最初のセルをやり直し、MLflow の記録 DB があるアプリのフォルダごと消して展開し直した。開いたままの接続が読み取り専用になった</td>
+<td>記録 DB をアプリのフォルダの外（<code>/content/mlflow_rotary/</code>）に置く。書き込めないときは警告1行で MLflow なしで続ける</td>
+</tr>
+<tr class="even">
+<td>TabPFN のセルが数十分進まない</td>
+<td>CPU ランタイムだった。TabPFN-3.5 は大きなモデルで、CPU だと1回に数十分かかり、その間何も表示しない</td>
+<td>GPU の有無をセルの最初に表示し、GPU が無ければ自動で飛ばす。試運転と1モデル 240 秒の上限を入れ、ほかのモデルの結果は必ず出す</td>
+</tr>
+<tr class="odd">
+<td>Gemini が 429</td>
+<td>無料枠・回数の上限</td>
+<td>長いエラーの代わりに1行の案内を出し、Claude・ローカル LLM に切り替える</td>
+</tr>
+<tr class="even">
+<td>物理＋ML のセルが止まって見える</td>
+<td>GP を 5モデル × 3場面 × seed 5つ、75回学習し直す（CPU で3〜5分）。その間表示が無かった</td>
+<td>高速モード（重い「通常」だけ seed 3つ）と、経過・残り時間の表示を入れた</td>
+</tr>
+</tbody>
+</table></div>
+<p>「止まっている」のか「遅いだけ」なのかは、進み具合が表示されないと見分けられません。比べる実験は回数が多いので、時間の見積もりと進み具合の表示も、実験の設計の一部だと分かりました。</p>
+
+</div>
+</div></section>
+<section class="band" id="m3"><div class="wrap">
+<h2>③ 予想と違ったこと（実装中に気になったこと）</h2>
+<ul>
+<li><strong>3回ずつ測っても、本物の差の半分以上は「言えない」</strong>：0.9% の差なら3回で見えると思っていましたが、見えたのは 200回中 89回でした。別の日にまとめて測ると、逆の結論まで出ました。</li>
+<li><strong>アンサンブルは単体の GP に勝てなかった</strong>：混ぜれば良くなると思っていましたが、弱いメンバーが良いメンバーを薄めました。新しいもの・混ぜたものが必ず勝つわけではありません。</li>
+<li><strong>物理式だけはランダムフォレストより悪いのに、ML と組むと一番効いた</strong>：特に学習していない高出力（外挿）で効きました。</li>
+<li><strong>正解率 98.5% のモデルでも、最適化した点は違反した</strong>：精度の数字と「使えるか」は別の物差しでした。</li>
+<li><strong>燃費が一番良い版（v1.2）は使えない版だった</strong>：1つの指標だけで比べると、制約という前提を見落とします。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m4"><div class="wrap">
+<h2>④ 次に試したいこと</h2>
+<ul>
+<li>第4回の RL ラボで、seed だけ変えてベストラップの揺れを測り、RL と MPPI の 0.12 秒差が本物かを確かめる。</li>
+<li>LLM の提案を、プロンプトの版（v1・v2・v3）と提案者（Claude・ローカル LLM・ベイズ最適化）で seed を変えて総当たりし、版ごとの良し悪しを MLflow で比べる。</li>
+<li>GPU ランタイムで TabPFN を動かし、少データ（40点）の場面に加える。</li>
+<li>物理＋ML の GP の不確かさを、ベイズ最適化（能動学習）に渡す。</li>
+<li>第6回：Optuna で点火時期と EGR 率を自動で探索し、制約を守る最適マップを作る。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m5"><div class="wrap">
+<h2>⑤ 今日の問い「何を一つ変えて、何が変わりましたか？」</h2>
+<ol type="1">
+<li><strong>サロゲートモデルの特徴量だけを変えた</strong>：ランダムフォレストに推定燃焼重心（物理の特徴量）を1つ足しただけで、燃費 RMSE が 23.1 から 12.1 に半減し、境界付近の正解率が 77% から 87% に上がりました。モデルを替えるより、ドメイン知識を渡すほうが効きました。</li>
+<li><strong>最適化の余裕だけを変えた</strong>：同じ MLP で、制約の余裕を 0% から 5% にすると、AI が選んだ点が台上で「違反あり」から「OK」になりました。</li>
+<li><strong>測り方だけを変えた</strong>：同じ点火マップの比較で、同じ日に交互に測るのを、別の日にまとめて測るのに変えると、200回中 10回が逆の結論になりました。</li>
+</ol>
+<p>3つに共通するのは、<strong>一つだけ変えて、その差が揺れより大きいかを確かめないと、何が効いたのか言えない</strong>ということです。</p>
+
+</div></section>
+<section class="band" id="gh"><div class="wrap">
+<h2>成果物を GitHub に登録</h2>
+<p>第5回の成果物（ロータリー発電エンジンの台上試験ラボのコード一式・Colab ノートブック・設計判断の記録 ADR-001・マンガ解説、このレポート）を GitHub の Day5 フォルダに登録しました。ノートブックは実行結果を消してあり、Colab の最終版と同じです。図はレポートと同じ figures フォルダに置いています。変更点と理由は改訂履歴にまとめ、README には中身・動かし方・主な結果を書いて、ほかの人が見ても分かるようにしました。</p>
+<ul>
+<li>フォルダ：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day5">Day5</a></li>
+<li>改訂履歴：<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day5/%E6%94%B9%E8%A8%82%E5%B1%A5%E6%AD%B4.md">改訂履歴.md</a></li>
+</ul>
+
+</div></section>
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<div class="sub"><h3>講座資料・自作の学習教材</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/VJx85DSwYMLDuYQbBghzky">第5回 マンガ解説</a></li>
+<li><a href="https://claude.ai/artifact/T9enPH2kjvZTs7pfjBAiua">第5回「試して、比べる」デモ案</a></li>
+<li><a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day5/rotary_lab/app/docs/ADR-001_%E7%89%A9%E7%90%86%EF%BC%8BML%E3%82%B5%E3%83%AD%E3%82%B2%E3%83%BC%E3%83%88.md">ADR-001：物理＋ML サロゲート</a></li>
+</ul>
+</div>
+<div class="sub"><h3>講義で紹介された文献</h3>
+<ul>
+<li>Henderson ほか（2018）"Deep Reinforcement Learning that Matters"（AAAI 2018、arXiv:1709.06560）</li>
+<li>Zaharia ほか（2018）"Accelerating the Machine Learning Lifecycle with MLflow"（IEEE Data Engineering Bulletin）</li>
+<li>Promptfoo（promptfoo.dev）</li>
+<li>Hugging Face Hub のモデル・データの版管理（revision）</li>
+</ul>
+</div>
+<div class="sub"><h3>演習（ロータリー発電エンジンの台上試験ラボ）</h3>
+<ul>
+<li>ノートブック：<a href="https://colab.research.google.com/drive/1jOfcU1PoKmzpkyicsgGG4PWEbq4FfEDS">rotary_lab_colab.ipynb（Colab 最終版）</a>・<a href="https://github.com/mizuno0522/aiprogramming/blob/main/Day5/rotary_lab/notebook/rotary_lab_colab.ipynb">GitHub</a></li>
+<li>コードと README：<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day5/rotary_lab/app">Day5/rotary_lab/app</a></li>
+<li><a href="https://origin.wwwmazdacom.mazda.com/globalassets/en/assets/innovation/technology/gihou/2023/files/2023_no010.pdf">マツダ技報 No.40（2023）新型ロータリーエンジン 8C 型の燃焼技術</a>：13B → 8C の改良、ユニット燃費は 13B 型比で最大 25% 向上</li>
+<li><a href="https://www.mazda.com/globalassets/ja/assets/innovation/technology/gihou/2023/files/2023_no011.pdf">マツダ技報 No.40（2023）新型ロータリーエンジン 8C 型の開発（構造系技術）</a>：寸法、発電専用の運転マップ</li>
+<li><a href="https://patents.google.com/patent/JP2023078856A/ja">特開2023-078856（特許7750057）ロータリーエンジン</a>：EGR 率が高いほど点火を進角し、燃焼重心を ATDC 10〜30° に置く</li>
+<li>国交省のリコール届出（RX-8、平成28年・29年）と、ディーゼル車のリコール（2018年）：排気温度・筒内最高圧・低負荷の EGR の上限を制約にした根拠</li>
+<li>Prior Labs：<a href="https://docs.priorlabs.ai/how-to-access-gated-models">TabPFN のゲート付きモデルの使い方</a></li>
+<li>図は、デモのコード（engine.py・experiments.py・surrogate.py・viz.py）を手元で実行して書き出しました。数値はすべて合成です。</li>
+</ul>
+</div>
+</div></section>
+
+<footer>AIプログラミングラボ2026・第5回 振り返りメモ</footer>
+</body>
+</html>
