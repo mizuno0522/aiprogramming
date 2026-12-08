@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第5回 マンガ解説</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study manga, playful but accurate
+   IDEA a printed Japanese manga chapter (day 5: try and compare): white sheets, ink panels, screentone, speech bubbles
+   PICTURE the panels themselves, two original characters drawn in ink (ユウ the learner, ソラ先生 the mentor)
+   COLOUR paper white, ink black, one red for keywords; night = inverted paper
+   TYPE Dela Gothic One for chapter titles and SFX + Zen Maru Gothic for dialogue
+   LAYOUT webtoon column of manga pages, 2-col panel grid on wide screens, single column under 560px */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#0c0c0e);--paper:light-dark(#ffffff,#18181b);--ink:light-dark(#111111,#efefea);--red:light-dark(#d7261b,#ff6a5a);--soft:light-dark(#f1f0ec,#232327);--mute:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:14px;margin-bottom:22px}
+.ch{background:var(--ink);color:var(--paper);padding:10px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch b{font:400 15px "Dela Gothic One",sans-serif;color:var(--red);background:var(--paper);padding:2px 8px}
+.ch h2{margin:0;font:400 clamp(20px,4.6vw,28px)/1.2 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.p{border:3px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:9px;padding:12px 12px 0;position:relative;overflow:hidden}
+.p.w{grid-column:1/-1}
+.p.tone{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:6px 6px}
+.b{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:8px 14px;max-width:88%;font-weight:700;font-size:15.5px;line-height:1.55;position:relative}
+.b.y{align-self:flex-start}
+.b.s{align-self:flex-end}
+.b.y::after,.b.s::after{content:"";position:absolute;bottom:-11px;width:14px;height:14px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.b.y::after{left:26px;transform:skewX(25deg) rotate(45deg)}
+.b.s::after{right:26px;transform:skewX(-25deg) rotate(45deg)}
+.b.shout{border-radius:6px;border-width:3px;font-size:17px}
+.n{background:var(--ink);color:var(--paper);padding:7px 12px;font-size:14px;line-height:1.55;align-self:flex-start;max-width:100%}
+.n.l{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.src{font-size:13px;color:var(--mute);line-height:1.5}
+em{font-style:normal;color:var(--red)}
+.stage{display:block;width:100%;height:auto;margin-top:auto}
+.f{border:2px solid var(--ink);background:var(--paper);padding:10px}
+.big{font:400 clamp(22px,5vw,30px)/1.15 "Dela Gothic One",sans-serif}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.era{border:2.5px solid var(--ink);padding:10px;text-align:center;background:var(--paper)}
+.era .v{font:400 15px "Dela Gothic One",sans-serif}
+.era .k{font:400 clamp(18px,4vw,24px)/1.2 "Dela Gothic One",sans-serif;color:var(--red);margin:4px 0}
+.era .d{font-size:13px;line-height:1.45}
+.eq{display:grid;gap:8px}
+.eq div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.eq span{border:2px solid var(--ink);padding:3px 9px;background:var(--paper)}
+.eq .r{background:var(--red);color:#fff;border-color:var(--red)}
+.eq i{font-style:normal;font:400 14px "Dela Gothic One",sans-serif;width:3.4em}
+code,pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0;background:var(--ink);color:var(--paper);padding:12px 14px;overflow-x:auto}
+pre .c{color:color-mix(in srgb,var(--paper) 60%,var(--red))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:700}
+td code{font-size:12.5px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow div{border:2.5px solid var(--ink);padding:8px;background:var(--paper);font-size:13px;line-height:1.45}
+.flow div b{display:block;font:400 15px/1.25 "Dela Gothic One",sans-serif;margin-bottom:3px}
+.flow div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--red);color:var(--red);font-weight:900;padding:2px 10px;border-radius:99px}
+.hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hf div{border:2.5px solid var(--ink);padding:10px;background:var(--paper);font-size:13.5px;line-height:1.5}
+.hf h3{margin:0;font:400 19px "Dela Gothic One",sans-serif}
+.hf .q{color:var(--red);font-weight:900}
+.hf code{display:block;font-size:12px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hf ul{margin:0;padding-left:1.1em}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sched div{border:2px solid var(--ink);padding:7px;font-size:12.5px;line-height:1.4;background:var(--paper)}
+.sched div b{display:block;font:400 14px "Dela Gothic One",sans-serif}
+.sched div.now{background:var(--ink);color:var(--paper)}
+.sched div.now b{color:var(--red)}
+.cover{grid-column:1/-1;border:4px solid var(--ink);position:relative;overflow:hidden;background:var(--paper)}
+.cover svg{display:block;width:100%;height:auto}
+.cover .t{position:absolute;left:0;right:0;top:0;padding:16px 18px}
+.cover .lab{font:900 14px "Zen Maru Gothic",sans-serif;background:var(--ink);color:var(--paper);display:inline-block;padding:3px 10px}
+.cover h1{margin:8px 0 0;font:400 clamp(26px,6.4vw,46px)/1.12 "Dela Gothic One",sans-serif;letter-spacing:-.02em;text-shadow:3px 3px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper)}
+.cover h1 span{color:var(--red)}
+.fin{text-align:right;font:400 22px "Dela Gothic One",sans-serif;padding:4px 6px 0}
+@media(max-width:560px){.cover .t{position:static;padding:14px 14px 0}.grid{grid-template-columns:minmax(0,1fr)}.three,.hf{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet{padding:8px}.b{font-size:15px}.stack thead{display:none}.stack tr{display:grid;border:1.5px solid var(--ink);margin-bottom:6px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}.stack td::before{content:attr(data-l);font-weight:700;flex:none}.stack td:first-child{background:var(--ink);color:var(--paper)}}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:4px 8px;align-items:center;font-size:13.5px;font-weight:700}
+.bar .bn{font:400 14px "Dela Gothic One",sans-serif}
+.bar .bt{border:2px solid var(--ink);height:18px;background:var(--paper)}
+.bar .bf{display:block;height:100%;min-width:3px;background:var(--ink)}
+.bar .bf.r{background:var(--red)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.bar .bd{grid-column:2/-1;font-size:12px;font-weight:500;color:var(--mute);margin-top:-4px}
+.flow5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tree{display:grid;gap:4px;justify-items:center}
+.tree div{border:2.5px solid var(--ink);padding:8px 12px;background:var(--paper);text-align:center;width:min(100%,360px);font-size:13.5px}
+.tree div b{display:block;font:400 16px "Dela Gothic One",sans-serif}
+.tree div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tree i{font-style:normal;font:400 18px "Dela Gothic One",sans-serif}
+@media(max-width:560px){.flow5,.flow[style],.hf[style]{grid-template-columns:minmax(0,1fr) !important}.eq div{display:block}.eq i{display:inline-block}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--paper)"/><circle cx="2.5" cy="2.5" r="1.3" fill="var(--ink)"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="2"/></pattern>
+</defs></svg>
+
+<div class="wrap" id="book"></div>
+
+<script>
+{
+/* ---- characters (original): ユウ = learner, ソラ先生 = mentor ---- */
+const I='var(--ink)',P='var(--paper)';
+function eyes(e){
+  const at=[43,67];
+  if(e==='happy')return at.map(x=>`<path d="M${x-6} 62 Q${x} 54 ${x+6} 62" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  if(e==='surprised')return at.map(x=>`<circle cx="${x}" cy="59" r="6.5" fill="${P}" stroke="${I}" stroke-width="2.2"/><circle cx="${x}" cy="59" r="2.2" fill="${I}"/>`).join('');
+  if(e==='think')return at.map((x,i)=>`<path d="M${x-6} 61 L${x+6} 61" stroke="${I}" stroke-width="3" stroke-linecap="round"/><path d="M${x-7} ${i?48:51} L${x+7} ${i?51:48}" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+  return at.map(x=>`<ellipse cx="${x}" cy="60" rx="3.8" ry="5.8" fill="${I}"/><circle cx="${x-1.2}" cy="57.6" r="1.4" fill="${P}"/>`).join('');
+}
+function mouth(e){
+  if(e==='happy')return `<path d="M46 75 Q55 90 64 75 Z" fill="${I}"/>`;
+  if(e==='surprised')return `<ellipse cx="55" cy="80" rx="4.5" ry="6" fill="${I}"/>`;
+  if(e==='think')return `<path d="M48 80 q3.5 -3 7 0 q3.5 3 7 0" fill="none" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<path d="M49 77 Q55 82 61 77" fill="none" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+function extra(e){
+  if(e==='surprised')return `<path d="M97 14 L93 38 M101 40 L100 44" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M8 22 L18 30 M4 40 L15 42" stroke="${I}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(e==='think')return `<path d="M92 34 q6 10 0 14 q-6 -4 0 -14Z" fill="${P}" stroke="${I}" stroke-width="2"/>`;
+  if(e==='happy')return `<path d="M98 26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="var(--red)"/><path d="M36 70 l-4 5 M42 70 l-4 5 M70 70 l-4 5 M76 70 l-4 5" stroke="var(--red)" stroke-width="1.6"/>`;
+  return '';
+}
+function yu(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${I}"/>
+  <path d="M44 94 L55 110 L66 94Z" fill="${P}"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M22 56 C18 24 40 14 58 16 C80 14 94 30 88 56 L82 42 L76 52 L68 36 L60 50 L52 34 L44 50 L36 38 L30 52Z" fill="${I}"/>
+  ${eyes(e)}${mouth(e)}${extra(e)}</g>`;
+}
+function sora(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M18 52 C14 18 96 18 92 52 L96 104 L80 104 L80 62 L30 62 L30 104 L14 104Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M55 96 L47 130 M55 96 L63 130" stroke="${I}" stroke-width="2.4"/><path d="M51 100 L55 118 L59 100Z" fill="var(--red)"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M23 52 C22 22 88 22 87 52 C78 40 62 34 50 41 C40 46 31 49 23 52Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  ${eyes(e)}
+  <circle cx="43" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><circle cx="67" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><path d="M53 59 L57 59" stroke="${I}" stroke-width="2"/>
+  ${mouth(e)}${extra(e)}</g>`;
+}
+function stage(c){
+  if(!c)return '';
+  const lines=(c.y==='surprised'||c.s==='surprised')?Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<line x1="${160+Math.cos(a)*70}" y1="${70+Math.sin(a)*40}" x2="${160+Math.cos(a)*240}" y2="${70+Math.sin(a)*160}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".35"/>`}).join(''):'';
+  return `<svg class="stage" viewBox="0 0 320 130" aria-hidden="true">${lines}${c.y?yu(c.y,c.s?6:40):''}${c.s?sora(c.s,c.y?204:170):''}</svg>`;
+}
+/* ---- panels: [type, text]  y=ユウ, s=ソラ先生, n=narration, f=figure html ---- */
+function item([t,h]){
+  if(t==='y'||t==='s')return `<div class="b ${t}">${h}</div>`;
+  if(t==='Y'||t==='S')return `<div class="b shout ${t.toLowerCase()}">${h}</div>`;
+  if(t==='n')return `<div class="n">${h}</div>`;
+  if(t==='l')return `<div class="n l">${h}</div>`;
+  if(t==='src')return `<div class="src">${h}</div>`;
+  return `<div class="f">${h}</div>`;
+}
+const panel=p=>`<div class="p${p.w?' w':''}${p.tone?' tone':''}">${p.i.map(item).join('')}${stage(p.c)}</div>`;
+
+
+const COVER=`<div class="cover">
+<svg viewBox="0 0 640 380" aria-hidden="true">
+${Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<line x1="${320+Math.cos(a)*120}" y1="${250+Math.sin(a)*60}" x2="${320+Math.cos(a)*700}" y2="${250+Math.sin(a)*500}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".22"/>`}).join('')}
+<g transform="translate(90,125) scale(1.9)">${yu('think',0)}</g>
+<g transform="translate(340,125) scale(1.9)">${sora('happy',0)}</g>
+</svg>
+<div class="t"><span class="lab">AIプログラミングラボ 2026 ・ 第5回 12/8（火）</span>
+<h1><span>試して、比べる</span><br>何を変えたら、何が変わった？</h1></div></div>`;
+
+const PAGES=[
+{h:['その1','何を変えたら、何が変わったのか？'],p:[
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','前回は、失敗を集めて分類し、原因の<em>候補</em>を立てた。'],['y','「舵が足りない」「指令が遅れると崩れる」…候補はいっぱい出た。でも、本当にそれが原因なのかは、まだ分からないんだよね。'],['s','今日はそこ。テーマは<em>「試して、比べる」</em>。候補を、条件を変えて比べることで確かめるの。']]},
+ {w:1,i:[['f',`<div class="three">
+   <div class="era"><div class="v">変えられるもの</div><div class="k">条件</div><div class="d">モデル・データ・特徴量・Parameter・Prompt・入力方法</div></div>
+   <div class="era"><div class="v">変わるもの</div><div class="k">結果</div><div class="d">指標・出力の中身・速さ・失敗のしかた</div></div>
+   <div class="era"><div class="v">つなぐもの</div><div class="k">記録</div><div class="d">あとから比べられるように残す</div></div></div>`]]},
+ {c:{y:'surprised'},i:[['y','えっ、一回うまく作れたら終わり…じゃないの!?']]},
+ {c:{s:'happy'},i:[['s','一度の実装で最適な方法が見つかるとは<em>限らない</em>。だから試して、比べるんだよ。']]},
+ {w:1,i:[['f',`<div class="sched">${[['第2回','Model','モデルを探索する'],['第3回','Evaluation','モデルをどう評価するか'],['第4回','Failure','AI/MLはなぜ失敗するのか'],['第5回','Experiment','試して、比べる',1],['第6回','Optimization','AIにAIを改善させる'],['第7回','MLOps','MLOpsと継続的な機械学習'],['第8回','AI Engineering','AI Engineeringと継続的改善']].map(r=>`<div${r[3]?' class="now"':''}><b>${r[0]}</b>${r[1]}<br><span style="opacity:.75">${r[2]}</span></div>`).join('')}</div>`],['n','今日の位置：「Experiment」。前回立てた原因の候補を、条件を一つ変えて比べて確かめる。比べられるように記録する。']]}
+]},
+{h:['その2','一度に変えるのは、一つだけ'],p:[
+ {w:1,c:{y:'happy',s:'normal'},i:[['y','音声メモのデモ、モデルを大きくして、無音も削って、テスト音声も入れ替えたら、すごく良くなったよ！'],['s','おめでとう。…で、<em>どれが効いた</em>の？']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>まとめて変える</h3><span class="q">…どれが効いた？</span><ul><li>モデル：small → large-v3</li><li>前処理：無音区間を除く</li><li>テスト音声：入れ替える</li><li>結果が良くなった。でも理由は分からない</li></ul></div>
+   <div><h3>一つずつ変える</h3><span class="q">差が出たら、それが原因の候補</span><ul><li>実験1：基準（そのまま）</li><li>実験2：モデルだけ変える</li><li>実験3：前処理だけ変える</li><li>テスト音声は固定</li></ul></div></div>`]]},
+ {c:{y:'surprised'},i:[['Y','テスト音声まで変えたら、比べられない!?']]},
+ {c:{s:'normal'},i:[['s','テストが簡単になっただけかもしれないからね。比べる前提は<em>同じテストデータ・同じ指標</em>。']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['n','ミニカーでも：MPC と MPPI の比べ方'],['y','ぼくのRLラボ、MPCは横G 4.0、MPPIは横G 4.2の速度計画で走らせてた。MPPIのほうが速かったけど…方式の差なのか、速度計画の差なのか、<em>分けられない</em>！'],['s','いい気づき。速度計画をそろえて方式だけ変える実験を足せば、答えが出るよ。それと、比べる前に<em>基準（ベースライン）</em>を先に測っておくこと。'],['src','RLラボの設定は demo_rl/README.md より']]}
+]},
+{h:['その3','比べるために、残しておくもの'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','一つずつ変えて何回も試したら、今度はどれがどの結果だったか、分からなくなりそう…。'],['s','だから<em>記録</em>する。残すものは5つ。']]},
+ {w:1,i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th>記録するもの</th><th>例</th><th>残さないと</th></tr></thead><tbody>
+   ${[['コードの版','Gitのコミット・Notebookの版','どの処理で出た結果か分からない'],['データの版','学習・テストに使ったファイル','同じ条件で比べられない'],['Parameter・Prompt','モデル名・学習率・プロンプト全文','何を変えたか説明できない'],['乱数シード・環境','seed・ライブラリの版・GPU','同じ設定でも結果が再現しない'],['指標と出力の例','WER・F1・実際の出力数件','数字の裏の変化が見えない']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="例">${r[1]}</td><td data-l="残さないと"><em>${r[2]}</em></td></tr>`).join('')}</tbody></table></div>`]]},
+ {c:{y:'surprised'},i:[['y','乱数シード!? 同じ設定なのに、結果が変わるの？']]},
+ {c:{s:'think'},i:[['s','変わるの。特に<em>深層強化学習</em>は、同じ手法でもばらつきが大きいって指摘されてるよ。']]},
+ {w:1,c:{s:'normal'},i:[['n','誰が言ったか：Henderson ほか（McGill大学など, AAAI 2018）'],['S','統計的な比較と標準化された報告がなければ、新手法が本当に優れているか判断しにくい'],['src','出典：Henderson ほか “Deep Reinforcement Learning that Matters”（arXiv:1709.06560）']]},
+ {w:1,tone:1,c:{y:'surprised',s:'happy'},i:[['y','ぼくのRLラボの表、「seed 3、各1回」って書いてある…。RL 11.52秒、MPPI 11.64秒。この<em>0.12秒差</em>って、本当にRLのほうが速いってこと？'],['s','それこそ今日の問い。seedを変えて何回か走らせないと、まだ言えないね。']]}
+]},
+{h:['その4','生成AIを比べる：質問セット × 条件'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','LLMのプロンプトを変えたときは、どう比べるの？'],['s','同じ<em>質問セット</em>を、条件を変えて流して、表で並べるの。']]},
+ {w:1,i:[['f',`<div class="scroll"><table><thead><tr><th>テスト質問</th><th>Prompt A（基準）</th><th>Prompt B</th><th>別のモデル</th></tr></thead><tbody>
+   ${[['製品の返品方法を聞く',1,1,1],['型番から仕様を聞く',0,1,1],['答えられない質問をする',1,0,1],['英語で質問する',1,1,0]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?'合格':'<em>不合格</em>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`],['src','表の合否は説明用の例です（講義資料より）']]},
+ {c:{y:'surprised'},i:[['Y','合格数は、どれも4問中3問で同じ!?']]},
+ {c:{s:'normal'},i:[['s','でも<em>行ごと</em>に見ると、条件ごとに崩れる質問が違うでしょ。']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['n','ミニカーでも：AIコーチのプロンプト'],['y','AIコーチも、サンプルの bag（舵が効かない車・突っ込みすぎる車・MPPIのゴースト）を「質問セット」に固定して、プロンプトを変えるたびに表で比べればいいのか。'],['s','そう。合計点だけ見て「変わらない」と思っても、<em>どの走りで提案が外れたか</em>は入れ替わっているかもしれないよ。']]}
+]},
+{h:['その5','Hugging Faceで、版を固定して比べる'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','先週と今週で結果が違う…ぼく、何も変えてないのに。'],['s','モデルの側が変わったのかも。Hubのモデルもデータも<em>Gitで版管理</em>されていて、公開後も更新されることがあるの。']]},
+ {w:1,i:[['f',`<div class="hf">
+   <div><h3>版が変わる</h3><span class="q">公開後も更新される</span><ul><li>いつの版を使ったかで、結果が変わりうる</li></ul></div>
+   <div><h3>revision</h3><span class="q">版を指定する</span><ul><li>ブランチ名やコミットIDを指定して、同じ版で比べ続ける</li></ul></div>
+   <div><h3>Spaces</h3><span class="q">複製して試せる</span><ul><li>人のデモを自分の側に複製し、条件を変えて動かせる</li></ul></div></div>`]]},
+ {w:1,c:{s:'normal'},i:[['f',`<pre>from transformers import pipeline
+asr = pipeline("automatic-speech-recognition",
+               model="openai/whisper-small",
+               revision="main")  <span class="c"># コミットIDを書けば、その版に固定できる</span></pre>`],['l','この後、ブラウザで「Files and versions」を開いて、コミット履歴を見る。']]},
+ {c:{y:'surprised'},i:[['y','<code>main</code> のままだと、いつの間にか中身が変わってるかもしれないのか！']]},
+ {c:{y:'happy'},i:[['y','ぼくのミニカーのSpacesも、みんなが複製して、条件を変えて試せるんだ。']]}
+]},
+{h:['その6','実験を支えるOSS'],p:[
+ {c:{y:'think'},i:[['n','困りごと①'],['y','「昨日のモデルと今日のモデル、どちらが良かった？」実験が増えると、どの設定でどの結果だったか分からない！'],['S','→ MLflow']]},
+ {c:{y:'think'},i:[['n','困りごと②'],['y','「プロンプトを変えた。全体で良くなった？」質問セット×条件の表を、変更のたびに手で作るのは大変…。'],['S','→ Promptfoo']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>MLflow</h3><span class="q">実験を記録する</span><ul><li>実験の記録（Tracking）・再実行（Projects）・配備用の形式（Models）</li><li>Matei Zaharia ほか（Databricks, 2018）。ZahariaはApache Sparkの生みの親</li></ul></div>
+   <div><h3>Promptfoo</h3><span class="q">質問セット×条件をまとめて</span><ul><li>質問と条件を設定ファイルに書き、まとめて実行して並べて比べる</li><li>Ian Webster・Michael D'Angeloが開発。2026年3月にOpenAIへの合流を発表、OSSは継続</li></ul></div></div>`]]},
+ {w:1,c:{s:'normal'},i:[['n','何を変えて、何が変わったかを1回分ずつ残す（講義資料の例）'],['f',`<pre>import mlflow
+with mlflow.start_run():
+    mlflow.log_param("model", "openai/whisper-small")
+    mlflow.log_param("remove_silence", True)
+    mlflow.log_metric("wer", wer)</pre>`]]},
+ {w:1,tone:1,c:{y:'happy',s:'happy'},i:[['n','ミニカーなら、こう書ける（イメージ）'],['f',`<pre>for seed in [0, 1, 2, 3, 4]:
+    with mlflow.start_run():
+        mlflow.log_param("method", "RL（PPO）")
+        mlflow.log_param("lap_bonus", 2)      <span class="c"># 変えた一つ</span>
+        mlflow.log_param("seed", seed)
+        mlflow.log_metric("best_lap", best_lap)
+        mlflow.log_metric("contacts", contacts)</pre>`],['y','周回ボーナスを2→30にしたら遅くなった実験も、これで残しておけば後から並べて見られる！'],['s','RLラボのREADMEの「今後」に書いてあった<em>「seedごとの成績を記録して比べる」</em>が、まさにこれだね。'],['src','出典：Zaharia ほか “Accelerating the Machine Learning Lifecycle with MLflow”（IEEE Data Engineering Bulletin, 2018）／promptfoo.dev/blog/promptfoo-joining-openai']]}
+]},
+{h:['その7','その先：比べ方の世界'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['s','最後に少しだけ、その先の世界をのぞいてみよう。']]},
+ {c:{s:'normal'},i:[['n','その差は本物か'],['S','ばらつきを超えた差か'],['s','同じ設定でも結果は揺れる。複数回試して、<em>揺れの幅より大きな差</em>かを確かめるの。'],['src','キーワード：統計的検定・信頼区間']]},
+ {c:{y:'surprised'},i:[['n','本番で比べる'],['Y','A/Bテスト'],['y','利用者を2つに分けて、旧版と新版を同時に使ってもらって比べる…Webサービスで広く使われてる方法なんだ。']]},
+ {w:1,c:{y:'happy'},i:[['y','RLとMPPIの0.12秒差も、seedを変えて5回ずつ走らせて、毎回の揺れが0.12秒よりずっと小さければ「本物の差かも」って言えるんだね。'],['s','その通り。揺れのほうが大きかったら「この差は偶然かもしれない」。']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['s','<em>理解する必要はない</em>よ。「この差は偶然かもしれない」と一度疑ってみるだけで十分。'],['n','次回へ：条件を変えて比べる繰り返しを、プログラムやAIに任せられないか？ → 第6回「AIにAIを改善させる」'],['y','AIコーチの自動改善ループって、それだ！']]}
+]},
+{h:['その8','振り返りと、今日の問い'],p:[
+ {w:1,c:{y:'happy',s:'normal'},i:[['s','今日のまとめ。'],['f',`<div class="eq">
+   <div><i>問う</i><span>条件 → 結果</span>何を変えたら、何が変わったのか</div>
+   <div><i>変える</i><span class="r">一つだけ</span>同じテストデータ・同じ指標。基準（ベースライン）を先に測る</div>
+   <div><i>残す</i><span>記録</span>コード・データ・Parameter/Prompt・seed/環境・指標と出力の例</div>
+   <div><i>並べる</i><span>質問セット×条件</span>合計だけでなく、行ごとに見る（Promptfoo）</div>
+   <div><i>固定</i><span>revision</span>Hubのモデル・データの版を指定する</div>
+   <div><i>疑う</i><span>その差は本物か</span>seedを変えて複数回。揺れの幅と比べる（MLflowで記録）</div></div>`]]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','振り返り：資料を閉じて、覚えていることを書き出そう。<br>・今日試したこと（変えた条件）<br>・予想していた結果（変える前の見込み）<br>・実際に起きたこと（指標・出力・速さの変化）<br>・次に試したいこと（次に変える一つ）'],['S','今日の問い：何を一つ変えて、何が変わりましたか？'],['y','ぼくはRLラボのseedだけ変えて、ベストラップがどれくらい揺れるか測ってみる。0.12秒差が残るかどうか！'],['s','正解・不正解はないよ。自分の記憶と言葉で書いて、共有してね。気になったものは自分の探索にも持ち込んでみて。']]}
+]}
+];
+
+document.getElementById('book').innerHTML=
+ `<section class="sheet"><div class="grid">${COVER}</div></section>`+
+ PAGES.map((pg,k)=>`<section class="sheet"><div class="ch"><b>${pg.h[0]}</b><h2>${pg.h[1]}</h2></div><div class="grid">${pg.p.map(panel).join('')}</div>${k===PAGES.length-1?'<div class="fin">第6回につづく！</div>':''}</section>`).join('')+
+ `<p class="src" style="text-align:center">講義資料「第5回 試して、比べる」をもとにしたマンガ解説。登場人物はオリジナルです。表の合否は説明用の例、ミニカーの数値は各デモのREADME（seed 3・各1回の試走）より。</p>`;
+}
+</script>
