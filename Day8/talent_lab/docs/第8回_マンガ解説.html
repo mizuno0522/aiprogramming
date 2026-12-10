@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8回 マンガ解説</title>
+<meta name="claude:search" content="AI Engineeringと継続的改善を学ぶ講座の最終回を、学ぶ人と先生の2人のオリジナルキャラクターで描いた白黒の学習マンガ。継続的改善のループ、出荷時に固定する安全の線、人と組織の学習ループのデモ予告、OSSの整理、第1〜7回のふりかえりを、コマと吹き出しと図で縦に読み進める。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study manga, playful but accurate
+   IDEA a printed Japanese manga chapter (day 8, final: AI Engineering and continuous improvement): white sheets, ink panels, screentone, speech bubbles
+   PICTURE the panels themselves, two original characters drawn in ink (ユウ the learner, ソラ先生 the mentor)
+   COLOUR paper white, ink black, one red for keywords; night = inverted paper
+   TYPE Dela Gothic One for chapter titles and SFX + Zen Maru Gothic for dialogue
+   LAYOUT webtoon column of manga pages, 2-col panel grid on wide screens, single column under 560px */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#0c0c0e);--paper:light-dark(#ffffff,#18181b);--ink:light-dark(#111111,#efefea);--red:light-dark(#d7261b,#ff6a5a);--soft:light-dark(#f1f0ec,#232327);--mute:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:14px;margin-bottom:22px}
+.ch{background:var(--ink);color:var(--paper);padding:10px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch b{font:400 15px "Dela Gothic One",sans-serif;color:var(--red);background:var(--paper);padding:2px 8px}
+.ch h2{margin:0;font:400 clamp(20px,4.6vw,28px)/1.2 "Dela Gothic One",sans-serif;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.p{border:3px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:9px;padding:12px 12px 0;position:relative;overflow:hidden}
+.p.w{grid-column:1/-1}
+.p.tone{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:6px 6px}
+.b{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:8px 14px;max-width:88%;font-weight:700;font-size:15.5px;line-height:1.55;position:relative}
+.b.y{align-self:flex-start}
+.b.s{align-self:flex-end}
+.b.y::after,.b.s::after{content:"";position:absolute;bottom:-11px;width:14px;height:14px;background:var(--paper);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.b.y::after{left:26px;transform:skewX(25deg) rotate(45deg)}
+.b.s::after{right:26px;transform:skewX(-25deg) rotate(45deg)}
+.b.shout{border-radius:6px;border-width:3px;font-size:17px}
+.n{background:var(--ink);color:var(--paper);padding:7px 12px;font-size:14px;line-height:1.55;align-self:flex-start;max-width:100%}
+.n.l{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.src{font-size:13px;color:var(--mute);line-height:1.5}
+em{font-style:normal;color:var(--red)}
+.stage{display:block;width:100%;height:auto;margin-top:auto}
+.f{border:2px solid var(--ink);background:var(--paper);padding:10px}
+.big{font:400 clamp(22px,5vw,30px)/1.15 "Dela Gothic One",sans-serif}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.era{border:2.5px solid var(--ink);padding:10px;text-align:center;background:var(--paper)}
+.era .v{font:400 15px "Dela Gothic One",sans-serif}
+.era .k{font:400 clamp(18px,4vw,24px)/1.2 "Dela Gothic One",sans-serif;color:var(--red);margin:4px 0}
+.era .d{font-size:13px;line-height:1.45}
+.eq{display:grid;gap:8px}
+.eq div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700}
+.eq span{border:2px solid var(--ink);padding:3px 9px;background:var(--paper)}
+.eq .r{background:var(--red);color:#fff;border-color:var(--red)}
+.eq i{font-style:normal;font:400 14px "Dela Gothic One",sans-serif;width:3.4em}
+code,pre{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0;background:var(--ink);color:var(--paper);padding:12px 14px;overflow-x:auto}
+pre .c{color:color-mix(in srgb,var(--paper) 60%,var(--red))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-weight:700}
+td code{font-size:12.5px;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow div{border:2.5px solid var(--ink);padding:8px;background:var(--paper);font-size:13px;line-height:1.45}
+.flow div b{display:block;font:400 15px/1.25 "Dela Gothic One",sans-serif;margin-bottom:3px}
+.flow div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--red);color:var(--red);font-weight:900;padding:2px 10px;border-radius:99px}
+.hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hf div{border:2.5px solid var(--ink);padding:10px;background:var(--paper);font-size:13.5px;line-height:1.5}
+.hf h3{margin:0;font:400 19px "Dela Gothic One",sans-serif}
+.hf .q{color:var(--red);font-weight:900}
+.hf code{display:block;font-size:12px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hf ul{margin:0;padding-left:1.1em}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sched div{border:2px solid var(--ink);padding:7px;font-size:12.5px;line-height:1.4;background:var(--paper)}
+.sched div b{display:block;font:400 14px "Dela Gothic One",sans-serif}
+.sched div.now{background:var(--ink);color:var(--paper)}
+.sched div.now b{color:var(--red)}
+.cover{grid-column:1/-1;border:4px solid var(--ink);position:relative;overflow:hidden;background:var(--paper)}
+.cover svg{display:block;width:100%;height:auto}
+.cover .t{position:absolute;left:0;right:0;top:0;padding:16px 18px}
+.cover .lab{font:900 14px "Zen Maru Gothic",sans-serif;background:var(--ink);color:var(--paper);display:inline-block;padding:3px 10px}
+.cover h1{margin:8px 0 0;font:400 clamp(26px,6.4vw,46px)/1.12 "Dela Gothic One",sans-serif;letter-spacing:-.02em;text-shadow:3px 3px 0 var(--paper),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper)}
+.cover h1 span{color:var(--red)}
+.fin{text-align:right;font:400 22px "Dela Gothic One",sans-serif;padding:4px 6px 0}
+@media(max-width:560px){.cover .t{position:static;padding:14px 14px 0}.grid{grid-template-columns:minmax(0,1fr)}.three,.hf{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet{padding:8px}.b{font-size:15px}.stack thead{display:none}.stack tr{display:grid;border:1.5px solid var(--ink);margin-bottom:6px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}.stack td::before{content:attr(data-l);font-weight:700;flex:none}.stack td:first-child{background:var(--ink);color:var(--paper)}}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 4em;gap:4px 8px;align-items:center;font-size:13.5px;font-weight:700}
+.bar .bn{font:400 14px "Dela Gothic One",sans-serif}
+.bar .bt{border:2px solid var(--ink);height:18px;background:var(--paper)}
+.bar .bf{display:block;height:100%;min-width:3px;background:var(--ink)}
+.bar .bf.r{background:var(--red)}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.bar .bd{grid-column:2/-1;font-size:12px;font-weight:500;color:var(--mute);margin-top:-4px}
+.flow5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tree{display:grid;gap:4px;justify-items:center}
+.tree div{border:2.5px solid var(--ink);padding:8px 12px;background:var(--paper);text-align:center;width:min(100%,360px);font-size:13.5px}
+.tree div b{display:block;font:400 16px "Dela Gothic One",sans-serif}
+.tree div.hl{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.tree i{font-style:normal;font:400 18px "Dela Gothic One",sans-serif}
+@media(max-width:560px){.flow5,.flow[style],.hf[style]{grid-template-columns:minmax(0,1fr) !important}.eq div{display:block}.eq i{display:inline-block}}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pipe span{border:2.5px solid var(--ink);padding:6px 9px;background:var(--paper);font-size:12.5px;line-height:1.35;text-align:center}
+.pipe span b{display:block;font:400 14px "Dela Gothic One",sans-serif}
+.pipe i{font-style:normal;font:400 16px "Dela Gothic One",sans-serif;color:var(--red)}
+.band{margin-top:8px;border:2.5px solid var(--red);box-shadow:4px 4px 0 var(--red);padding:7px 10px;font-size:13.5px;font-weight:700}
+.band b{font:400 15px "Dela Gothic One",sans-serif;margin-right:8px}
+.retro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.retro div{border:2.5px solid var(--ink);padding:9px;background:var(--paper);font-size:13px;line-height:1.5}
+.retro b{font:400 16px "Dela Gothic One",sans-serif;color:var(--red);margin-right:6px}
+.retro .t2{font-weight:900}
+.retro .q2{display:block;margin:4px 0;padding:3px 8px;background:var(--soft);font-weight:700}
+.retro div.now{grid-column:1/-1;background:var(--ink);color:var(--paper)}
+.retro div.now .q2{background:transparent;color:var(--red)}
+@media(max-width:560px){.retro{grid-template-columns:minmax(0,1fr)}.pipe i{transform:rotate(0)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--paper)"/><circle cx="2.5" cy="2.5" r="1.3" fill="var(--ink)"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="2"/></pattern>
+</defs></svg>
+
+<div class="wrap" id="book"></div>
+
+<script>
+{
+/* ---- characters (original): ユウ = learner, ソラ先生 = mentor ---- */
+const I='var(--ink)',P='var(--paper)';
+function eyes(e){
+  const at=[43,67];
+  if(e==='happy')return at.map(x=>`<path d="M${x-6} 62 Q${x} 54 ${x+6} 62" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>`).join('');
+  if(e==='surprised')return at.map(x=>`<circle cx="${x}" cy="59" r="6.5" fill="${P}" stroke="${I}" stroke-width="2.2"/><circle cx="${x}" cy="59" r="2.2" fill="${I}"/>`).join('');
+  if(e==='think')return at.map((x,i)=>`<path d="M${x-6} 61 L${x+6} 61" stroke="${I}" stroke-width="3" stroke-linecap="round"/><path d="M${x-7} ${i?48:51} L${x+7} ${i?51:48}" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
+  return at.map(x=>`<ellipse cx="${x}" cy="60" rx="3.8" ry="5.8" fill="${I}"/><circle cx="${x-1.2}" cy="57.6" r="1.4" fill="${P}"/>`).join('');
+}
+function mouth(e){
+  if(e==='happy')return `<path d="M46 75 Q55 90 64 75 Z" fill="${I}"/>`;
+  if(e==='surprised')return `<ellipse cx="55" cy="80" rx="4.5" ry="6" fill="${I}"/>`;
+  if(e==='think')return `<path d="M48 80 q3.5 -3 7 0 q3.5 3 7 0" fill="none" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<path d="M49 77 Q55 82 61 77" fill="none" stroke="${I}" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+function extra(e){
+  if(e==='surprised')return `<path d="M97 14 L93 38 M101 40 L100 44" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M8 22 L18 30 M4 40 L15 42" stroke="${I}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(e==='think')return `<path d="M92 34 q6 10 0 14 q-6 -4 0 -14Z" fill="${P}" stroke="${I}" stroke-width="2"/>`;
+  if(e==='happy')return `<path d="M98 26 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="var(--red)"/><path d="M36 70 l-4 5 M42 70 l-4 5 M70 70 l-4 5 M76 70 l-4 5" stroke="var(--red)" stroke-width="1.6"/>`;
+  return '';
+}
+function yu(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${I}"/>
+  <path d="M44 94 L55 110 L66 94Z" fill="${P}"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M22 56 C18 24 40 14 58 16 C80 14 94 30 88 56 L82 42 L76 52 L68 36 L60 50 L52 34 L44 50 L36 38 L30 52Z" fill="${I}"/>
+  ${eyes(e)}${mouth(e)}${extra(e)}</g>`;
+}
+function sora(e,x){
+  return `<g transform="translate(${x},0)">
+  <path d="M18 52 C14 18 96 18 92 52 L96 104 L80 104 L80 62 L30 62 L30 104 L14 104Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  <path d="M6 130 C12 102 34 94 55 94 C76 94 98 102 104 130Z" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M55 96 L47 130 M55 96 L63 130" stroke="${I}" stroke-width="2.4"/><path d="M51 100 L55 118 L59 100Z" fill="var(--red)"/>
+  <circle cx="55" cy="58" r="32" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path d="M23 52 C22 22 88 22 87 52 C78 40 62 34 50 41 C40 46 31 49 23 52Z" fill="url(#hatch)" stroke="${I}" stroke-width="2.5"/>
+  ${eyes(e)}
+  <circle cx="43" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><circle cx="67" cy="60" r="10" fill="none" stroke="${I}" stroke-width="2"/><path d="M53 59 L57 59" stroke="${I}" stroke-width="2"/>
+  ${mouth(e)}${extra(e)}</g>`;
+}
+function stage(c){
+  if(!c)return '';
+  const lines=(c.y==='surprised'||c.s==='surprised')?Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<line x1="${160+Math.cos(a)*70}" y1="${70+Math.sin(a)*40}" x2="${160+Math.cos(a)*240}" y2="${70+Math.sin(a)*160}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".35"/>`}).join(''):'';
+  return `<svg class="stage" viewBox="0 0 320 130" aria-hidden="true">${lines}${c.y?yu(c.y,c.s?6:40):''}${c.s?sora(c.s,c.y?204:170):''}</svg>`;
+}
+/* ---- panels: [type, text]  y=ユウ, s=ソラ先生, n=narration, f=figure html ---- */
+function item([t,h]){
+  if(t==='y'||t==='s')return `<div class="b ${t}">${h}</div>`;
+  if(t==='Y'||t==='S')return `<div class="b shout ${t.toLowerCase()}">${h}</div>`;
+  if(t==='n')return `<div class="n">${h}</div>`;
+  if(t==='l')return `<div class="n l">${h}</div>`;
+  if(t==='src')return `<div class="src">${h}</div>`;
+  return `<div class="f">${h}</div>`;
+}
+const panel=p=>`<div class="p${p.w?' w':''}${p.tone?' tone':''}">${p.i.map(item).join('')}${stage(p.c)}</div>`;
+
+
+const COVER=`<div class="cover">
+<svg viewBox="0 0 640 380" aria-hidden="true">
+${Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<line x1="${320+Math.cos(a)*120}" y1="${250+Math.sin(a)*60}" x2="${320+Math.cos(a)*700}" y2="${250+Math.sin(a)*500}" stroke="${I}" stroke-width="${1+(i%3)}" opacity=".22"/>`}).join('')}
+<g transform="translate(90,125) scale(1.9)">${yu('happy',0)}</g>
+<g transform="translate(340,125) scale(1.9)">${sora('happy',0)}</g>
+</svg>
+<div class="t"><span class="lab">AIプログラミングラボ 2026 ・ 第8回（最終回） 12/11（金）</span>
+<h1><span>AI Engineering</span>と<br>継続的改善</h1></div></div>`;
+
+/* the continuous improvement loop as a ring (schematic) */
+function ring(){
+  const N=[['Observe','見る','第4回'],['Evaluate','測る','第3回'],['Improve','変える・任せる','第5・6回'],['Validate','確かめる','第3・5・7回'],['Deploy','出す','第7回']];
+  const cx=180,cy=150,R=108;
+  const pos=N.map((_,i)=>{const a=-Math.PI/2+i/N.length*Math.PI*2;return [cx+Math.cos(a)*R,cy+Math.sin(a)*R]});
+  const arcs=pos.map((p,i)=>{const q=pos[(i+1)%N.length];const a1=-Math.PI/2+(i+.27)/N.length*Math.PI*2,a2=-Math.PI/2+(i+.73)/N.length*Math.PI*2;
+    const x1=cx+Math.cos(a1)*R,y1=cy+Math.sin(a1)*R,x2=cx+Math.cos(a2)*R,y2=cy+Math.sin(a2)*R;
+    return `<path d="M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ah)"/>`}).join('');
+  const nodes=N.map(([e,j,d],i)=>{const [x,y]=pos[i];return `<g><rect x="${x-52}" y="${y-27}" width="104" height="54" rx="6" fill="${P}" stroke="${I}" stroke-width="2.5"/>
+    <text x="${x}" y="${y-8}" text-anchor="middle" font-family="Dela Gothic One" font-size="13" fill="${I}">${e}</text>
+    <text x="${x}" y="${y+8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${I}">${j}</text>
+    <text x="${x}" y="${y+21}" text-anchor="middle" font-size="10.5" font-weight="900" fill="var(--red)">${d}</text></g>`}).join('');
+  return `<svg viewBox="0 0 360 300" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Observe、Evaluate、Improve、Validate、Deployの5つが輪になってくり返す図">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="var(--red)"/></marker></defs>
+  ${arcs}${nodes}
+  <text x="${cx}" y="${cy+22}" text-anchor="middle" font-family="Dela Gothic One" font-size="15" fill="${I}">AI Engineering</text>
+  <text x="${cx}" y="${cy+40}" text-anchor="middle" font-size="11" font-weight="700" fill="${I}">一度で終わらず、回し続ける</text></svg>`;
+}
+
+const pipe=(arr,hl)=>`<div class="pipe">${arr.map((x,i)=>`<span class="${hl&&hl.includes(i)?'hl':''}"><b>${x[0]}</b>${x[1]}</span>`).join('<i>→</i>')}</div>`;
+
+const PAGES=[
+{h:['その1','良いAIシステムは、どう育てていく？'],p:[
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['l','前回は、峠のブレーキ温度ラボで、開発で使うモデルを見張り・学び直し・記録し続ける仕組み（MLOps）を見た。'],['y','いよいよ最終回！ 前回の最後に気づいたんだ。ぼくのミニカーは、もう「モデル1個」じゃなくて「システム」だって。'],['s','今日はまさにそこ。<em>良いAIシステムは、どう育てていくのか？</em>']]},
+ {w:1,i:[['f',`<div class="three">
+   <div class="era"><div class="v">従来の機械学習</div><div class="k">モデルを良くする</div><div class="d">モデルそのものを学習・評価・更新する</div></div>
+   <div class="era"><div class="v">生成AI・RAG・AI Agent</div><div class="k">組み合わせを良くする</div><div class="d">結果に影響するのは、モデルだけではない</div></div>
+   <div class="era"><div class="v">改善の対象</div><div class="k">システム全体へ</div><div class="d">一度で終わらず、繰り返し良くしていく</div></div></div>`]]},
+ {c:{y:'think'},i:[['y','RLラボは「モデルを良くする」側だね。PPOで方策の重みを鍛えた。']]},
+ {c:{y:'surprised',s:'normal'},i:[['s','じゃあAIコーチは？'],['Y','…LLMを鍛えてない!? 組み合わせてるだけだ！']]},
+ {w:1,i:[['f',`<div class="sched">${[['第2回','Model','モデルを探索する'],['第3回','Evaluation','モデルをどう評価するか'],['第4回','Failure','AI/MLはなぜ失敗するのか'],['第5回','Experiment','試して、比べる'],['第6回','Optimization','AIにAIを改善させる'],['第7回','MLOps','MLOpsと継続的な機械学習'],['第8回','AI Engineering','AI Engineeringと継続的改善',1]].map(r=>`<div${r[3]?' class="now"':''}><b>${r[0]}</b>${r[1]}<br><span style="opacity:.75">${r[2]}</span></div>`).join('')}</div>`],['n','今日の位置：「AI Engineering」。第2〜7回は、知る・測る・失敗を見る・比べる・任せる・使い続けるを、一つずつ別の話として扱ってきた。今日はそれらを<b>一つのAIシステムの継続的改善</b>としてつなぎ直す。']]}
+]},
+{h:['その2','一つのAIシステムを構成するもの'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','「組み合わせ」って、何と何を組み合わせてるの？'],['s','一つのAIシステムを分解すると、だいたいこんな部品が並ぶの。']]},
+ {w:1,i:[['f',pipe([['質問',''],['Prompt','指示'],['Retrieval','文書を探す'],['Context','渡す情報'],['Model','生成する'],['Tool','外部を操作'],['回答','']])+`<div class="band"><b>Dataset × Evaluation</b>評価用の質問セットと指標で、<em>システム全体</em>を測る（第3・5回）</div>`]]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>RAG</h3><span class="q">Retrieval ＋ Model</span><ul><li>外部の文書を検索して生成に使い、より具体的で事実に沿った出力を目指す</li><li>Lewis ほか, 2020</li></ul></div>
+   <div><h3>AI Agent（ReAct）</h3><span class="q">Model ＋ Tool</span><ul><li>考えることと道具を使うことを交互に繰り返し、足りない情報を取りに行く</li><li>Yao ほか, ICLR 2023</li></ul></div></div>`],['src','出典：Lewis ほか, arXiv:2005.11401／Yao ほか, arXiv:2210.03629（ICLR 2023）']]},
+ {w:1,tone:1,c:{y:'surprised',s:'happy'},i:[['n','ミニカーでも：AIコーチを部品に分けてみる'],['f',`<div class="scroll"><table class="stack"><thead><tr><th>部品</th><th>AIコーチでは</th></tr></thead><tbody>
+   ${[['質問','走行の rosbag（<code>/sim/ground_truth</code> か <code>/odom</code>）と今の制御パラメータ'],['Prompt','<code>coach.py</code> のプロンプト。「問題・根拠の数値・対策・パラメータ変更」をJSONで返させる'],['Retrieval・Context','bag から作った<em>走行の要約</em>。コーナー C1〜C5 ごとの膨らみ・壁余裕・速度'],['Model','<code>Qwen/Qwen2.5-72B-Instruct</code>。使えない時はルールベースのコーチに切り替わる'],['Tool','<em>簡易sim</em>。提案のパラメータで3周走らせ直す'],['回答','パラメータの直し方（例：<code>steer_realization</code> 0.6 → 0.75）と、提案前後の比較図'],['Dataset × Evaluation','3つのサンプル（舵が効かない車・突っ込みすぎる車・MPPIゴースト）× ベストラップ・壁接触・横ずれ rms']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="AIコーチ">${r[1]}</td></tr>`).join('')}</tbody></table></div>`],['Y','全部そろってる!? 提案して、simで試して、またコーチへ…これ、ReActの「考える→道具を使う」に似てる！'],['s','そう。そして突っ込みすぎる車のループで、2回目以降に <em>12.10 → 12.30 秒・接触1回に悪化</em>したよね。あれを直したのは、LLMを替えることじゃなかった。'],['y','「一番よかった設定を残す」仕組みを足した。直したのは<em>Workflow</em>のほうだ！'],['src','数値・構成は demo_coach/README.md より']]}
+]},
+{h:['その3','継続的改善のループ'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','システム全体を良くするって、どこから手をつければいいの？'],['s','これまでの回を、一つの輪に並べ直してみよう。']]},
+ {w:1,i:[['f',ring()],['n','AI Engineeringとは、モデルを一度作って終わりにせず、システム全体を<b>観測・評価・改善し続ける</b>こと。']]},
+ {c:{y:'surprised'},i:[['Y','毎回別の話だと思ってたのに、一つの輪だった!?']]},
+ {c:{s:'happy'},i:[['s','そう。<em>どの回も、輪のどこか一か所</em>を担当していたの。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['n','ミニカーでも：RLラボで輪を1周まわしてみる'],['f',`<div class="flow flow5">
+   <div><b>Observe</b>遅れ0.12 sの走りをTraceで見る。最初の接触は4.2 s・C2、横ずれ30 cm・向き41°</div>
+   <div><b>Evaluate</b>9条件 × 6方式のタイムアタック。RLは 11.5 → <em>17.9 秒・接触8回</em></div>
+   <div><b>Improve</b>遅れのある条件も混ぜて学び直す／報酬の重みをOptunaに探させる</div>
+   <div class="hl"><b>Validate</b>同じ9条件で前の版と比べる。良くなった時だけ次へ</div>
+   <div><b>Deploy</b>Spacesは「版」を指定して読む。入れ替えは確かめてから</div></div>`],['y','Observe と Evaluate はもう本物の数字がある。Improve から先は、これからやる番だ。'],['s','それでいいの。輪の<em>どこで止まっているか</em>が分かれば、次に何をするかが分かるよ。'],['src','Observe・Evaluate の数値は demo_rl/README.md より。Improve 以降は今後の計画の例']]}
+]},
+{h:['その4','回し続ける輪と、出荷時に固定する線'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','輪を回し続けるなら、ブレーキの制御も出荷したあとでどんどん直せばいいの？'],['S','そこは逆！ 前回の<em>峠のブレーキ温度ラボ</em>を思い出して。']]},
+ {w:1,i:[['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>開発の中で回す輪</h3><span class="q">検証・評価の段階</span><ul><li>ピーク温度の予測モデルは<b>車に載せない</b>。開発チームが「どの条件を計測車で確かめるか」を決める道具</li><li>試験の条件が広がるたびに、Evidently で<b>検証済みの範囲</b>を外れていないかを見張る</li><li>外れたら再学習して v2 を作り、v1 と並べて比べてから入れ替える。だめなら戻す</li></ul></div>
+   <div><h3>出荷時に固定する線</h3><span class="q">安全機能</span><ul><li>フェード対策・警報は<b>ワーストケース</b>（重い荷物・長い急な下り・真夏・摩耗限度のパッド）に余裕を持たせて設計</li><li><b>出荷の時点で固定</b>する。車は何十年も、誰が乗るか分からないまま使われる</li><li>「市場で外れたら OTA で直す」「想定外だった」で済ませない</li></ul></div></div>`]]},
+ {w:1,tone:1,c:{y:'surprised',s:'normal'},i:[['n','前回のデモ：冬の試験データで作った v1 に、広がった試験条件を流すと'],['f',`<div class="scroll"><table class="stack"><thead><tr><th>試験データ</th><th>入力のドリフト</th><th>v1 の成績</th></tr></thead><tbody>
+   ${[['冬の市街地・郊外（学習と同じ）','0 / 8 列','MAE 約 7 K'],['夏の猛暑','1 / 8 列（外気温）','MAE 約 24 K。<em>低めに外す</em>（危ない側）'],['夏の峠の降坂','8 / 8 列','450℃超え 74 件を<em>全部見逃し</em>'],['耐久後の摩耗','0 / 8 列','MAE 約 16 K。入力を見ても気づけない（概念ドリフト）'],['EV 派生車（回生）','2 / 8 列','MAE 約 7 K。アラートは鳴るが成績は悪くない（誤報）']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="ドリフト">${r[1]}</td><td data-l="v1">${r[2]}</td></tr>`).join('')}</tbody></table></div>`],['Y','峠で 74 件、全部見逃し!? 予測が 270℃ あたりで頭打ちになってた…'],['s','物理モデル＋ML に変えると、峠の見逃しは 0 件。でも 1 年の検証キャンペーンでは<em>1 件残った</em>。だから熱くなりそうな条件は、モデルに頼らず計測車とワーストケースの計算で確かめるの。'],['src','数値は demo_brake/README.md（seed 0、合成データ）より。450℃・420℃はデモ用の架空の線']]},
+ {w:1,c:{y:'think',s:'happy'},i:[['y','それと v1 と v2 の違いを、データだけじゃなくて<em>開発環境</em>まで MLflow に残したよね。'],['f',`<div class="chips"><span>データのハッシュ</span><span>seed</span><span>テスト条件</span><span>Python・ライブラリのバージョン</span><span>OS・CPU</span><span>pip freeze の一覧</span></div>`],['s','同じデータでも、ライブラリが変わると予測が少し変わることがある。数年後の設計審査で「<em>どのモデルの、どの範囲で判断したか</em>」をもう一度出せること。それが <b>Validate</b> の証拠になるの。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['s','まとめると、速く回してよいのは<em>開発の中の輪</em>と、出荷後なら<em>検証済みの範囲の改善</em>だけ。安全の線は、出荷の前に決めて動かさない。'],['Y','輪には「回す所」と「固定する所」があるんだ！']]}
+]},
+{h:['その5','今日のデモ：輪は、人と組織にも'],p:[
+ {w:1,c:{y:'surprised',s:'happy'},i:[['s','今日のデモは<em>マツダ人材ポートフォリオ・タイムマシン</em>。1970〜2035 年を 1 年きざみで早回しして、危機のたびに組織と人の施策を変えると、会社と人がどう変わるかを見るの。'],['Y','ブレーキの次は…人!?']]},
+ {w:1,i:[['f',`<div class="sched">${[['1970s','オイルショック','解雇せず販売会社へ出向（延べ約 7,900 人）'],['1980s','5 チャネル','販売拠点を約 2 倍に広げる'],['1990s','バブル崩壊','固定費 63% 増が重荷に'],['2000s','モノ造り革新','一括企画・MBD 着手'],['2010s','SKYACTIV','MBD 講座で約 900 人'],['2020s','CASE・SDV','e-MAZDA・社内公募の通年化・AI 道場'],['2027〜','これから','「いまの延長」と仮定',1]].map(r=>`<div${r[3]?' class="now"':''}><b>${r[0]}</b>${r[1]}<br><span style="opacity:.75">${r[2]}</span></div>`).join('')}</div>`],['n','人材ポートフォリオ＝会社にいる人を、能力の種類で分けた構成。5 つのプール（機械・エンジン設計／ものづくり・生産技術／販売・サービス／MBD・CAE・デジタル／ソフト・電子・AI）が、時代ごとの施策でどう動くかを見る。'],['src','出来事は公開資料より（出典はデモの最後のタブ）']]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['n','7 つのタブは、第3〜8回の総まとめになっている'],['f',`<div class="flow">
+   <div><b>① 歴史を早回し</b>組織の地層をアニメで見る（第4回 Observe）</div>
+   <div><b>② もしも</b>「1975 年に解雇していたら」を史実と比べる（第5回）</div>
+   <div><b>③ AI に最適化</b>7 時代 × 7 施策＝49 個のつまみを Optuna に探させる（第6回）</div>
+   <div><b>④ 3 つの物差し</b>稼ぐ力・人と組織・未来への備えを NSGA-II で並べ、人が選ぶ（第3回）</div>
+   <div><b>⑤ 別の歴史で試す</b>史実だけに合わせた方針は次の危機で通用するか（第3・7回）</div>
+   <div><b>⑥ どこが効く？</b>時代ごとに、どの施策が点数を一番動かすか（感度）</div>
+   <div><b>⑦ 学習ループを見る</b>製品の学習ループと人の学習ループを ∞ のアニメで比べる（第8回）</div><div><b>⑧ 国内 7 社 ⑨ 規制と罰金 ⑩ 2030 年</b>公開値で比べ、2030 年の目標と打ち手を走らせる</div><div class="hl" style="grid-column:1/-1"><b>⑪ 締め：R&amp;D のあるべき姿と DevOps</b>ゴールは R&amp;D の姿。そこから逆算して DevOps を入れる順番を決める（第8回）</div></div>`],['f',`<div class="chips"><span>守る</span><span>育てる</span><span>採る</span><span>絞る</span><span>デジタル化する</span><span>学習ループを回す</span><span>組む</span></div>`],['n','7 つの施策（つまみ）。重みを決めるのは人。']]},
+ {w:1,c:{y:'surprised',s:'normal'},i:[['n','「もしも」を回すと（史実の方針・史実の環境＝1.00）'],['f',`<div class="bars">${[['1975年に解雇','稼ぐ力',0.72,'人と組織も 0.85 に下がる'],['5チャネルに広げない','稼ぐ力',1.05,''],['リーマンで開発投資を止める','稼ぐ力',0.98,''],['DevOpsを2011年から','未来への備え',1.09,''],['SDVをすべて自前で','稼ぐ力',0.95,'']].map(r=>`<div class="bar" style="grid-template-columns:9.5em minmax(0,1fr) 3em"><span class="bn" style="font-size:12px;line-height:1.25">${r[0]}</span><span class="bt"><span class="bf${r[2]<1?' r':''}" style="width:${(r[2]/1.2*100).toFixed(1)}%"></span></span><span class="bv">${r[2].toFixed(2)}</span><span class="bd">${r[1]}${r[3]?'。'+r[3]:''}</span></div>`).join('')}</div>`],['Y','1975 年に解雇してたら、稼ぐ力まで下がる!?'],['s','人を急に減らすと、暗黙知と信頼も一緒に失う、という<em>仮定の式</em>だからね。数字はマツダの実データではなく、仮定のモデルから出た傾向だよ。'],['src','demo_talent/README.md「もしも（反実仮想）」より。赤い棒は史実より下がったもの']]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['n','⑤ 別の歴史 30 本で試すと（CMA-ES 各 250 回、筆者が回したとき）'],['f',`<div class="eq">
+   <div><i style="width:6.5em">史実だけ</i><span>平均 1.05</span><span>いちばん悪い歴史 0.96</span></div>
+   <div><i style="width:6.5em">別の歴史でも</i><span class="r">平均 1.12</span><span class="r">いちばん悪い歴史 1.04</span></div></div>`],['y','RL ラボと同じだ！ 学習した条件だけに合わせると、遅れ 0.12 s で 11.5 → 17.9 秒に崩れた。危機も毎回ちがう形で来るんだね。'],['s','seed で差は変わるから、⑤のタブで自分でも確かめてね。']]},
+ {w:1,c:{y:'happy',s:'happy'},i:[['n','⑦ ∞ のループ：製品と人、両方の輪を回す'],['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div><h3>製品の学習ループ</h3><span class="q">Dev ⇄ Ops</span><ul><li>MBD で検証を前へ（Shift-left）</li><li>OTA・現場データを次の改善へ</li><li><b>安全はワーストケースで設計し出荷時に固定</b>。OTA は検証済みの範囲だけ（前回と同じ前提）</li></ul></div>
+   <div><h3>人の学習ループ</h3><span class="q">測る ⇄ 動かす</span><ul><li>要る能力といる人の<b>ずれ</b>を毎年測る</li><li>育てる・社内公募で動かす・採る・組むを小さく早く</li><li>エンゲージメントと暗黙知を守る</li></ul></div></div><div class="band"><b>測る物差し</b>DORA の 4 指標（リードタイム・届け直す回数・変更の失敗率・復旧時間）＋人の指標（スキルの不足・学び直した人数・社内公募の異動・エンゲージメント）</div>`],['y','協業の強さは、回すたびに AI の答えが 0.3〜0.9 と揺れてたよ。'],['s','そこは<em>このモデルでは決めきれない、人が判断する所</em>。仮定を書き出し、測り、外れたら直す。そのループそのものが大事なの。'],['src','demo_talent/README.md より。数値はすべて仮定の式から出た値、各時代の施策の強さは筆者の解釈で、マツダの実データではありません']]},
+ {w:1,tone:1,c:{y:'think',s:'happy'},i:[['n','⑪ 締め：ゴールは R&amp;D の姿。DevOps は手段'],['y','じゃあ結局、DevOps のあるべき姿って何？'],['s','問いを逆にするの。<em>先に「2030 年の R&amp;D がどうなっていたいか」を決めて</em>、そこへ近づく手段として DevOps を入れる。'],['f',`<div class="hf" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><h3>R&amp;D の目標の姿</h3><span class="q">目的</span><ul><li>速さ：企画→量産 18 か月</li><li>構成：電気電子・電池・ソフト・AI が約半分</li><li>出荷時の品質と安全：<b>安全と法規適合は出荷時に固定</b></li><li>学ぶ速さ：届け直す 6 回/年、エンゲージメント 5.0</li></ul></div><div><h3>入れる順番</h3><span class="q">手段</span><ul><li>A 測る・追える土台（指標・記録・スキル台帳）</li><li>B 検証を前へ（MBD の継続的インテグレーション）</li><li>C 出荷後も学ぶ（OTA・MLOps）</li><li>D 人と組織の DevOps（測る→学ぶ→動く）</li></ul></div></div><div class="band"><b>24 通りを全部ためすと</b>点数だけなら「OTA から先に」が一番。でも OTA は土台と検証の後、という安全の条件で外しても、失う点数は 0.003（リードタイムで約 0.4 か月）だけ</div>`],['y','安全を先に置いても、ほとんど遅れないんだ！'],['s','順番は点数じゃなく条件で決めて、点数は「それでも目標に届くか」の確認に使うの。'],['src','demo_talent/README.md「締め：R&amp;D のあるべき姿と、そこへ向かう DevOps」より。目標値はデモの提案（エンゲージメント 5.0 と電動車 15% はマツダの公表）。数値は仮定の式から出た値']]}
+]},
+{h:['その6','これまでのOSSを、解こうとしている問題で並べ直す'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','OSSもたくさん出てきたよね…。Ragas、Langfuse、MLflow、DSPy…覚えきれない！'],['s','名前で覚えなくていいの。<em>どんな困りごとを解くか</em>で並べると、こうなる。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['f',`<div class="scroll"><table class="stack"><thead><tr><th>何をするか</th><th>解こうとしている問題</th><th>OSS（回）</th><th>ミニカーでは</th></tr></thead><tbody>
+   ${[['評価する','正解が一つでない回答の良し悪しを測りたい','Ragas・DeepEval（第3回）','コーチの文章が「根拠の数値」に沿っているか'],['観測する','なぜこの回答になったのか、内部を見たい','Langfuse・Opik（第4回）','RLの走りを1 Trace、判断を Span にして <em>Langfuse に送った</em>'],['実験する','何を変えて、何が変わったかを残したい','MLflow・Promptfoo（第5回）','報酬の重み・seedごとの成績を記録して比べる'],['最適化する','プロンプトを手で直し続けたくない','DSPy（第6回）','コーチのプロンプトを sim のスコアで最適化する'],['改善を自動化する','評価・観測・最適化を一つの流れにしたい','Future AGI（第6回）','観測 → 評価 → 改善を、一つのループにつなぐ']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="問題">${r[1]}</td><td data-l="OSS">${r[2]}</td><td data-l="ミニカー">${r[3]}</td></tr>`).join('')}</tbody></table></div>`],['s','<em>すべてを使う必要はない</em>よ。それぞれ、ループのどこかの問題を解こうとしているだけ。'],['y','ぼくが実際に使ったのは、Langfuseだけ。残りは「次に試したい」の欄に入ってる。…でも、どれが輪のどこに効くかは分かった！'],['src','各OSSの出典は第3〜6回の付録を参照。ミニカー欄は demo_rl・demo_coach の README（実施したこと・今後探索したい技術）より']]}
+]},
+{h:['その7','AI Engineeringは、誰がどう語っているか'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','そもそも「AI Engineering」って、誰が言い出したの？'],['s','3人の見方を、年ごとに並べてみよう。']]},
+ {w:1,i:[['f',`<div class="three">
+   <div class="era"><div class="v">2023年 職種として</div><div class="k">swyx</div><div class="d">基盤モデルがAPIやOSSで使えるようになり、研究者でなくソフトウェアエンジニアがAI製品を作る新しい職種「AI Engineer」が生まれる<br><span class="src">Latent Space 共同ホスト／記事 “The Rise of the AI Engineer”</span></div></div>
+   <div class="era"><div class="v">2024年 体系として</div><div class="k">Chip Huyen</div><div class="d">既存の基盤モデルの上にアプリケーションを作る技術として整理。利用が広がるほど失敗の影響も大きくなるため、<em>評価を中心に置く</em><br><span class="src">書籍『AI Engineering』（O'Reilly）</span></div></div>
+   <div class="era"><div class="v">2025年 ソフトウェア観として</div><div class="k">Karpathy</div><div class="d">コードを書く1.0、重みを学ぶ2.0に続き、自然言語でLLMを動かす<em>Software 3.0</em>の時代に入った<br><span class="src">講演 “Software Is Changing (Again)”</span></div></div></div>`],['src','出典：付録「情報源」を参照']]},
+ {c:{y:'surprised'},i:[['Y','第1回の「書く → 見せる → 頼む」だ!?']]},
+ {c:{s:'happy'},i:[['s','そう。第1回の地図は、<em>この人たちの見方をつないだもの</em>だったの。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['n','ミニカーでも：3つの作り方が、全部そろっていた'],['f',`<div class="three">
+   <div class="era"><div class="v">1.0 書く</div><div class="k">Pure Pursuit・MPC</div><div class="d">人が式で書いた制御。ミニカーバトルの MPPI も numpy で書いた</div></div>
+   <div class="era"><div class="v">2.0 見せる</div><div class="k">BC・DAgger・PPO</div><div class="d">手本の走りや報酬から、重みを学ぶ。<code>rl_ppo.json</code> は学習時の条件で 11.52 秒</div></div>
+   <div class="era"><div class="v">3.0 頼む</div><div class="k">AIコーチ</div><div class="d">走行の要約を渡して、言葉で直し方を頼む。sim で確かめてから採る</div></div></div>`],['y','そして3つとも、<em>評価はsimのタイムと接触</em>で同じ物差し。Chip Huyenの「評価を中心に置く」って、こういうことか。'],['src','数値は demo_rl・demo_battle・demo_coach の README より']]}
+]},
+{h:['その8','Spacesで公開するデモに書いておくこと'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['s','この講座の目標は、<em>最低3つのAI/MLデモを Hugging Face Spaces で公開</em>すること。'],['y','ぼくは AIコーチ・模倣学習ラボ・ミニカーバトルの3つ！ あとは README だね。']]},
+ {w:1,i:[['f',`<div class="hf">
+   ${[['1','第2回','どのようなモデルを使ったか'],['2','第1・2回','何を入力し、何を出力したか'],['3','第3回','どのように評価されていたか'],['4','第5回','実際に動かして何が分かったか'],['5','第4回','どのような失敗や予想外の結果があったか'],['6','第6〜8回','今後さらに探索してみたい技術']].map(r=>`<div><h3>${r[0]}</h3><span class="q">${r[1]}</span><br>${r[2]}</div>`).join('')}</div>`],['n','各Spaceの説明（README）に、この6つを短く書く。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['n','ミニカーでも：AIコーチの README に書いた6項目（抜粋）'],['f',`<div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>AIコーチの README</th></tr></thead><tbody>
+   ${[['1 モデル','LLM <code>Qwen2.5-72B-Instruct</code>＋ルールベースのコーチ。評価器は自作の簡易sim（学習したモデルではない）'],['2 入出力','rosbag → 吹き出し付きコース図・改善案・提案前後の比較'],['3 評価','提案のパラメータで3周。ベストラップ・壁接触・横ずれ rms を元と比べる'],['4 分かったこと','舵が効かない車：16.45 秒・接触15回 → 提案2回で <em>13.65 秒・接触0</em>'],['5 失敗','直しすぎて 12.10 → 12.30 秒に悪化。sim の「改善」が実機で効くとは限らない（実効舵角 14〜22° vs sim 27°）'],['6 今後','Optuna と比べる・DSPy でプロンプト最適化・Langfuse で記録・VLM のコーチ']].map(r=>`<tr><td data-l="">${r[0]}</td><td data-l="README">${r[1]}</td></tr>`).join('')}</tbody></table></div>`],['y','あれ、4と5は「作成時の試走（ルールベースのコーチ）」って書いてある。LLMで回した結果に書き換えなきゃ！'],['s','いいところに気づいたね。<em>自分で動かした結果</em>で書くのが一番大事。この後、自分のSpaceのREADMEを開いて書き足してね。'],['src','demo_coach/README.md の「デモの説明（講座の6項目）」より']]}
+]},
+{h:['その9','その先：各自の探索へ'],p:[
+ {w:1,c:{y:'think',s:'normal'},i:[['y','講座が終わったら、何から探索すればいい？'],['s','3つの方向を紹介するね。']]},
+ {w:1,i:[['f',`<div class="hf">
+   <div><h3>AI Agent</h3><span class="q">道具を使い、手順を自分で進めるAI</span><ul><li>観測・評価・改善のループが、さらに重要になる領域</li></ul></div>
+   <div><h3>評価を先に作る</h3><span class="q">作る前に、何で測るかを決める</span><ul><li>質問セットと指標を先に用意し、変更のたびに流す</li></ul></div>
+   <div><h3>探索を続ける場所</h3><span class="q">Hugging Face・GitHub・arXiv</span><ul><li>モデル・OSS・論文は毎日更新される。気になったものを一つずつ開いてみる</li></ul></div></div>`]]},
+ {c:{y:'surprised'},i:[['n','AI Agent なら'],['Y','コーチが自分でsimを何度も回すようになったら、直しすぎも自分で続けちゃう!?']]},
+ {c:{s:'normal'},i:[['n','だからこそ'],['s','任せる範囲が広いほど、<em>見て・測る仕組み</em>が先に要るの。']]},
+ {w:1,tone:1,c:{y:'happy',s:'normal'},i:[['n','ミニカーなら：「評価を先に作る」をこう書ける（説明用の架空のコード）'],['f',`<pre><span class="c"># 作る前に決める：評価用の走行セットと、合格ライン</span>
+EVAL_SET = ["sim_weak_steer", "sim_overdrive", "m05_mppi_ghost"]
+
+def passes(before, after):
+    <span class="c"># 「接触が少ない → 速い」の順。悪化した提案は採らない</span>
+    if after.contacts != before.contacts:
+        return after.contacts &lt; before.contacts
+    return after.best_lap &lt; before.best_lap
+
+<span class="c"># プロンプト・LLM・ループの回し方を変えるたびに、全部流す</span>
+for name in EVAL_SET:
+    before = run_sim(name, params)
+    after  = run_sim(name, coach(name, params))
+    print(name, "OK" if passes(before, after) else "NG")</pre>`],['y','これがあれば、LLMを別のモデルに替えた時も、プロンプトを直した時も、同じ物差しで比べられる。第3回の「何で測る？」が、最後に一番大事になって戻ってきた！'],['src','EVAL_SET・run_sim・coach・passes は説明用の名前。サンプル名は demo_coach/samples より']]},
+ {w:1,c:{s:'happy'},i:[['s','本講義で紹介したOSSを<em>すべて使う必要はありません</em>。この先に広い技術領域があることを知っていれば十分。']]}
+]},
+{h:['その10','第1回から第7回を、ふりかえる'],p:[
+ {w:1,c:{y:'think',s:'happy'},i:[['s','最終回だから、これまでの「今日の問い」をミニカーと一緒にふりかえってみよう。'],['y','8回分、ぼくのミニカーはずっと走ってたんだな…。']]},
+ {w:1,tone:1,i:[['f',`<div class="retro">
+   ${[['第1回','Software 2.0からAI Engineeringへ','「ルールを書く」より「例を見せる」ほうが早そうなことは？','手本の2周を見せるだけで、模倣の方策（BC）が走った'],
+      ['第2回','モデルを探索する','5つの問いで説明できる？','模倣ラボのMLPを tiny〜large の4つの大きさで比べ、<code>modelcard.py</code> で1モデル＝1リポジトリに'],
+      ['第3回','モデルをどう評価するか','デモの「良さ」は何で測れる？','NNは舵の誤差 1.15° と小さいのに、<em>1周もできなかった</em>。オフラインの数字だけでは選べない'],
+      ['第4回','AI/MLはなぜ失敗するのか','失敗はどこが原因？','遅れ0.12 sでRLが 11.5 → 17.9 秒。壁接触の原因は「速度超過で横滑り」が6割以上'],
+      ['第5回','試して、比べる','何を一つ変えて、何が変わった？','周回ボーナスを 2 → 30 にしたら、11.58 → <em>14.28 秒に遅くなった</em>'],
+      ['第6回','AIにAIを改善させる','AIに任せられる試行錯誤は？','コーチの自動改善ループで 16.45 秒・接触15回 → 13.65 秒・接触0'],
+      ['第7回','MLOpsと継続的な機械学習','半年後も同じように動く？','峠のブレーキ温度ラボ：冬のデータの v1 は夏の峠で 450℃超え 74 件を<em>全部見逃し</em>。モデルは開発の道具、安全はワーストケースで設計し出荷時に固定']].map(r=>`<div><b>${r[0]}</b><span class="t2">${r[1]}</span><span class="q2">${r[2]}</span>${r[3]}</div>`).join('')}
+   <div class="now"><b>第8回</b><span class="t2">AI Engineeringと継続的改善</span><span class="q2">それらを、一つの輪に</span>Observe → Evaluate → Improve → Validate → Deploy</div></div>`],['src','数値は demo_imitation・demo_rl・demo_coach・demo_battle・demo_brake の README（作成時の試走）より']]},
+ {c:{y:'surprised'},i:[['Y','どの回も、予想と違う結果が出てる!?']]},
+ {c:{s:'happy'},i:[['s','それが<em>探索した証拠</em>。予想どおりなら、何も学んでいないのと同じだからね。']]}
+]},
+{h:['その11','振り返りと、最後の問い'],p:[
+ {w:1,c:{y:'happy',s:'normal'},i:[['s','今日のまとめ。'],['f',`<div class="eq">
+   <div><i>対象</i><span>モデル → 組み合わせ → システム全体</span>結果に効くのはモデルだけではない</div>
+   <div><i>部品</i><span>Prompt・Retrieval・Context・Model・Tool</span>Dataset × Evaluation でシステム全体を測る</div>
+   <div><i>ループ</i><span class="r">Observe→Evaluate→Improve→Validate→Deploy</span>第3〜7回が、それぞれ輪の一か所</div>
+   <div><i>OSS</i><span>名前でなく、解く問題で</span>すべてを使う必要はない</div>
+   <div><i>安全</i><span class="r">ワーストケースで設計し、出荷時に固定</span>回すのは開発の中の輪と検証済みの範囲。環境まで残して再現できるように</div>
+   <div><i>組織</i><span>製品の輪 ∞ 人の輪</span>人材ポートフォリオのずれを毎年測り、小さく早く動かす</div>
+   <div><i>人</i><span>swyx／Chip Huyen／Karpathy</span>職種・体系・ソフトウェア観</div>
+   <div><i>公開</i><span>Spaces × READMEの6項目</span>自分で動かした結果で書く</div></div>`]]},
+ {w:1,tone:1,c:{y:'think',s:'normal'},i:[['l','振り返り：資料を閉じて、覚えていることを書き出そう。<br>・どのようなモデルを使ったか　・何を入力し、何を出力したか　・どのように評価されていたか<br>・実際に動かして何が分かったか　・どのような失敗や予想外の結果があったか　・今後さらに探索してみたい技術'],['S','最後の問い：第1回の「プログラムを書かずに、ソフトウェアは作れるのか？」に、今ならどう答えますか？']]},
+ {c:{y:'think'},i:[['n','第1回のユウ'],['y','「プログラムを書かずにソフトウェアを作る!? そんなの無理でしょ！」']]},
+ {c:{y:'happy'},i:[['n','今日のユウ'],['y','「方策はPPOが書いてくれたし、直し方はコーチが言葉で出してくれた。でもぼくは、<em>何で測るか</em>を書き続けてた。」']]},
+ {w:1,c:{y:'happy',s:'happy'},i:[['y','RLラボのPythonで一番長かったのも、学習じゃなくて sim と評価と分析だった。書くものが「手順」から「物差しと輪」に変わったんだ。'],['s','正解・不正解はないよ。自分の記憶と言葉で書いて、共有してね。この先も、気になったものを自分の探索に持ち込んでみて。'],['Y','ぼくのミニカー、まだまだ速くなる！ 次は実機の bag で輪を回すぞ！']]}
+]}
+];
+
+document.getElementById('book').innerHTML=
+ `<section class="sheet"><div class="grid">${COVER}</div></section>`+
+ PAGES.map((pg,k)=>`<section class="sheet"><div class="ch"><b>${pg.h[0]}</b><h2>${pg.h[1]}</h2></div><div class="grid">${pg.p.map(panel).join('')}</div>${k===PAGES.length-1?'<div class="fin">おわり ― 探索は、つづく！</div>':''}</section>`).join('')+
+ `<p class="src" style="text-align:center">講義資料「第8回 AI Engineeringと継続的改善」をもとにしたマンガ解説。登場人物はオリジナルです。ミニカーの数値・構成は各デモのREADME（作成時の試走）より。峠のブレーキ温度ラボの数値は合成データ（demo_brake/README.md）、人材ポートフォリオ・タイムマシンの数値は仮定の式から出た値で、マツダの実データではありません（demo_talent/README.md）。<br><b>「評価を先に作る」のミニカー版コードは説明用の架空のコードです。</b>そのままでは動きません。継続的改善のループの図は模式図です。</p>`;
+}
+</script>

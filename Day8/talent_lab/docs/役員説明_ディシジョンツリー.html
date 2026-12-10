@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人材ポートフォリオ 役員説明</title>
+<meta name="claude:search" content="役員向けに、会社が置かれている状況から、現在とあるべき人材ポートフォリオ、そのギャップ、ギャップへの人事施策までを一枚のディシジョンツリーにまとめたページ。各ギャップで検討した選択肢のうち、採る道と採らない道を根拠の数字つきで並べる。下に人材構成の比較バー、結果、役員に決めてほしいことが続く。人材戦略の意思決定ツリー、経営会議資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 経営会議の一枚資料。結論が先、数字は出典の区分つき、飾りなし
+   IDEA: 意思決定ツリー。状況という根から、ギャップごとに枝が分かれ、採らない道は行き止まり、採る道だけが施策へ伸びる
+   PICTURE: 左の根（状況）から 6 本の枝。各枝 ギャップ → 判断の菱形 → 採る施策。採る道だけ濃いピンクの線
+   COLOUR and TYPE: 氷色の地、インク、ピンク 1 色を「採る道」だけに。Noto Sans JP、数字は Space Grotesk
+   LAYOUT: 結論と主要数字 → ツリー（主役）→ 人材構成のバー → 結果 → 決めてほしいこと → 注意と出典 */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3342);--mute:light-dark(#4f6b77,#9dbcc7);--line:light-dark(#06222e40,#dff1f750);--acc:light-dark(#e0105f,#ff4f92);--accbg:light-dark(#ffe6ef,#3a1229);--no:light-dark(#eef5f8,#0a2b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.2;margin:.2em 0 .4em;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+.lead{max-width:62em;font-size:17px;margin:0}
+.meta{color:var(--mute);font-size:14px;margin:0}
+.num{font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-weight:700;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.kpi{background:var(--card);border-radius:10px;padding:14px 16px}
+.kpi .num{font-size:clamp(22px,2.4vw,30px);display:block;line-height:1.2}
+.kpi p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);white-space:nowrap}
+/* tree */
+.tree{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 36px;margin-top:12px}
+.root{background:var(--ink);color:var(--bg);border-radius:12px;padding:18px;align-self:start;position:sticky;top:16px}
+.root h3{margin:0 0 8px;font-size:18px}.root ul{margin:0;padding-left:1.1em;font-size:14px}.root li{margin:6px 0}
+.root .src{color:inherit;opacity:.75}
+.root .ask{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff40;font-weight:700;font-size:16px}
+.heads,.row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,1.35fr) minmax(0,1.35fr);gap:26px}
+.heads{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:8px}
+.rows{display:grid;gap:16px;position:relative}
+.rows::before{content:"";position:absolute;left:-19px;top:48px;bottom:48px;border-left:2px solid var(--line)}
+.row{position:relative}
+.row::before{content:"";position:absolute;left:-19px;width:19px;top:50%;border-top:2px solid var(--line)}
+.c{background:var(--card);border-radius:10px;padding:12px 14px;position:relative;font-size:14px}
+.c:not(:last-child)::after{content:"";position:absolute;right:-22px;top:calc(50% - 6px);border:6px solid transparent;border-left:10px solid var(--line)}
+.c.dec::after{border-left-color:var(--acc)}
+.c h4{margin:0 0 4px;font-size:16px}
+.c .big{font-size:20px;display:block;line-height:1.3}
+.c p{margin:4px 0}
+.gap .big{color:var(--acc);white-space:normal}
+.dec .q{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.dec .q::before{content:"";flex:none;width:11px;height:11px;transform:rotate(45deg);background:var(--acc)}
+.opt{background:var(--no);border-radius:6px;padding:6px 8px;margin-top:6px;color:var(--mute)}
+.opt b{color:var(--ink);font-weight:500;text-decoration:line-through;text-decoration-color:var(--mute)}
+.opt::before{content:"採らない";font-size:12px;font-weight:700;margin-right:6px;padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+.act{background:var(--accbg);outline:2px solid var(--acc);outline-offset:-2px}
+.act .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:1px 7px;margin-bottom:4px}
+.act b{display:block;font-size:15px}
+.res{font-weight:700;color:var(--acc)}
+/* bars */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 12px;align-items:center;font-size:14px}
+.br .lab{grid-row:span 2}
+.bar{height:12px;border-radius:0 4px 4px 0;background:var(--mute)}
+.bar.t{background:var(--acc)}
+.bv{display:flex;align-items:center;gap:8px}.bv .num{font-size:13px;font-weight:500}
+.key{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:6px 0 14px;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.dv{display:grid;grid-template-columns:13em minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:14px}
+.axis{position:relative;height:14px}
+.axis::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:1px solid var(--line)}
+.axis span{position:absolute;top:1px;height:12px;border-radius:3px}
+.dv .num{text-align:right;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n{text-align:right;font-family:"Space Grotesk","Noto Sans JP",sans-serif;white-space:nowrap}
+td.n.up{color:var(--acc);font-weight:700}
+.asks{counter-reset:a;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.asks li{background:var(--card);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.asks li::before{counter-increment:a;content:counter(a);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px/28px "Space Grotesk",sans-serif;text-align:center}
+.note{font-size:14px;color:var(--mute);max-width:70em}
+a{color:inherit}
+.scroll{overflow-x:auto}
+@media(max-width:1080px){
+ .tree{grid-template-columns:minmax(0,1fr);gap:16px}.root{position:static}
+ .rows::before,.row::before,.heads{display:none}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--card);padding:10px;border-radius:12px}
+ .c{background:var(--no)}.c::after{display:none}.act{background:var(--accbg)}
+ .c::before{content:attr(data-s);display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:7.5em minmax(0,1fr)}.dv{grid-template-columns:8.5em minmax(0,1fr) 3.6em}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.act{transition:transform .2s}.act:hover{transform:translateY(-2px)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="meta">役員説明用・ディシジョンツリー｜第8回 デモ詳細レポート（マツダ人材ポートフォリオ・タイムマシン）より｜2026年12月</p>
+<h1>人を切らずに、エンジンからソフト・AI へ人を動かし、MBD と学習ループで 1 人あたりの開発量を上げる</h1>
+<p class="lead">稼ぐ力が細り、未来の利益は 5 つの力しだいで黒字にも赤字にも振れます。どの未来でも効くのは、人の構成を入れ替えながら開発の速さを上げる道でした。下のツリーは、ギャップごとに検討した選択肢と、採る道・採らない道の根拠です。</p>
+<div class="kpis">
+ <div class="kpi"><span class="num">1.0%</span><p>2026 年 3 月期の営業利益率（515 億円）。米国関税で −1,549 億円 <span class="src">公表</span></p></div>
+ <div class="kpi"><span class="num">約 1,100 億円</span><p>2030 年度の営業利益、5 つの力を中央で入れた場合。逆風が重なると約 −200 億円 <span class="src">モデル</span></p></div>
+ <div class="kpi"><span class="num">約 330 人不足</span><p>ソフト・電子・AI の人。今のままだと 2030 年に約 640 人不足 <span class="src">モデル</span></p></div>
+ <div class="kpi"><span class="num">22.3 → 18.6 か月</span><p>企画から量産まで。2030 プランをやった場合（今のままは 20.2 か月） <span class="src">モデル</span></p></div>
+</div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>ディシジョンツリー：状況 → 現在とあるべき姿 → ギャップ → 判断 → 施策</h2>
+<div class="tree">
+ <aside class="root">
+  <h3>状況（根）</h3>
+  <ul>
+   <li>2026 年 3 月期：営業利益 515 億円・台数 122.3 万台。関税で 1,549 億円の減益 <span class="src">公表</span></li>
+   <li>2027 年 3 月期の会社見通しは営業利益 1,500 億円。その先は横ばいが基本線 <span class="src">公表・仮定</span></li>
+   <li>5 つの力（地域の BEV・HEV 比率、新興メーカー、レンタカー・カーシェア、部品価格、レアアース）を入れると 2030 年度は中央 約 1,100 億円、逆風 約 −200 億円、追い風 約 1,570 億円 <span class="src">モデル</span></li>
+   <li>一番効くのは部品・原材料（−522 億円）と HEV・自社 EV の投入の遅れ（−364 億円） <span class="src">モデル</span></li>
+   <li>欧州 CO2 は 2030 年に 49.5 g/km。国内の SDV 人材は 2030 年に約 5.1 万人必要 <span class="src">公表</span></li>
+  </ul>
+  <p class="ask">問い：2030 年に向けて、人材ポートフォリオをどう組み替えるか</p>
+ </aside>
+ <div>
+  <div class="heads"><span>現在 → あるべき姿（2030 年）</span><span>ギャップ</span><span>判断（検討した選択肢）</span><span>施策（採る道）</span></div>
+  <div class="rows">
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>ソフト・電子・AI</h4><span class="big num">2,620 → 3,470 人</span><p>現在すでに 2,950 人が必要 <span class="src">モデル</span></p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">+850 人</span><p>5 年で増やす人数。今のままだと 2030 年に 640 人不足</p></div>
+    <div class="c dec" data-s="判断"><p class="q">どうやって増やすか</p>
+     <div class="opt"><b>解雇して採り直す</b>：「1975 年に解雇していたら」は稼ぐ力 0.72・人と組織 0.85（史実 1.00）</div>
+     <div class="opt"><b>外部採用だけで埋める</b>：国の見通しで SDV 人材は 2030 年に約 5.1 万人必要。給与の伸びも SUBARU +12% に対し +4.6%</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>社内公募・配置転換＋育成＋キャリア採用の組み合わせ</b><p>雇用維持 0.90・育成 0.85・採用 0.70。AX 人材 400 人を前倒しし、制御・電池・認証の学び直しを常設</p><p class="res">2030 年の不足 640 人 → 270 人</p></div>
+   </div>
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>機械・エンジン設計</h4><span class="big num">4,800 → 4,320 人</span><p>R&amp;D のエンジン・パワートレインは 875 → 666 人 <span class="src">モデル</span></p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">約 480 人分の仕事が減る</span><p>エンジンの種類を半分以下、制御ソフトを 2/3 に <span class="src">公表</span></p></div>
+    <div class="c dec" data-s="判断"><p class="q">減る仕事の人をどうするか</p>
+     <div class="opt"><b>人員を削減する</b>：危機に人を切ると、暗黙知と信頼が長く戻らない。感度の 1 位は危機の時代の雇用維持</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>電池・電気電子・ソフトへ配置転換する</b><p>1975 年のオールマツダ出向（延べ約 7,900 人、解雇なし）と e-MAZDA（約 300 人）の型を使う</p><p class="res">ソフト・電子・AI の不足を埋める一番の供給源になる</p></div>
+   </div>
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>MBD・CAE・デジタル</h4><span class="big num">3,250 → 3,420 人</span><p>EV の開発工数 50% 減・開発生産性 3 倍が公表目標</p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">今すでに 130 人不足</span><p>今のままだと 2030 年に 260 人不足、リードタイムは 20.2 か月</p></div>
+    <div class="c dec" data-s="判断"><p class="q">人を増やすか、1 人あたりの開発量を上げるか</p>
+     <div class="opt"><b>R&amp;D の人数を増やす</b>：R&amp;D の人数は会社全体が伸びる分しか増やせない。2035 年もほぼ横ばい</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>MBD と DevOps で 1 人あたりの開発量を上げる</b><p>MBD・共通化 0.95、DevOps 0.45 → 0.85。クルマ 1 台分のモデルを毎日回す</p><p class="res">企画→量産 18.6 か月。R&amp;D は今のままより約 260 人少なく回せる</p></div>
+   </div>
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>ものづくり・生産技術</h4><span class="big num">9,560 → 9,660 人</span><p>国内生産 70 万台を維持し、EV とエンジン車を混流 <span class="src">公表</span></p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">2030 年に 270 人不足</span><p>プランをやっても残るギャップ <span class="src">モデル</span></p></div>
+    <div class="c dec" data-s="判断"><p class="q">EV 用の設備と人をどう用意するか</p>
+     <div class="opt"><b>EV 専用ラインを作る</b>：公表の混流方式は初期投資 85% 減・量産準備 80% 減</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>既存ラインで混流し、生産技術の人を育てる</b><p>電動化の生産技術を学び直しの対象に入れる</p><p class="res">ここはまだ埋まりきらない。採用枠の配分で見直す課題</p></div>
+   </div>
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>稼ぐ力（組織の絞り込み）</h4><span class="big num">1.04 → 1.27 億円</span><p>連結従業員 1 人あたり売上高。目標は SUBARU の水準 <span class="src">公表</span></p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">約 1 万人</span><p>同じ売上高を SUBARU より約 1 万人多い人で稼ぐ。営業利益率 4.4% 対 9.3%（2024〜25 年 3 月期）</p></div>
+    <div class="c dec" data-s="判断"><p class="q">どこまで自前で持つか</p>
+     <div class="opt"><b>SDV をすべて自前で作る</b>：稼ぐ力 0.95</div>
+     <div class="opt"><b>SUBARU 流に絞るだけ</b>：稼ぐ力 1.01 に上がるが、未来への備えは 0.95 に下がる</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>共通部分は組み、差別化に人を集める</b><p>長安・トヨタ・電池で協業し、電動化投資を 1.2 兆円に抑える。自前は「走る歓び」の制御と体験に集中（協業 0.90・集中 0.85）</p><p class="res">反例：「5 チャネルに広げなかったら」は 1.05</p></div>
+   </div>
+
+   <div class="row">
+    <div class="c" data-s="現在 → あるべき姿（2030 年）"><h4>測る仕組みと安全</h4><span class="big num">4.9 → 5.0 以上</span><p>ワークエンゲージメント（2028 年 3 月期の目標）。研修時間は非開示。2024 年に認証試験の不正 <span class="src">公表</span></p></div>
+    <div class="c gap" data-s="ギャップ"><span class="big num">同じ画面で測れていない</span><p>人の指標（スキル不足・学び直し・異動）と開発の指標（リードタイム・失敗率）がつながっていない</p></div>
+    <div class="c dec" data-s="判断"><p class="q">何から先に入れるか</p>
+     <div class="opt"><b>OTA と出荷後の学習を先に入れる</b>：点数の上積みは 0.003 だけで、安全と法規適合のリスクが残る</div></div>
+    <div class="c act" data-s="施策"><span class="tag">採る道</span><b>測る・追える土台 → 前倒しの検証 → 出荷後の学習 → 人の DevOps の順に入れる</b><p>安全機能は出荷時に固定する</p><p class="res">エンゲージメント 5.19（換算）、変更の失敗率 14.4% → 13.1%</p></div>
+   </div>
+
+  </div>
+ </div>
+</div>
+<p class="note">人数は単体の従業員数をモデルで 5 つの能力に分けた推定で、10 人単位に丸めています。「あるべき姿」は 2030 プランをやったときに 2030 年に必要な人数です。ギャップの「不足」は、その年の必要な人数から実際の人数を引いた値です。</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>現在とあるべき人材ポートフォリオ：総数はほぼ同じで、中身を入れ替える</h2>
+<div class="two">
+ <div>
+  <p class="meta">会社全体（単体・推定）：2025 年の人数と、2030 年に必要な人数</p>
+  <div class="key"><span><i style="background:var(--mute)"></i>現在（2025 年）</span><span><i style="background:var(--acc)"></i>あるべき姿（2030 年に必要）</span></div>
+  <div class="bars" id="pool"></div>
+ </div>
+ <div>
+  <p class="meta">R&amp;D の技術領域（推定）：2025 年 → 2030 年（プラン）の増減。総数は 5,147 → 5,124 人</p>
+  <div class="key"><span><i style="background:var(--mute)"></i>減らす領域</span><span><i style="background:var(--acc)"></i>増やす領域</span></div>
+  <div class="bars" id="rd"></div>
+ </div>
+</div>
+<p class="note">R&amp;D の人数と領域の構成はマツダが公表していないため、研究開発費 × 人件費の割合 ÷ 平均給与から推定し、領域の配分は仮定です。電気電子・電池・ソフト・AI の割合は 40% → 47% になります。</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>この道を通ると：先に開発の速さが変わり、利益の差は後から小さく出る</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>指標（2030 年、モデル）</th><th>今のまま</th><th>2030 プランをやる</th><th>マツダの公表目標</th></tr></thead>
+<tbody>
+<tr><td>営業利益（欧州 CO2 のプール代を引いた後）</td><td class="n">1,181 億円</td><td class="n up">1,298 億円</td><td>利益率 約 4% 改善</td></tr>
+<tr><td>企画→量産・配信</td><td class="n">20.2 か月</td><td class="n up">18.6 か月</td><td>EV 開発工数 50% 減</td></tr>
+<tr><td>価値を届け直す回数</td><td class="n">4.8 回/年</td><td class="n up">6.2 回/年</td><td></td></tr>
+<tr><td>変更の失敗率</td><td class="n">14.4%</td><td class="n up">13.1%</td><td></td></tr>
+<tr><td>ワークエンゲージメント（換算）</td><td class="n">4.89</td><td class="n up">5.19</td><td>5.0 以上（2028 年 3 月期）</td></tr>
+<tr><td>R&amp;D の人数</td><td class="n">5,384 人</td><td class="n up">5,124 人</td><td></td></tr>
+<tr><td>電動車（EV）比率</td><td class="n">14%</td><td class="n up">15%</td><td>約 15%（20〜25 万台）</td></tr>
+</tbody></table></div>
+<p class="note">どの未来でも効くか：5 つの力の 3 つのシナリオ（中央・逆風・追い風）すべてで、プランは今のままより 2030 年度の営業利益が 57〜96 億円上で、リードタイムの差（20.2 → 18.6 か月）は変わりませんでした。別の歴史 30 本で試すと、史実だけに合わせて最適化した方針の最悪は 0.95（5 つの力を入れた場合）、別の歴史でも鍛えた方針は 1.02 でした。最適化の結果は、条件を変えて試してから採ります。</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>役員に決めてほしいこと</h2>
+<ol class="asks">
+ <li><b>「人を切らずに構成を入れ替える」を会社の方針として明言する。</b>エンジン・実験の人を社内公募と配置転換で電池・電気電子・ソフトへ動かします。2027 年からの 5 年で、ソフト・電子・AI を約 850 人増やす前提です。</li>
+ <li><b>2027 年度から「測る土台」に先に投資する。</b>人の指標（スキル不足・学び直し・異動・エンゲージメント）と開発の指標（リードタイム・失敗率・届け直す回数）を、毎月同じ画面で見ます。OTA や出荷後の学習は、この土台と検証の後に入れます。</li>
+ <li><b>方針の前提を毎年見直す。</b>2030 年度の利益は中央 約 1,100 億円と逆風 約 −200 億円で約 1,300 億円の幅があります。部品・原材料の価格と HEV・自社 EV の投入時期を、毎年の見直しの入口にします。</li>
+</ol>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap note">
+<p><b>数字の区分</b>：「公表」はマツダ・SUBARU の決算資料、有価証券報告書、統合報告書と国の資料の値です。「モデル」は実績に合わせて較正したシミュレーションの値で、史実の方針・史実の環境＝1.00 の比や推定の人数です。施策の強さ（0〜1）は公開資料からの筆者の読みです。見るのは水準ではなく、方針を変えたときの差と向きです。</p>
+<p><b>出典</b>：<a href="https://car.watch.impress.co.jp/docs/news/2107979.html">マツダ 2026 年 3 月期決算・中期の取り組み（Car Watch）</a>、<a href="https://newsroom.mazda.com/en/publicity/release/2025/202503/250318a.html">マツダ マルチソリューション説明会 2025</a>、<a href="https://www.mazda.com/en/sustainability/social/human-capital/">マツダ 人的資本</a>、<a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/01sdv_wg/pdf/r6dx01sdv1.pdf">経済産業省 SDV 人材の見通し</a>、<a href="https://climate.ec.europa.eu/eu-action/transport-decarbonisation/road-transport/cars-and-vans_en">欧州委員会 乗用車の CO2 基準</a>。5 つの力の出典（IEA・ACEA・EIA・JATO ほか）と計算の詳細は第8回 デモ詳細レポートの ⑧・⑩・⑩-2・⑪ にあります。</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("ja-JP");
+const pools=[["ソフト・電子・AI",2620,3470],["MBD・CAE・デジタル",3250,3420],["機械・エンジン設計",4800,4320],["ものづくり・生産技術",9560,9660],["販売・サービス",2540,2480]];
+const pm=Math.max(...pools.flatMap(p=>[p[1],p[2]]));
+document.getElementById("pool").innerHTML=pools.map(([l,a,b])=>`<div class="br"><span class="lab">${esc(l)}</span><div class="bv"><div class="bar" style="width:${a/pm*82}%"></div><span class="num">${fmt(a)}</span></div><div class="bv"><div class="bar t" style="width:${b/pm*82}%"></div><span class="num">${fmt(b)}</span></div></div>`).join("");
+const rd=[["ソフト・SDV・コネクテッド",669,869],["データ・AI・ADAS",360,460],["電池・電動駆動",309,358],["MBD・CAE",669,672],["実車の実験・評価",154,154],["電気・電子（E/E）",721,716],["デザイン・内装",412,359],["シャシー・車両運動",463,410],["ボデー・衝突安全",515,461],["エンジン・パワートレイン",875,666]];
+const rm=Math.max(...rd.map(r=>Math.abs(r[2]-r[1])));
+document.getElementById("rd").innerHTML=rd.map(([l,a,b])=>{const d=b-a,w=Math.abs(d)/rm*48;const st=d>=0?`left:50%;width:${w}%;background:var(--acc)`:`right:50%;width:${w}%;background:var(--mute)`;return `<div class="dv"><span>${esc(l)}</span><div class="axis"><span style="${st}"></span></div><span class="num">${d>0?"+":""}${fmt(d)}</span></div>`}).join("");
+}
+</script>
+</body>
+</html>
