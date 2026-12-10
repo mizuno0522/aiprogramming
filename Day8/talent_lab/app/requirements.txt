@@ -1,0 +1,9 @@
+gradio>=6.0
+plotly>=5.20
+numpy
+pandas<3
+scipy
+optuna>=4.0
+cmaes>=0.10
+matplotlib>=3.7
+pytest
