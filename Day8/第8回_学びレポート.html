@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第8回 学びレポート</title>
+<meta name="claude:search" content="AI講座第8回「AI Engineeringと継続的改善」の学びレポート。継続的改善のループ、AIシステムの部品、OSSの並べ直し、AI Engineeringを語る3人と、演習の人材ポートフォリオ・タイムマシンで分かったこと、予想と違ったこと、次に試したいこと、今日の問いへの答えをまとめた読み物。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a learning report to share, calm and scannable
+   IDEA a weekly leader page: red tab, headline, panels divided by rules (same as lecture 3)
+   PICTURE bars: missed overheat trips in a year by retraining rule
+   COLOUR white, ink #121212, red #e3120b, slate #2e6f8e, pale panels #e3ecf0; night #10191e
+   TYPE Noto Serif JP 700 display + Noto Sans JP
+   LAYOUT laptop: title + conclusion left, chart panel right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5359,#a9b6bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d3);--panel:light-dark(#e3ecf0,#17252c);--rule:light-dark(#c9d3d8,#2b3b43);--quiet:light-dark(#9fb1ba,#4f6570)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 12px}
+h1,h2{font-family:"Noto Serif JP",serif;letter-spacing:-.01em;line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);margin:14px 0 10px}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+h3{font-size:17px;margin:22px 0 6px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.lead{font-size:17px;max-width:38em}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--panel);padding:22px 22px 18px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel p.sub{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;gap:10px 12px;align-items:center;position:relative}
+.bars .nm{font-size:14px;line-height:1.35}
+.bars .nm small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:26px}
+.fill{height:100%;background:var(--quiet)}
+.fill.hi{background:var(--red)}
+.fill.mid{background:var(--slate)}
+.chance{position:absolute;top:-6px;bottom:-6px;left:33.3%;border-left:2px dashed var(--ink);opacity:.55}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.toc{display:flex;gap:6px 18px;overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px);font-size:14px;white-space:nowrap;background:var(--bg)}
+.toc a{color:var(--ink);text-decoration:none;flex:none}
+.toc a:hover,.toc a:focus-visible{color:var(--red);text-decoration:underline}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}
+section.band{border-bottom:1px solid var(--rule)}
+section .wrap{max-width:860px}
+section a{color:var(--slate)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--panel);padding:16px 18px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;font-size:15px}
+#mat .wrap{max-width:1180px}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.rank span{background:var(--panel);padding:4px 10px;font-size:14px}
+.rank i{font-style:normal;color:var(--mute)}
+.ans{border-left:4px solid var(--red);padding:2px 0 2px 16px;margin:16px 0}
+ol{padding-left:1.4em}
+code{font-size:14px;background:var(--panel);padding:1px 5px;overflow-wrap:anywhere}
+.src li{font-size:15px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bars{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}}
+
+.pair{display:grid;grid-template-columns:max-content minmax(0,1fr) 5.2em;gap:6px 12px;align-items:center}
+.pair .nm{font-size:14px;line-height:1.3;grid-row:span 2}
+.pair .bar{height:18px;position:relative}
+.pair .f{height:100%;background:var(--slate)}
+.pair .f.d{background:var(--red)}
+.pair .f.x{background:repeating-linear-gradient(45deg,var(--red) 0 6px,transparent 6px 12px)}
+.pair .nm small{display:block;color:var(--mute);font-size:13px}
+.pair .v{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 0 0}
+.key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+figure.fig{margin:14px 0;border:1px solid var(--rule);background:#fff}
+figure.fig img{display:block;width:100%;height:auto}
+.sub{margin-top:8px}
+.sub h3{font-size:19px;margin:28px 0 8px}
+#m2 .wrap{max-width:1180px}
+#m2 table{font-size:14px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em}}
+
+.stk{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 12px;align-items:center}
+.stk .nm{font-size:14px;line-height:1.3}
+.stk .bar{display:flex;height:26px;font-size:12px;font-weight:700;color:#fff}
+.stk .bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.stk .y{background:var(--slate)}.stk .n{background:var(--quiet);color:var(--ink)}.stk .r{background:var(--red)}
+p.cap{font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+<style>.fig figcaption{font-size:.86rem;color:var(--mute);margin-top:.35rem;line-height:1.6}.tw{overflow-x:auto}</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <span class="tab">AIプログラミングラボ2026</span>
+      <h1>第8回 学びレポート<br>AI Engineeringと継続的改善</h1>
+      <p class="meta">2026年12月11日（金）・第8回「AI Engineering と継続的改善」（最終回）・HILO</p>
+      <p class="lead">第2〜7回で一つずつ学んだ「知る・測る・失敗を見る・比べる・任せる・使い続ける」を、<b>一つのAIシステムの継続的改善のループ</b>（Observe → Evaluate → Improve → Validate → Deploy）としてつなぎ直しました。演習の人材ポートフォリオ・タイムマシンでは、<b>史実だけに合わせて最適化した方針は別の歴史で崩れる</b>ことと、<b>過去に合うモデルが未来も当てるとは限らない</b>ことを、指摘を受けて作り直しながら確かめました。</p>
+    </div>
+    <figure class="panel" style="margin:0">
+      <h2>別の歴史 30 本で、いちばん悪い歴史の点数</h2>
+      <p class="sub">ショックの時期と大きさを変えた 30 本の歴史で試した最低点（史実の方針・史実の環境＝1.00、CMA-ES 各 250 回・seed 0）</p>
+      <div class="bars"><div class="nm">史実の方針</div><div class="track"><div class="fill " style="width:22.9%"></div></div><div class="val">0.83</div><div class="nm">AI：史実だけで最適化</div><div class="track"><div class="fill " style="width:60.0%"></div></div><div class="val">0.96</div><div class="nm">AI：別の歴史でも鍛えた</div><div class="track"><div class="fill mid" style="width:82.9%"></div></div><div class="val">1.04</div></div>
+      <p class="note">史実だけに合わせた方針は 1.00 を割り、別の歴史でも鍛えた方針は崩れませんでした。点数は仮定のモデルの値です。</p>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次"><a href="#s0">概要</a><a href="#mat">予習と講座の資料</a><a href="#m1">① 今日知った「システム全体を育てる」ための考え方</a><a href="#m2">② 自分のモデルについて分かったこと</a><a href="#m3">③ 予想と違ったこと</a><a href="#m4">④ 次に試したいこと</a><a href="#m5">⑤ 今日の問い「あなたのデモは、輪のどこで止まっていますか？」</a><a href="#src">出典</a></nav>
+<section class="band" id="s0"><div class="wrap">
+<h2>概要</h2>
+<p>今日のテーマは「良いAIシステムは、どう育てていく？」でした。第2〜7回は、モデルを知る・測る・失敗を見る・比べる・AI に任せる・使い続ける、を一つずつ別の話として扱ってきました。最終回は、それらを <strong>一つのAIシステムの継続的改善</strong> としてつなぎ直しました。</p>
+<p>講義で学んだことは次のとおりです。</p>
+<ul>
+<li>改善の対象が <strong>モデル → 組み合わせ → システム全体</strong> へ広がったこと</li>
+<li>一つのAIシステムを作る部品（Prompt・Retrieval・Context・Model・Tool と、それを測る Dataset × Evaluation）</li>
+<li><strong>継続的改善のループ</strong>（Observe → Evaluate → Improve → Validate → Deploy）</li>
+<li>これまでの OSS を「解こうとしている問題」で並べ直すこと</li>
+<li>AI Engineering を語る 3 人（swyx・Chip Huyen・Karpathy）の見方</li>
+</ul>
+<p>演習では「マツダ人材ポートフォリオ・タイムマシン」を作り、Colab で動かしました。1970〜2035 年のマツダを 1 年きざみでシミュレーションし、オイルショック・バブル崩壊・リーマンショック・CASE と危機が来るたびに、<strong>組織と人の施策</strong> を変えると、会社と人がどう変わるかを見ます。施策は、雇用を守る・育てる・採る・絞る・MBD に投資する・学習ループを回す・他社と組む、の 7 つです。進め方は次のとおりです。</p>
+<ol type="1">
+<li>Optuna に施策を最適化させる</li>
+<li>別の歴史で頑健性を確かめる</li>
+<li>国内 7 社と比べる</li>
+<li>2030 年の未来をファイブフォースで揺らす</li>
+<li><strong>R&amp;D のあるべき姿から逆算して、DevOps をどの順番で取り入れるか</strong> をまとめる</li>
+</ol>
+<p>なぜ最終回で「人と組織」なのか。AIシステムの部品は Prompt や Model だけではなく、<strong>ループを作って、回して、直すのは人と組織</strong> だからです。改善のループを、製品だけでなく人と組織にも当てはめてみました。</p>
+<p>いちばんの学びは 2 つです。</p>
+<ul>
+<li><strong>危機のときに人を切る判断は、目先の利益を少し助けても、暗黙知と信頼が長く戻らない</strong>。「1975 年に解雇していたら」は、稼ぐ力が 0.72（史実＝1.00）まで落ちました。</li>
+<li><strong>史実だけに合わせて最適化した方針は、別の歴史では崩れる</strong>。別の歴史 30 本で試すと、最悪の歴史での点数は、史実だけで鍛えた方針が 0.96、別の歴史でも鍛えた方針が 1.04 でした。第3回の「評価データにだけ合う」と同じ過学習が、組織の方針にも起きました。</li>
+</ul>
+<p>もう一つ大きかったのは、<strong>指摘を受けて何度も作り直した</strong> ことです。売上高と営業利益が根拠なく右肩上がりになっていたのを、会社見通しに合わせて横ばいに直しました。ベンチマークも SUBARU に替えました。それ自体が、今日の「輪を回す」の実践になりました。</p>
+
+</div></section>
+<section class="band" id="mat"><div class="wrap">
+<h2>予習と講座の資料</h2>
+<p>講義の前後に、次の資料を作って使いました。</p>
+<ul>
+<li><a href="https://claude.ai/artifact/Y3PWDUr2cy1k2KmaAPVBfi"><strong>第8回 マンガ解説</strong></a>：ユウとソラ先生の会話で、講義の流れを追います（モデル → 組み合わせ → システム全体、AIシステムの部品、継続的改善のループ、OSS の並べ直し、AI Engineering を語る 3 人、最終課題）。</li>
+<li><strong>第8回 予習ノート</strong>（<code>course/day8/第8回_予習ノート.md</code>）：講義の地図を整理しました。第7回のブレーキ温度ラボを輪で読み直し、今日のデモの位置づけと、第1〜7回のふりかえりの表も入れています。</li>
+<li><a href="https://colab.research.google.com/drive/1h8ZU0xZu3SLKE_-YRe3PYHVg9mZjJONx"><strong>人材ポートフォリオ・タイムマシン（Colab 最新版）</strong></a>：12 のタブ（① 歴史を早回し 〜 ⑪ 締め）を、Gradio アプリとセルの両方で確かめるノートブックです。最初に、使ったモデル 13 個の説明があります。</li>
+<li><strong>第8回 デモ詳細レポート</strong>（<code>course/day8/第8回_デモ詳細レポート.md</code>）：ノートブックを上から実行して出た図 43 枚・アニメ 3 本・表 42 個を、すべて見方の説明つきで載せたものです。</li>
+<li><a href="https://claude.ai/artifact/PRdWu5kE8juBiyjzF2Rkee"><strong>人材ポートフォリオ 役員説明</strong></a>：デモ詳細レポートを元に、次の流れを 1 枚のディシジョンツリーにしたものです。状況 → 現在とあるべき人材ポートフォリオ → ギャップ → 判断（採る道・採らない道）→ 施策。</li>
+<li><strong>README と GitHub</strong>：中身は <code>course/demo_talent/README.md</code> と <code>MODELS.md</code> にまとめ、<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day8">GitHub の Day8</a> にも登録しました。README には、実績と仮定の区分、言葉の意味、各タブの読み方、出典をまとめています。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m1"><div class="wrap">
+<h2>① 今日知った「システム全体を育てる」ための考え方</h2>
+<ul>
+<li><p><strong>改善の対象が広がった</strong>：</p>
+<ul>
+<li>従来の機械学習は <strong>モデルを良くする</strong>。</li>
+<li>生成AI・RAG・AI Agent は <strong>組み合わせを良くする</strong>。</li>
+<li>これからは <strong>システム全体を、繰り返し良くしていく</strong>。</li>
+</ul>
+<p>RL ラボは PPO で方策の重みを鍛えた「モデルを良くする」側でした。AI コーチは LLM を鍛えておらず、<strong>組み合わせているだけ</strong> でした。</p></li>
+<li><p><strong>一つのAIシステムの部品</strong>：質問 → Prompt（指示）→ Retrieval（文書を探す）→ Context（渡す情報）→ Model（生成する）→ Tool（外部を操作）→ 回答、と流れます。それを <strong>Dataset × Evaluation</strong>（評価用の質問セットと指標）でシステム全体として測ります。</p>
+<ul>
+<li>RAG は Retrieval ＋ Model の組み合わせ（Lewis ほか 2020）です。</li>
+<li>AI Agent（ReAct）は Model ＋ Tool の組み合わせ（Yao ほか 2023）です。</li>
+</ul>
+<p>AI コーチで突っ込みすぎた走りを直したのは、LLM を替えることではなく「一番よかった設定を残す」という <strong>Workflow の変更</strong> でした。</p></li>
+<li><p><strong>継続的改善のループ</strong>：各段は、これまでの回が担当していました。</p>
+<ul>
+<li><strong>Observe</strong>（見る）：第4回</li>
+<li><strong>Evaluate</strong>（測る）：第3回</li>
+<li><strong>Improve</strong>（変える・任せる）：第5・6回</li>
+<li><strong>Validate</strong>（確かめる）：第3・5回</li>
+<li><strong>Deploy</strong>（出す）：第7回</li>
+</ul>
+<p>AI Engineering とは、モデルを一度作って終わりにせず、システム全体を観測・評価・改善し続けることです。輪の <strong>どこで止まっているか</strong> が分かれば、次に何をするかが分かります。</p></li>
+<li><p><strong>OSS は、解こうとしている問題で並べる</strong>：</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>何をするか</th>
+<th>OSS（回）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>評価する</td>
+<td>Ragas・DeepEval（第3回）</td>
+</tr>
+<tr class="even">
+<td>観測する</td>
+<td>Langfuse・Opik（第4回）</td>
+</tr>
+<tr class="odd">
+<td>実験する</td>
+<td>MLflow・Promptfoo（第5回）</td>
+</tr>
+<tr class="even">
+<td>最適化する</td>
+<td>Optuna・DSPy（第6回）</td>
+</tr>
+<tr class="odd">
+<td>使い続ける</td>
+<td>MLflow Registry・Evidently（第7回）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>すべてを使う必要はない</strong>。それぞれ、ループのどこかの問題を解こうとしているだけです。</p></li>
+<li><p><strong>AI Engineering を語る 3 人</strong>：</p>
+<ul>
+<li><strong>swyx</strong>（2023）は職種として見ます。研究者でなくソフトウェアエンジニアが AI 製品を作る「AI Engineer」です。</li>
+<li><strong>Chip Huyen</strong>（2024〜25）は体系として見ます。基盤モデルの上にアプリケーションを作る技術で、失敗の影響が大きいほど <strong>評価を中心に置く</strong>。</li>
+<li><strong>Karpathy</strong>（2025）はソフトウェア観として見ます。コードを書く 1.0、重みを学ぶ 2.0 に続く、自然言語で LLM を動かす <strong>Software 3.0</strong> です。</li>
+</ul>
+<p>第1回の「書く → 見せる → 頼む」は、この 3 人の見方をつないだものでした。ミニカーでは Pure Pursuit・MPC が 1.0、BC・PPO が 2.0、AI コーチが 3.0 にあたり、どれも sim のタイムと接触という同じ物差しで測りました。</p></li>
+<li><p><strong>評価を先に作る（Eval-first）</strong>：作る前に、評価用のデータと合格ラインを決めておきます。LLM を替えても、プロンプトを直しても、組織の方針を変えても、<strong>同じ物差しで比べられる</strong> ことが継続的改善の土台になります。</p></li>
+<li><p><strong>最終課題</strong>：AI/ML デモを 3 つ以上 Hugging Face Spaces で公開し、各 README に 6 項目を書きます。6 項目は、モデル・入出力・評価・分かったこと・失敗と予想外・今後探索したい技術です。一番大事なのは、<strong>自分で動かした結果で書く</strong> ことです。</p></li>
+</ul>
+
+</div></section>
+<section class="band" id="m2"><div class="wrap">
+<h2>② 自分のモデルについて分かったこと</h2>
+<h3 id="マツダ人材ポートフォリオタイムマシン第8回デモ">マツダ人材ポートフォリオ・タイムマシン（第8回デモ）</h3>
+<p>会社にいる人を 5 つの能力（人材プール）に分けた構成を「人材ポートフォリオ」と呼び、1970〜2035 年に危機と施策でそれがどう動くかを見ます。5 つの能力は、機械・エンジン設計／ものづくり・生産技術／販売・サービス／MBD・CAE・デジタル／ソフト・電子・AI です。</p>
+<p>方針は、7 つの時代 × 7 つの施策 ＝ <strong>49 個のつまみ</strong>（それぞれ 0〜1）です。評価は <strong>3 つの物差し</strong> で、どれも <strong>史実の方針・史実の環境 ＝ 1.00</strong> の比で表します。</p>
+<ul>
+<li><strong>稼ぐ力</strong>：割り引いた累積の営業利益</li>
+<li><strong>人と組織</strong>：エンゲージメント・暗黙知・解雇の少なさ</li>
+<li><strong>未来への備え</strong>：2030〜35 年の、能力の合い具合 × デジタル × 学習ループ</li>
+</ul>
+<figure class="fig"><img src="figures/demo_fig1_portfolio.png" alt="図1 人材ポートフォリオの移り変わり（史実の方針、1970〜2035 年）。オイルショックとバブル崩壊のあとに人の総数がへこみ、2010 年代から MBD・デジタルとソフト・電子・AI の層が厚くなる" loading="lazy"><figcaption>図1 人材ポートフォリオの移り変わり（史実の方針、1970〜2035 年）。オイルショックとバブル崩壊のあとに人の総数がへこみ、2010 年代から MBD・デジタルとソフト・電子・AI の層が厚くなる</figcaption></figure>
+<h3 id="何が実績で何が仮定か">何が実績で、何が仮定か</h3>
+<p>最初の版では、数字の区分があいまいでした。作り直しの中で、次の 4 つに分けて書くようにしました。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>区分</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>実績</td>
+<td>売上高・営業利益・純利益・販売台数・従業員数（決算資料・有価証券報告書）。研究開発費・減価償却費・給与・関税、国内 7 社の値</td>
+</tr>
+<tr class="even">
+<td>較正</td>
+<td>史実の方針で回すと、モデルが実績の点を通るように年ごとに補正する。「もしも」はこの補正をそのまま引き継ぐので、<strong>方針を変えたことによる差</strong> が出る</td>
+</tr>
+<tr class="odd">
+<td>見通し</td>
+<td>2026 年度（2027 年 3 月期）は会社見通し（売上高 5.5 兆円・営業利益 1,500 億円）。その先は横ばいを基本線にした</td>
+</tr>
+<tr class="even">
+<td>仮定・筆者の読み</td>
+<td>エンゲージメント・暗黙知などの指標、R&amp;D の人数、各時代の施策の強さ（0〜1）。読みは人によって違うので、数字を変えて回せるようにした</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>見るのは水準ではなく、方針を変えたときの差と向き</strong> です。これはブレーキ温度ラボで「数値はすべて合成」と書いたのと同じ姿勢で、今回は実績と仮定が混ざる分、区分を表で示す必要がありました。</p>
+<h3 id="使ったモデル13-個">使ったモデル（13 個）</h3>
+<p>質問されて数えてみると、このデモの「AI」は、学習済みの予測モデルや LLM ではありませんでした。土台は <strong>シミュレーター</strong>（仮定の式）で、その上で最適化・統計・シナリオの道具を動かしています。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>種類</th>
+<th>モデル</th>
+<th>タブ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>シミュレーター</td>
+<td>人材ポートフォリオのシミュレーター（システムダイナミクス）、実績への較正、R&amp;D の人数の推定、DevOps の学習ループ（DORA 風の 4 指標）</td>
+<td>全タブ・①・①-2・⑦</td>
+</tr>
+<tr class="even">
+<td>最適化</td>
+<td>Optuna の TPE（ベイズ最適化）・CMA-ES（進化戦略）・ランダム探索、NSGA-II（多目的の遺伝的アルゴリズム）、別の歴史での頑健な最適化（モンテカルロ）、感度分析（中心差分）</td>
+<td>③〜⑥・⑩-2</td>
+</tr>
+<tr class="odd">
+<td>統計・推論</td>
+<td>7 社の線形回帰（売上 +1 兆円あたりの増益）、費用の公表値での当てはめ（ホールドアウト検証）、欧州 CO2 の規制・罰金モデル</td>
+<td>⑧・⑧-2・⑨・⑩</td>
+</tr>
+<tr class="even">
+<td>未来のシナリオ</td>
+<td>下振れ・上振れのシナリオ、ファイブフォースのシナリオ、DevOps の順番 24 通りの全探索（安全の条件つき）</td>
+<td>⑩・⑩-2・⑪</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="もしも施策を一つ変えると">もしも：施策を一つ変えると</h3>
+<figure class="fig"><img src="figures/demo_fig3_whatif.png" alt="図2 「もしも」の方針を史実と比べる（2035 年までの点数。青＝史実より良い、赤＝悪い）" loading="lazy"><figcaption>図2 「もしも」の方針を史実と比べる（2035 年までの点数。青＝史実より良い、赤＝悪い）</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>もしも</th>
+<th>稼ぐ力</th>
+<th>人と組織</th>
+<th>未来への備え</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1975 年に解雇していたら</td>
+<td>0.72</td>
+<td>0.85</td>
+<td>1.00</td>
+</tr>
+<tr class="even">
+<td>5 チャネルに広げなかったら</td>
+<td>1.05</td>
+<td>1.02</td>
+<td>1.00</td>
+</tr>
+<tr class="odd">
+<td>SDV をすべて自前でやったら</td>
+<td>0.95</td>
+<td>1.00</td>
+<td>0.99</td>
+</tr>
+<tr class="even">
+<td>DevOps を 2011 年から先に回していたら</td>
+<td>1.03</td>
+<td>1.01</td>
+<td><strong>1.09</strong></td>
+</tr>
+<tr class="odd">
+<td>ずっと短期の利益だけを見ていたら</td>
+<td><strong>0.36</strong></td>
+<td><strong>0.64</strong></td>
+<td><strong>0.53</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>1975 年、マツダは解雇せず、販売会社へ延べ約 7,900 人を出向させました（公開資料）。モデルでも、解雇は人と組織だけでなく稼ぐ力まで下げます。暗黙知とエンゲージメントが落ちて、その後の競争力に響くからです。</li>
+<li>感度分析（⑥）の 1 位も「1970 年代の雇用維持」でした（0.1 強めると +0.050）。ただし、歴史の評価とモデルが一致するのは、<strong>筆者の読みがモデルに入っているから</strong> でもあります。</li>
+</ul>
+<h3 id="ai-に最適化させる過学習は組織の方針にも起きる">AI に最適化させる：過学習は組織の方針にも起きる</h3>
+<p>③ では、49 個のつまみを Optuna に探させました。120 回・seed 3 個の平均の最良は、TPE 1.23、CMA-ES 1.15、ランダム 1.02 でした。④ の NSGA-II では、3 つの物差しを同時に大きくする答えは無く、「どこで折り合うか」は人が選ぶしかないことが見えました。</p>
+<p>問題は ⑤ です。ショックの時期を ±3 年、大きさを 0.6〜1.6 倍に揺らし、2027 年以降に未知の危機を足した <strong>別の歴史 30 本</strong> で試しました。</p>
+<figure class="fig"><img src="figures/demo_fig4_stress.png" alt="図3 別の歴史 30 本での点数（CMA-ES 各 250 回・seed 0）。史実だけで最適化した方針は 1.00 を割る歴史があり、別の歴史でも鍛えた方針は最悪でも 1.04" loading="lazy"><figcaption>図3 別の歴史 30 本での点数（CMA-ES 各 250 回・seed 0）。史実だけで最適化した方針は 1.00 を割る歴史があり、別の歴史でも鍛えた方針は最悪でも 1.04</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>方針</th>
+<th>30 本の平均</th>
+<th>最悪</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>史実の方針</td>
+<td>0.92</td>
+<td>0.83</td>
+</tr>
+<tr class="even">
+<td>AI：史実だけで最適化</td>
+<td>1.05</td>
+<td><strong>0.96</strong></td>
+</tr>
+<tr class="odd">
+<td>AI：別の歴史でも鍛えた</td>
+<td>1.12</td>
+<td><strong>1.04</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>史実 ＝ 訓練データ、別の歴史 ＝ テストデータ、と読めば、第3回の過学習そのものです。<strong>AI が出した 1.2 を超える点数は、史実という一つの評価データに合わせた結果</strong> でした。最適化の結果を採る前に、条件を変えて試す必要があります。</p>
+<h3 id="右肩上がりはモデルの中に紛れ込んでいた">「右肩上がり」は、モデルの中に紛れ込んでいた</h3>
+<p>途中で「売上と営業利益が右肩上がりなのは根拠があるのか」と指摘されました。調べると根拠はありませんでした。較正で過去を合わせたあと、モデルの競争力と台数の伸びが、未来の利益をそのまま押し上げていたのです。<strong>過去に合わせることと、未来を当てることは別の問題</strong> でした。</p>
+<p>そこで、次のように直しました。</p>
+<ul>
+<li>2027 年 3 月期の会社見通し（営業利益 1,500 億円）に合わせ、その先は横ばいを基本線にしました。</li>
+<li>下振れ要因（円高・原材料・電動化投資の償却・欧州 CO2・関税）と上振れ要因を表にし、「幅」で未来を見る形にしました。</li>
+</ul>
+<p>下振れが全部重なると、2030 年度は約 −460 億円の赤字もありえます。R&amp;D の人数も、会社全体が増える分しか増えないように直しました。</p>
+<figure class="fig"><img src="figures/demo_fig7_outlook.png" alt="図4 営業利益の見通しの幅。黒が基本線（会社見通しで横ばい）、赤の破線が下振れ要因をすべて入れた場合" loading="lazy"><figcaption>図4 営業利益の見通しの幅。黒が基本線（会社見通しで横ばい）、赤の破線が下振れ要因をすべて入れた場合</figcaption></figure>
+<h3 id="ファイブフォースで未来の解像度を上げる">ファイブフォースで未来の解像度を上げる</h3>
+<p>さらに、次の 5 つの力を、2027 年からの需要・価格・費用・途絶としてシミュレーターに入れました。</p>
+<ul>
+<li>地域ごとの BEV・HEV の広がり（IEA・ACEA・EIA・JATO の公表値）</li>
+<li>中国勢などの新規参入</li>
+<li>レンタカー・カーシェア・ロボタクシー</li>
+<li>値引きの圧力</li>
+<li>部品・原材料・レアアースの調達</li>
+</ul>
+<figure class="fig"><img src="figures/demo_fig9_forces.png" alt="図5 ファイブフォースを入れた 2030 年度の営業利益。基本線 1,500 億円から、力を 1 つずつ足すと中央は 1,102 億円。右は中央・逆風・追い風の見通し" loading="lazy"><figcaption>図5 ファイブフォースを入れた 2030 年度の営業利益。基本線 1,500 億円から、力を 1 つずつ足すと中央は 1,102 億円。右は中央・逆風・追い風の見通し</figcaption></figure>
+<ul>
+<li>会社見通しの横ばいは、<strong>5 つの力が中央より弱いときにやっと届く線</strong> でした。中央で約 1,100 億円、逆風が重なると約 −200 億円、追い風で約 1,570 億円です。</li>
+<li>中央から 1 つずつ強めたとき、一番効くのは部品・原材料（−522 億円）と、HEV・自社 EV の投入の遅れ（−364 億円）でした。モビリティの影響は 2030 年までは小さく（−22 億円）、2035 年に向けて効いてきます。</li>
+<li>それでも、<strong>過去の結論と DevOps の順番は変わりませんでした</strong>。最悪の歴史の点数は 0.96 → 0.95、1.04 → 1.02 で、別の歴史でも鍛えた方針の方が強いままです。変わったのは、利益の水準と「品ぞろえを遅らせない」ことの重みでした。</li>
+</ul>
+<h3 id="ベンチマークは-subaru同じ売上を約-1-万人少ない人で稼ぐ">ベンチマークは SUBARU：同じ売上を約 1 万人少ない人で稼ぐ</h3>
+<p>国内 7 社と比べたとき、最初はホンダを主な比較相手にしていました。でも規模が違いすぎます。売上高・研究開発費の規模・米国依存・トヨタとの関係が一番近い <strong>SUBARU</strong> に替えました。</p>
+<figure class="fig"><img src="figures/demo_fig6_subaru.png" alt="図6 マツダと SUBARU の営業利益率と平均年間給与（3 月期、有価証券報告書）" loading="lazy"><figcaption>図6 マツダと SUBARU の営業利益率と平均年間給与（3 月期、有価証券報告書）</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>観点</th>
+<th>マツダ</th>
+<th>SUBARU</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>売上高（2026 年 3 月期）</td>
+<td>4.92 兆円</td>
+<td>4.78 兆円</td>
+</tr>
+<tr class="even">
+<td>連結従業員 1 人あたり売上高</td>
+<td>1.04 億円</td>
+<td>1.27 億円</td>
+</tr>
+<tr class="odd">
+<td>営業利益率（2016〜18 年 3 月期の平均）</td>
+<td>4.9%</td>
+<td>13.9%</td>
+</tr>
+<tr class="even">
+<td>営業利益率（2026 年 3 月期、関税の年）</td>
+<td>1.0%</td>
+<td>0.8%</td>
+</tr>
+<tr class="odd">
+<td>平均年間給与の伸び（2018 → 2026 年 3 月期）</td>
+<td>+4.6%</td>
+<td>+12.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>「SUBARU は育成が弱いのでは」と質問したら、そうではありませんでした。人事主催の研修時間が短く見えたのは、部門の研修を含まない数字だったからです。リーダー研修は約 4,000 人います。<strong>最初に見つけた数字だけで判断すると読みを誤る</strong>、というのは、第3回の「評価の物差しを疑う」と同じでした。</p>
+<h3 id="締めrd-のあるべき姿からdevops-を入れる順番を逆算する">締め：R&amp;D のあるべき姿から、DevOps を入れる順番を逆算する</h3>
+<p>ゴールは DevOps ではなく <strong>R&amp;D の姿</strong> です。先に 2030 年の目標を置きます。</p>
+<ul>
+<li>企画→量産 18 か月</li>
+<li>電気電子・電池・ソフト・AI が約半分</li>
+<li>届け直す回数 6 回/年</li>
+<li>エンゲージメント 5.0</li>
+</ul>
+<p>そこからギャップを測り、埋める実践を 4 つの束にしました。</p>
+<ul>
+<li><strong>A</strong>：測る・追える土台</li>
+<li><strong>B</strong>：前倒しの検証（MBD の継続的インテグレーション）</li>
+<li><strong>C</strong>：出荷後の学習（OTA・MLOps）</li>
+<li><strong>D</strong>：人の DevOps（スキル不足を測る → 学ぶ → 社内公募で動く → また測る）</li>
+</ul>
+<figure class="fig"><img src="figures/demo_fig8_gap.png" alt="図7 R&amp;D の目標の姿までの距離（2030 年）。灰が今のまま、青がおすすめの順番で入れた場合" loading="lazy"><figcaption>図7 R&amp;D の目標の姿までの距離（2030 年）。灰が今のまま、青がおすすめの順番で入れた場合</figcaption></figure>
+<p>24 通りの順番を全部試すと、点数だけなら「OTA から先に」が一番でした。それでも、<strong>安全と法規適合は点数と引き換えにしない条件</strong> なので、OTA は土台と検証の後に置きます。失う点数は 0.003（リードタイムで約 0.4 か月）だけでした。第7回の「安全機能はワーストケースで設計し、出荷時に固定する」が、ここでは <strong>最適化の制約</strong> として効きました。</p>
+<h3 id="輪で読むと">輪で読むと</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>輪の段</th>
+<th>タイムマシンでは</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observe</td>
+<td>人材ポートフォリオのずれ（要る能力といる人の差）を毎年測る</td>
+</tr>
+<tr class="even">
+<td>Evaluate</td>
+<td>3 つの物差し。<strong>重みは人が決める</strong></td>
+</tr>
+<tr class="odd">
+<td>Improve</td>
+<td>Optuna に 49 個のつまみを探させる（第6回と同じ）</td>
+</tr>
+<tr class="even">
+<td>Validate</td>
+<td>別の歴史 30 本で試す（第3・7回の考え方）</td>
+</tr>
+<tr class="odd">
+<td>Deploy</td>
+<td>パレート解から人が方針を選ぶ。安全の条件は外さない</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="つのデモをつなぐと">2 つのデモをつなぐと</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>第7回 ブレーキ温度ラボ</th>
+<th>第8回 タイムマシン</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>回すもの</td>
+<td>一つの予測モデル</td>
+<td>組織の方針（人と製品の両方）</td>
+</tr>
+<tr class="even">
+<td>時間の幅</td>
+<td>1 年の検証キャンペーン</td>
+<td>1970〜2035 年</td>
+</tr>
+<tr class="odd">
+<td>ずれ</td>
+<td>試験条件が検証済みの範囲から外れる</td>
+<td>要る能力の構成が変わる（CASE・SDV）、5 つの力</td>
+</tr>
+<tr class="even">
+<td>輪を速く回しても足りないもの</td>
+<td>外挿できるモデルの作り方（物理モデル＋ML）</td>
+<td>次の危機でも通用する方針（別の歴史で鍛える）</td>
+</tr>
+<tr class="odd">
+<td>最後まで人に残るもの</td>
+<td>安全の固定・入れ替えの承認</td>
+<td>物差しの重み・パレート解からの選択・安全の条件・仮定の置き方</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="動かしながら質問して確かめたこと">動かしながら質問して確かめたこと</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>質問・指摘</th>
+<th>確かめたこと・直したこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>売上と営業利益が右肩上がりの根拠は？ リップサービス？</td>
+<td>根拠がなかった。会社見通しに合わせて横ばいにし、下振れ・上振れ要因の表と幅の図を足した</td>
+</tr>
+<tr class="even">
+<td>人はそんなに増やせないのでは。利益にもネガティブ要因が多いはず</td>
+<td>R&amp;D の人数は全体が増える分しか増えないように直した。下振れ要因を 7 つ入れた</td>
+</tr>
+<tr class="odd">
+<td>R&amp;D の経費や固定費・変動費で精度を上げられるか</td>
+<td>研究開発費・減価償却費・給与・関税の公表値で費用の式を置き換え、誤差は約 540 → 約 430 億円</td>
+</tr>
+<tr class="even">
+<td>比較のベンチマークはスバルでは</td>
+<td>ホンダから SUBARU に替え、採用・研修・公募・エンゲージメントを有価証券報告書と統合報告書から集めた</td>
+</tr>
+<tr class="odd">
+<td>未来予想の解像度を上げたい（地域ごとの BEV・HEV、新興メーカー、部品価格、レアアース）</td>
+<td>⑩-2 ファイブフォースを作り、これまでの結論が変わるかを確かめた</td>
+</tr>
+<tr class="even">
+<td>レンタカーやカーシェア、新しいモビリティも</td>
+<td>代替品の力として入れた。2030 年までは小さく、2035 年に向けて効く</td>
+</tr>
+<tr class="odd">
+<td>図表の説明が何を言いたいのか分からない</td>
+<td>図表のすべてに「この図の見方・言いたいこと・注意」を付けた</td>
+</tr>
+<tr class="even">
+<td>使った AI モデルを全部教えて</td>
+<td>13 個のモデルの仕組み・結果・注意を、レポート・README・ノートブックに書いた</td>
+</tr>
+<tr class="odd">
+<td>役員への説明用に整理して</td>
+<td>状況 → 現在とあるべき姿 → ギャップ → 判断 → 施策のディシジョンツリーにした</td>
+</tr>
+</tbody>
+</table></div>
+<p>動かす途中のつまずきと直したことは、次のとおりです。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>原因</th>
+<th>直したこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>未来の利益が根拠なく伸び続ける</td>
+<td>較正で過去を合わせたあと、モデルの競争力と台数の伸びが、未来をそのまま押し上げていた</td>
+<td>会社見通しで止め、その先は横ばいにした。伸びは要因として 1 つずつ足す</td>
+</tr>
+<tr class="even">
+<td>ファイブフォースを全部「弱い」にしても、基本線 1,500 億円に戻らない</td>
+<td>「弱い」の段階にも小さな影響が残っていた</td>
+<td>影響ゼロの「なし」の段階を足し、基本線と一致させた</td>
+</tr>
+<tr class="odd">
+<td>ファイブフォースを入れると、点数がかえって上がる</td>
+<td>史実＝1.00 の基準を、書き換えた状態の中で最初に作っていた</td>
+<td>書き換える前に基準を作るようにした</td>
+</tr>
+<tr class="even">
+<td>自社 EV の投入の遅れが、ずっと続いてしまう</td>
+<td>遅れを、追いつかない設定にしていた</td>
+<td>2033 年までに追いつくようにした</td>
+</tr>
+<tr class="odd">
+<td>④ の図の記号の説明が、文字と重なって読めない</td>
+<td>凡例が図の中にあった</td>
+<td>凡例を図の下に移し、記号に矢印つきの注記を付けた</td>
+</tr>
+</tbody>
+</table></div>
+<p>第7回のつまずきは「何のためのモデルか」という前提でした。今回は <strong>モデルが過去に合っていることを、未来も合っていると取り違えた</strong> ことでした。どちらも、コードの誤りではなく前提の誤りです。</p>
+
+</div></section>
+<section class="band" id="m3"><div class="wrap">
+<h2>③ 予想と違ったこと（実装中に気になったこと）</h2>
+<ul>
+<li><strong>「右肩上がり」は、モデルの中に紛れ込んでいた</strong>：較正で過去を合わせたら、未来まで伸びてしまいました。過去に合わせることと、未来を当てることは別の問題でした。</li>
+<li><strong>人を守る判断が、モデルの上でも一番効いた</strong>：感度の 1 位は 1970 年代の雇用維持でした。心強い一方で、筆者の読みがモデルに入っている点には注意が要ります。</li>
+<li><strong>AI が最適化した方針は、別の歴史で落ちた</strong>：史実で 1.2 を超える点数でも、別の歴史では最悪 0.96 でした。</li>
+<li><strong>安全を先に置いても、ほとんど損をしなかった</strong>：点数だけなら OTA を先に入れたくなりますが、安全の条件を守ったときの差は 0.003 でした。</li>
+<li><strong>会社見通しの横ばいは、楽観寄りだった</strong>：5 つの力を中央で入れるだけで、2030 年度は 1,500 → 約 1,100 億円になりました。一番効くのは電動化の速さより、部品・原材料の価格と、自社の品ぞろえの遅れでした。</li>
+<li><strong>新しいモビリティの影響は、思ったより小さかった</strong>：2030 年まででは −22 億円でした。ロボタクシーやカーシェアの台数は伸びていても、販売台数に効くのは 2035 年に向けてでした。</li>
+<li><strong>SUBARU は「育成が弱い」のではなく、開示の形が違った</strong>：最初に見つけた数字だけで判断すると、読みを誤ります。</li>
+<li><strong>「AI」と呼んでいたものは、学習したモデルではなかった</strong>：数えてみると、13 個のうち AI らしいのは Optuna の探索の部分だけでした。それでも、<strong>何を大事にするか（重み）とどれを採るかを人が決める</strong> 設計にしたことで、AI に任せる範囲がはっきりしました。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m4"><div class="wrap">
+<h2>④ 次に試したいこと</h2>
+<ul>
+<li>為替と関税も、ファイブフォースのくじと同じように別の歴史に入れ、利益の幅とつなげる。</li>
+<li>地域ごと・パワートレインごとのマツダの品ぞろえ（車種の投入時期）を、公表の車種計画から年ごとに置き直す。</li>
+<li>筆者の読み（施策の強さ）を、ほかの人の読みと並べて、結論がどれだけ動くかを見る。<strong>評価を先に作る</strong> と同じで、先に「結論が変わったら困る問い」を決めておく。</li>
+<li>人の DevOps の指標（スキルの不足・学び直し・異動・エンゲージメント）を、DORA の 4 指標と同じ画面で毎月測るダッシュボードを作る。</li>
+<li>第7回と同じく、方針の版・データのハッシュ・seed を MLflow に残し、「どの前提でこの方針を選んだか」をたどれるようにする。</li>
+<li>最終課題として、ブレーキ温度ラボ・タイムマシン・ミニカーのデモを Hugging Face Spaces に公開する。README の 6 項目を、<strong>自分で動かした数字</strong> で書き直す。</li>
+</ul>
+
+</div></section>
+<section class="band" id="m5"><div class="wrap">
+<h2>⑤ 今日の問い「あなたのデモは、輪のどこで止まっていますか？」</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>デモ</th>
+<th>回っている段</th>
+<th>止まっている段</th>
+<th>次の一歩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ミニカー AI コーチ（第1・6回）</td>
+<td>Observe（走行の要約）・Evaluate（sim）・Improve（提案）</td>
+<td>実機での Validate・Deploy</td>
+<td>実機の bag で輪を回し、一番よかった設定だけを残す</td>
+</tr>
+<tr class="even">
+<td>ミニカー RL ラボ（第4・5回）</td>
+<td>Observe（Langfuse）・Evaluate（9 条件 × 6 方式）</td>
+<td>Improve 以降</td>
+<td>遅れのある条件を混ぜて学び直し、同じ 9 条件で前の版と比べる</td>
+</tr>
+<tr class="odd">
+<td>ロータリー台上試験ラボ（第5回）</td>
+<td>Evaluate・Improve（サロゲート＋最適化）・Validate（台上で確認）</td>
+<td>Observe（データの版のずれ）</td>
+<td>データの revision と固定テストで、版ごとに同じ物差しを流す</td>
+</tr>
+<tr class="even">
+<td>峠のブレーキ温度ラボ（第7回）</td>
+<td>5 段すべて（手で 1 本ずつ、Level 0）</td>
+<td>自動化</td>
+<td>合格基準（見逃し 0 件を含む）をコードにして、入れ替えのたびに流す</td>
+</tr>
+<tr class="odd">
+<td>人材ポートフォリオ・タイムマシン（第8回）</td>
+<td>Observe・Evaluate・Improve・Validate（別の歴史・ファイブフォース）</td>
+<td>Deploy（方針を採るのは人）と、実際の Observe</td>
+<td>自分の部署の係数を置き直し、人の指標を毎年測って、外れたら仮定を直す</td>
+</tr>
+</tbody>
+</table></div>
+<p>私の答えは、<strong>「どのデモも、輪の最後の Deploy と、その先の Observe で止まっている。でも、止まっている場所が分かったので、次の一歩も分かる」</strong> です。</p>
+<p>タイムマシンでは、方針を最適化して別の歴史で確かめるところまでは回りました。でも、その方針を本当に採るのも、採ったあとに現実の数字で測り直すのも、人と組織です。今回の作り直し（右肩上がりの修正、SUBARU への変更、ファイブフォース）は、指摘という Observe を受けて輪を一周ずつ回した記録でもありました。</p>
+<p>最後の問い「<strong>プログラムを書かずに、ソフトウェアは作れるのか？</strong>」には、こう答えます。<strong>「作ることはできる。でも、何を測り、何を固定し、何を人が決めるかは、書かずに済まない」</strong>。このデモのコードのほとんどは、自然言語で頼んで作りました（Software 3.0）。それでも、物差しの重み、安全の条件、実績と仮定の区分、「右肩上がりはおかしい」という疑いは、自分で決めて言葉にする必要がありました。書くものが、コードから <strong>評価と前提</strong> に移ったのだと思います。</p>
+
+</div></section>
+<section class="band" id="src"><div class="wrap">
+<h2>出典</h2>
+<h3 id="講座資料自作の学習教材">講座資料・自作の学習教材</h3>
+<ul>
+<li>講義資料「第8回 AI Engineeringと継続的改善」</li>
+<li><a href="https://claude.ai/artifact/Y3PWDUr2cy1k2KmaAPVBfi">第8回 マンガ解説</a></li>
+<li>第8回 予習ノート（<code>course/day8/第8回_予習ノート.md</code>）</li>
+<li>第8回 デモ詳細レポート（<code>course/day8/第8回_デモ詳細レポート.md</code>）、<a href="https://claude.ai/artifact/PRdWu5kE8juBiyjzF2Rkee">人材ポートフォリオ 役員説明</a></li>
+</ul>
+<h3 id="講義で紹介された文献考え方">講義で紹介された文献・考え方</h3>
+<ul>
+<li>swyx “The Rise of the AI Engineer”（Latent Space, 2023）</li>
+<li>Chip Huyen『AI Engineering』（O’Reilly, 2025）</li>
+<li>Andrej Karpathy “Software Is Changing (Again)”（YC AI Startup School, 2025）</li>
+<li>Lewis ほか（2020）“Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks”（arXiv:2005.11401）</li>
+<li>Yao ほか（2023）“ReAct: Synergizing Reasoning and Acting in Language Models”（ICLR 2023, arXiv:2210.03629）</li>
+<li>DORA の 4 指標（<a href="https://dora.dev/">dora.dev</a>）</li>
+</ul>
+<h3 id="演習マツダ人材ポートフォリオタイムマシン">演習（マツダ人材ポートフォリオ・タイムマシン）</h3>
+<ul>
+<li>ノートブック：<a href="https://colab.research.google.com/drive/1h8ZU0xZu3SLKE_-YRe3PYHVg9mZjJONx">talent_lab_colab.ipynb（Colab 最新版）</a></li>
+<li>コードと README：<code>course/demo_talent/</code>、<a href="https://github.com/mizuno0522/aiprogramming/tree/main/Day8">GitHub の Day8</a>（talent.py・optimize.py・rd.py・peers_deep.py・costfit.py・regs.py・plan2030.py・outlook.py・forces.py・rd_ideal.py・app.py ほか、テスト 17 件、モデルの説明は MODELS.md）</li>
+<li><a href="https://optuna.org/">Optuna</a>（TPESampler・CmaEsSampler・NSGAIISampler）</li>
+<li>実績の出典：マツダの決算資料・有価証券報告書・統合報告書、<a href="https://car.watch.impress.co.jp/docs/news/2107979.html">2026 年 3 月期決算（Car Watch）</a>、<a href="https://www.mazda.com/en/sustainability/social/human-capital/">マツダ 人的資本</a>、<a href="https://newsroom.mazda.com/en/publicity/release/2025/202503/250318a.html">マルチソリューション説明会 2025</a>。国内 7 社の値は各社の有価証券報告書（出典は README の「出典と仮定」）</li>
+<li>ファイブフォースの出典：IEA Global EV Outlook 2025、ACEA、EIA、JATO、JETRO ほか（<code>forces.py</code> の SRC と README）</li>
+<li><a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/jido_soko/01sdv_wg/pdf/r6dx01sdv1.pdf">経済産業省 SDV 人材の見通し</a>、<a href="https://climate.ec.europa.eu/eu-action/transport-decarbonisation/road-transport/cars-and-vans_en">欧州委員会 乗用車の CO2 基準</a></li>
+<li>図は、デモのコードを seed 0 で実行して書き出したものです。人数・指標・「もしも」や AI の方針の点数はモデルの仮定の値で、マツダの実データではありません。各時代の施策の強さは、公開資料からの筆者の読みです。</li>
+</ul>
+
+</div></section>
+
+<footer>AIプログラミングラボ2026・第8回 学びレポート</footer>
+</body>
+</html>
